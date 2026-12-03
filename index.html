@@ -922,7 +922,7 @@ section {
       <h3 class="modal-title">Онлайн-запись</h3>
       <p class="modal-subtitle">Заполните форму — мы подтвердим запись в течение 15 минут</p>
       
-      <form id="bookingForm">
+      <form id="bookingForm" novalidate>
         <div class="form-group">
           <label class="form-label">Выбранная услуга</label>
           <select class="form-input" name="service" id="serviceField" required>
@@ -1017,14 +1017,36 @@ section {
 
 <script>
 // ============================================
-// SUPABASE КЛИЕНТ
+// SUPABASE КОНФИГУРАЦИЯ
 // ============================================
 const SUPABASE_URL = 'https://yxxraftvmkrhviyemjwc.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_xfoyV4r4PwmqSv_T9W9lQA_VLmSfMo5';
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_KEY = 'ВСТАВЬТЕ_СЮДА_ВАШ_sb_publishable_КЛЮЧ';
+
+let supabase = null;
+let supabaseInitError = null;
+
+// Проверка загрузки библиотеки Supabase JS v2
+if (typeof window.supabase === 'undefined') {
+  supabaseInitError = 'Библиотека Supabase JS не загрузилась. Проверьте подключение к интернету.';
+  console.error(supabaseInitError);
+} else {
+  // Проверка ключа
+  if (!SUPABASE_KEY || SUPABASE_KEY.includes('ВСТАВЬТЕ') || SUPABASE_KEY.trim() === '') {
+    supabaseInitError = 'Supabase ключ не настроен. Вставьте настоящий publishable key в константу SUPABASE_KEY.';
+    console.error(supabaseInitError);
+  } else {
+    try {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      console.log('Supabase клиент успешно инициализирован');
+    } catch (err) {
+      supabaseInitError = 'Ошибка инициализации Supabase: ' + err.message;
+      console.error(supabaseInitError, err);
+    }
+  }
+}
 
 // ============================================
-// МОДАЛКА: ОТКРЫТИЕ/ЗАКРЫТИЕ
+// ЭЛЕМЕНТЫ DOM
 // ============================================
 const modal = document.getElementById('bookingModal');
 const modalClose = document.getElementById('modalClose');
@@ -1034,8 +1056,19 @@ const errorScreen = document.getElementById('errorScreen');
 const submitBtn = document.getElementById('submitBtn');
 const btnText = document.getElementById('btnText');
 const form = document.getElementById('bookingForm');
+const backToSiteBtn = document.getElementById('backToSiteBtn');
+const retryBtn = document.getElementById('retryBtn');
 
-// Открытие модалки
+// ============================================
+// ПРОВЕРКА SUPABASE ПРИ ЗАГРУЗКЕ
+// ============================================
+if (supabaseInitError) {
+  console.warn('Supabase недоступен. Форма не будет отправляться через базу данных.');
+}
+
+// ============================================
+// ОТКРЫТИЕ/ЗАКРЫТИЕ МОДАЛКИ
+// ============================================
 document.querySelectorAll('.open-modal').forEach(function(btn) {
   btn.addEventListener('click', function() {
     const service = this.getAttribute('data-service');
@@ -1059,7 +1092,6 @@ document.querySelectorAll('.open-modal').forEach(function(btn) {
   });
 });
 
-// Закрытие
 function closeModal() {
   modal.classList.remove('active');
 }
@@ -1074,28 +1106,65 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
 });
 
-// Кнопка "Вернуться на сайт"
-document.getElementById('backToSiteBtn').addEventListener('click', closeModal);
+backToSiteBtn.addEventListener('click', closeModal);
 
-// Кнопка "Попробовать снова"
-document.getElementById('retryBtn').addEventListener('click', function() {
+retryBtn.addEventListener('click', function() {
   errorScreen.style.display = 'none';
   formContainer.style.display = 'block';
 });
 
 // ============================================
-// ОТПРАВКА ФОРМЫ: SUPABASE + FORMSUBMIT
+// ПРОВЕРКА ОБЯЗАТЕЛЬНЫХ ПОЛЕЙ
+// ============================================
+function validateForm() {
+  const service = document.getElementById('serviceField').value.trim();
+  const name = document.getElementById('nameField').value.trim();
+  const phone = document.getElementById('phoneField').value.trim();
+  const car = document.getElementById('carField').value.trim();
+  const date = document.getElementById('dateField').value;
+  const time = document.getElementById('timeField').value;
+
+  if (!service) return 'Выберите услугу';
+  if (!name) return 'Введите ваше имя';
+  if (!phone) return 'Введите номер телефона';
+  if (!car) return 'Введите марку и модель автомобиля';
+  if (!date) return 'Выберите дату';
+  if (!time) return 'Выберите время';
+
+  return null;
+}
+
+// ============================================
+// ОТПРАВКА ФОРМЫ ЧЕРЕЗ SUPABASE
 // ============================================
 form.addEventListener('submit', async function(e) {
   e.preventDefault();
   
+  // Проверка доступности Supabase
+  if (!supabase) {
+    console.error('Supabase клиент не инициализирован. Отправка невозможна.');
+    formContainer.style.display = 'none';
+    errorScreen.style.display = 'block';
+    return;
+  }
+
+  // Проверка обязательных полей
+  const validationError = validateForm();
+  if (validationError) {
+    console.warn('Валидация формы не пройдена:', validationError);
+    alert(validationError);
+    return;
+  }
+
   // Блокируем кнопку
   submitBtn.disabled = true;
   btnText.textContent = 'Отправка...';
   
-  // Собираем данные формы для Supabase
+  console.log('Начало отправки заявки в Supabase...');
+  
+  // Собираем данные формы
   const requestData = {
-    service: document.getElementById('serviceField').value,
+    service: document.getElementById('serviceField').value.trim(),
     client_name: document.getElementById('nameField').value.trim(),
     phone: document.getElementById('phoneField').value.trim(),
     car: document.getElementById('carField').value.trim(),
@@ -1104,25 +1173,37 @@ form.addEventListener('submit', async function(e) {
     comment: document.getElementById('commentField').value.trim(),
     status: 'new'
   };
-  
-  let supabaseSuccess = false;
-  
+
+  console.log('Данные заявки:', requestData);
+
   try {
-    // 1. Сохраняем заявку в Supabase
-    const { error: supabaseError } = await supabase
+    // Отправка в Supabase
+    const { data, error } = await supabase
       .from('requests')
       .insert([requestData]);
-    
-    if (supabaseError) {
-      console.error('Ошибка Supabase:', supabaseError);
-      throw supabaseError;
+
+    if (error) {
+      console.error('Ошибка Supabase при сохранении заявки:', error);
+      console.error('Детали ошибки:', JSON.stringify(error, null, 2));
+      
+      // НЕ очищаем форму, показываем экран ошибки
+      formContainer.style.display = 'none';
+      errorScreen.style.display = 'block';
+      return;
     }
+
+    console.log('Заявка успешно сохранена в Supabase:', data);
+
+    // Успех — показываем экран успеха
+    formContainer.style.display = 'none';
+    successScreen.style.display = 'block';
     
-    supabaseSuccess = true;
-    console.log('Заявка сохранена в Supabase:', requestData);
-    
-    // 2. Отправляем уведомление на почту через FormSubmit (не критично)
+    // Очищаем форму только после успешного сохранения
+    form.reset();
+
+    // Дополнительная отправка уведомления через FormSubmit (не критично)
     try {
+      console.log('Попытка отправки уведомления через FormSubmit...');
       const formSubmitData = new FormData();
       formSubmitData.append('_subject', 'Новая заявка с сайта GARAGE ONE');
       formSubmitData.append('_captcha', 'false');
@@ -1143,24 +1224,20 @@ form.addEventListener('submit', async function(e) {
       
       if (!emailResponse.ok) {
         console.warn('FormSubmit не отправил письмо, но заявка сохранена в базе');
+      } else {
+        console.log('Уведомление через FormSubmit отправлено');
       }
     } catch (emailError) {
       console.warn('Ошибка отправки письма через FormSubmit:', emailError);
       // Не прерываем процесс — заявка уже в базе
     }
     
-    // 3. Показываем успех (т.к. Supabase сохранил заявку)
-    formContainer.style.display = 'none';
-    successScreen.style.display = 'block';
-    form.reset();
-    
-  } catch (error) {
-    // Ошибка Supabase — показываем ошибку
-    console.error('Критическая ошибка:', error);
+  } catch (err) {
+    console.error('Критическая ошибка при отправке заявки:', err);
     formContainer.style.display = 'none';
     errorScreen.style.display = 'block';
   } finally {
-    // Возвращаем кнопку
+    // Возвращаем кнопку в исходное состояние
     submitBtn.disabled = false;
     btnText.textContent = 'Записаться';
   }
