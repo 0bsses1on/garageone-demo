@@ -3,11 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GARAGEONE — Панель управления (ДЕМО)</title>
-    
-    <!-- Supabase JS v2 -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
+    <title>GARAGEONE — Панель управления</title>
     <style>
         :root {
             --bg-primary: #0a0a0c;
@@ -25,7 +21,12 @@
             --border-radius: 16px;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
         body {
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -53,19 +54,46 @@
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
-        .logo-section { display: flex; align-items: center; gap: 16px; }
-        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; color: var(--text-primary); text-transform: uppercase; }
-        .logo span { color: var(--accent); text-shadow: 0 0 10px var(--accent-glow); }
-        .header-info { display: flex; align-items: center; gap: 16px; }
-        .current-date { font-size: 0.95rem; color: var(--text-secondary); text-transform: capitalize; }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .header-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .current-date {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-transform: capitalize;
+        }
+
         .demo-badge {
             background-color: rgba(245, 158, 11, 0.2);
             color: var(--warning);
             border: 1px solid var(--warning);
-            padding: 6px 14px;
+            padding: 4px 12px;
             border-radius: 20px;
             font-size: 0.8rem;
             font-weight: 600;
+            margin-top: 4px;
             letter-spacing: 0.5px;
         }
 
@@ -78,6 +106,7 @@
             overflow-x: auto;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
+
         .nav-btn {
             background-color: transparent;
             border: 1px solid rgba(139, 92, 246, 0.3);
@@ -91,22 +120,50 @@
             white-space: nowrap;
             min-height: 48px;
         }
+
         .nav-btn.active {
             background-color: var(--accent);
             color: white;
             border-color: var(--accent);
             box-shadow: 0 0 15px var(--accent-glow);
         }
-        .nav-btn:hover:not(.active) { background-color: var(--bg-card); color: var(--text-primary); }
+
+        .nav-btn:hover:not(.active) {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+        }
 
         /* --- Main Content --- */
-        .main-content { flex: 1; padding: 24px; max-width: 1400px; width: 100%; margin: 0 auto; }
-        .view { display: none; animation: fadeIn 0.3s ease; }
-        .view.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         /* --- Dashboard Cards --- */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 32px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
         .stat-card {
             background-color: var(--bg-card);
             border: 1px solid rgba(139, 92, 246, 0.15);
@@ -119,29 +176,91 @@
             position: relative;
             overflow: hidden;
         }
+
         .stat-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0;
+            top: 0;
+            left: 0;
+            right: 0;
             height: 3px;
             background: linear-gradient(90deg, var(--accent), var(--accent-light));
         }
-        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); border-color: rgba(139, 92, 246, 0.4); }
-        .stat-header { display: flex; align-items: center; gap: 12px; }
-        .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
         .stat-icon.new { background-color: rgba(139, 92, 246, 0.2); }
         .stat-icon.confirmed { background-color: rgba(16, 185, 129, 0.2); }
         .stat-icon.progress { background-color: rgba(59, 130, 246, 0.2); }
         .stat-icon.ready { background-color: rgba(245, 158, 11, 0.2); }
-        .stat-label { color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; }
-        .stat-value { font-size: 2.5rem; font-weight: 800; color: var(--accent-light); text-shadow: 0 0 20px var(--accent-glow); }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-light);
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
 
         /* --- Dashboard Sections --- */
-        .dashboard-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
-        .dashboard-section { background-color: var(--bg-card); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: var(--border-radius); padding: 24px; }
-        .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-        .section-title .icon { font-size: 1.3rem; }
-        .today-list, .recent-list { display: flex; flex-direction: column; gap: 12px; }
+        .dashboard-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .dashboard-section {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: var(--border-radius);
+            padding: 24px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .today-list, .recent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
         .today-item, .recent-item {
             background-color: rgba(0, 0, 0, 0.3);
             border-radius: 12px;
@@ -153,14 +272,43 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        .today-item:hover, .recent-item:hover { background-color: rgba(139, 92, 246, 0.1); }
-        .today-item-info h4, .recent-item-info h4 { font-size: 1rem; margin-bottom: 4px; }
-        .today-item-info p, .recent-item-info p { color: var(--text-secondary); font-size: 0.9rem; }
-        .today-time { font-weight: 700; color: var(--accent-light); font-size: 1.1rem; white-space: nowrap; }
-        .empty-section { text-align: center; padding: 32px; color: var(--text-secondary); font-style: italic; }
+
+        .today-item:hover, .recent-item:hover {
+            background-color: rgba(139, 92, 246, 0.1);
+        }
+
+        .today-item-info h4, .recent-item-info h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .today-item-info p, .recent-item-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .today-time {
+            font-weight: 700;
+            color: var(--accent-light);
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .empty-section {
+            text-align: center;
+            padding: 32px;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
 
         /* --- Requests List --- */
-        .controls { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .controls {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
         .search-input {
             flex: 1;
             min-width: 250px;
@@ -173,9 +321,22 @@
             outline: none;
             transition: border-color 0.2s;
         }
-        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-        .search-input::placeholder { color: var(--text-secondary); }
-        .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .chip {
             background-color: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -191,10 +352,23 @@
             align-items: center;
             gap: 8px;
         }
-        .chip.active { background-color: rgba(139, 92, 246, 0.2); border-color: var(--accent); color: var(--accent-light); }
-        .chip:hover:not(.active) { background-color: var(--bg-card-hover); }
 
-        .requests-list { display: flex; flex-direction: column; gap: 16px; }
+        .chip.active {
+            background-color: rgba(139, 92, 246, 0.2);
+            border-color: var(--accent);
+            color: var(--accent-light);
+        }
+
+        .chip:hover:not(.active) {
+            background-color: var(--bg-card-hover);
+        }
+
+        .requests-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
         .request-item {
             background-color: var(--bg-card);
             border: 1px solid rgba(139, 92, 246, 0.1);
@@ -207,11 +381,40 @@
             transition: all 0.2s;
             animation: slideIn 0.3s ease;
         }
-        @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
-        .request-item.new-request { border-color: var(--accent); border-width: 2px; box-shadow: 0 0 20px var(--accent-glow); position: relative; }
-        .request-item.confirmed-request { border-color: var(--success); border-width: 2px; box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
-        .request-item:hover { background-color: var(--bg-card-hover); border-color: rgba(139, 92, 246, 0.3); }
-        .request-info h3 { font-size: 1.2rem; margin-bottom: 6px; color: var(--text-primary); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .request-item.new-request {
+            border-color: var(--accent);
+            border-width: 2px;
+            box-shadow: 0 0 20px var(--accent-glow);
+            position: relative;
+        }
+
+        .request-item.confirmed-request {
+            border-color: var(--success);
+            border-width: 2px;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .request-item:hover {
+            background-color: var(--bg-card-hover);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .request-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .new-badge {
             background-color: var(--accent);
             color: white;
@@ -222,12 +425,44 @@
             letter-spacing: 0.5px;
             animation: pulseBadge 1.5s infinite;
         }
-        @keyframes pulseBadge { 0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7); } 50% { box-shadow: 0 0 0 8px rgba(139, 92, 246, 0); } }
-        .confirmed-badge { background-color: var(--success); color: white; padding: 3px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; }
-        .request-meta { display: flex; gap: 16px; flex-wrap: wrap; color: var(--text-secondary); font-size: 0.95rem; }
-        .request-meta span { display: flex; align-items: center; gap: 6px; }
 
-        .status-badge { padding: 8px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+        @keyframes pulseBadge {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(139, 92, 246, 0); }
+        }
+
+        .confirmed-badge {
+            background-color: var(--success);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .request-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .request-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
         .status-new { background-color: rgba(139, 92, 246, 0.2); color: var(--accent-light); }
         .status-confirmed { background-color: rgba(16, 185, 129, 0.2); color: var(--success); }
         .status-accepted { background-color: rgba(59, 130, 246, 0.2); color: #60a5fa; }
@@ -236,7 +471,6 @@
         .status-ready { background-color: rgba(16, 185, 129, 0.3); color: #34d399; border: 1px solid var(--success); }
         .status-handed_over { background-color: rgba(107, 114, 128, 0.2); color: var(--text-secondary); }
         .status-rejected { background-color: rgba(239, 68, 68, 0.1); color: var(--danger); text-decoration: line-through; }
-        .status-unknown { background-color: rgba(107, 114, 128, 0.2); color: var(--text-secondary); }
 
         .btn-open {
             background-color: var(--accent);
@@ -251,12 +485,19 @@
             min-height: 48px;
             box-shadow: 0 4px 15px var(--accent-glow);
         }
-        .btn-open:hover { background-color: var(--accent-light); transform: translateY(-1px); }
+
+        .btn-open:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-1px);
+        }
 
         /* --- Modal --- */
         .modal-overlay {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background-color: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(8px);
             display: none;
@@ -265,7 +506,11 @@
             z-index: 1000;
             padding: 20px;
         }
-        .modal-overlay.active { display: flex; }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
         .modal-content {
             background-color: var(--bg-card);
             border: 1px solid rgba(139, 92, 246, 0.3);
@@ -277,14 +522,31 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px var(--accent-glow);
             animation: modalIn 0.3s ease;
         }
-        @keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-        .modal-header { padding: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; }
-        .modal-header h2 { font-size: 1.4rem; color: var(--text-primary); }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+        }
+
         .btn-close {
             background-color: rgba(255, 255, 255, 0.1);
             border: none;
             color: var(--text-secondary);
-            width: 44px; height: 44px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             font-size: 1.5rem;
             cursor: pointer;
@@ -293,18 +555,76 @@
             justify-content: center;
             transition: all 0.2s;
         }
-        .btn-close:hover { background-color: rgba(239, 68, 68, 0.2); color: var(--danger); }
-        .modal-body { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
-        .info-section { background-color: rgba(0, 0, 0, 0.2); border-radius: 12px; padding: 20px; }
-        .info-section h4 { color: var(--accent-light); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
-        .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-        .info-row:last-child { border-bottom: none; }
-        .info-label { color: var(--text-secondary); }
-        .info-value { color: var(--text-primary); font-weight: 500; text-align: right; }
-        .phone-link { color: var(--accent-light); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
-        .phone-link:hover { text-decoration: underline; }
-        .status-selector { display: flex; flex-direction: column; gap: 12px; }
-        .status-selector label { color: var(--text-secondary); font-size: 0.9rem; }
+
+        .btn-close:hover {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .info-section {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .info-section h4 {
+            color: var(--accent-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .phone-link {
+            color: var(--accent-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .phone-link:hover {
+            text-decoration: underline;
+        }
+
+        .status-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .status-selector label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
         .status-select {
             background-color: var(--bg-primary);
             border: 1px solid rgba(139, 92, 246, 0.3);
@@ -316,8 +636,19 @@
             cursor: pointer;
             min-height: 56px;
         }
-        .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-        .modal-actions.single-column { grid-template-columns: 1fr; }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-actions.single-column {
+            grid-template-columns: 1fr;
+        }
+
         .btn-action {
             padding: 18px;
             border-radius: 12px;
@@ -332,27 +663,72 @@
             justify-content: center;
             gap: 8px;
         }
-        .btn-confirm { background-color: var(--success); color: white; grid-column: span 2; }
-        .modal-actions.single-column .btn-confirm { grid-column: span 1; }
+
+        .btn-confirm {
+            background-color: var(--success);
+            color: white;
+            grid-column: span 2;
+        }
+
+        .modal-actions.single-column .btn-confirm {
+            grid-column: span 1;
+        }
+
         .btn-confirm:hover { background-color: #059669; }
-        .btn-accept-car { background-color: var(--info); color: white; grid-column: span 2; }
-        .modal-actions.single-column .btn-accept-car { grid-column: span 1; }
+
+        .btn-accept-car {
+            background-color: var(--info);
+            color: white;
+            grid-column: span 2;
+        }
+
+        .modal-actions.single-column .btn-accept-car {
+            grid-column: span 1;
+        }
+
         .btn-accept-car:hover { background-color: #2563eb; }
-        .btn-contact { background-color: var(--accent); color: white; }
+
+        .btn-contact {
+            background-color: var(--accent);
+            color: white;
+        }
+
         .btn-contact:hover { background-color: var(--accent-light); }
-        .btn-date { background-color: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
+
+        .btn-date {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
         .btn-date:hover { background-color: rgba(255, 255, 255, 0.2); }
-        .btn-reject { background-color: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        .btn-reject {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
         .btn-reject:hover { background-color: rgba(239, 68, 68, 0.3); }
-        .btn-next-status { background-color: var(--accent); color: white; grid-column: span 2; }
-        .modal-actions.single-column .btn-next-status { grid-column: span 1; }
+
+        .btn-next-status {
+            background-color: var(--accent);
+            color: white;
+            grid-column: span 2;
+        }
+
+        .modal-actions.single-column .btn-next-status {
+            grid-column: span 1;
+        }
+
         .btn-next-status:hover { background-color: var(--accent-light); }
-        .btn-action:disabled { opacity: 0.5; cursor: not-allowed; }
 
         /* --- Date/Time Picker Modal --- */
         .datetime-modal {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background-color: rgba(0, 0, 0, 0.9);
             display: none;
             justify-content: center;
@@ -360,7 +736,11 @@
             z-index: 1001;
             padding: 20px;
         }
-        .datetime-modal.active { display: flex; }
+
+        .datetime-modal.active {
+            display: flex;
+        }
+
         .datetime-content {
             background-color: var(--bg-card);
             border: 1px solid rgba(139, 92, 246, 0.3);
@@ -370,9 +750,23 @@
             max-width: 400px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
         }
-        .datetime-content h3 { margin-bottom: 24px; font-size: 1.3rem; }
-        .datetime-field { margin-bottom: 20px; }
-        .datetime-field label { display: block; color: var(--text-secondary); margin-bottom: 8px; font-size: 0.95rem; }
+
+        .datetime-content h3 {
+            margin-bottom: 24px;
+            font-size: 1.3rem;
+        }
+
+        .datetime-field {
+            margin-bottom: 20px;
+        }
+
+        .datetime-field label {
+            display: block;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
         .datetime-field input {
             width: 100%;
             background-color: var(--bg-primary);
@@ -384,16 +778,46 @@
             outline: none;
             min-height: 56px;
         }
-        .datetime-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-        .datetime-actions { display: flex; gap: 12px; margin-top: 24px; }
-        .datetime-actions button { flex: 1; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; border: none; min-height: 52px; }
-        .btn-save-datetime { background-color: var(--accent); color: white; }
-        .btn-cancel-datetime { background-color: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
+
+        .datetime-field input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .datetime-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .datetime-actions button {
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            min-height: 52px;
+        }
+
+        .btn-save-datetime {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-cancel-datetime {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
 
         /* --- Reject Reason Modal --- */
         .reject-modal {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background-color: rgba(0, 0, 0, 0.9);
             display: none;
             justify-content: center;
@@ -401,7 +825,11 @@
             z-index: 1002;
             padding: 20px;
         }
-        .reject-modal.active { display: flex; }
+
+        .reject-modal.active {
+            display: flex;
+        }
+
         .reject-content {
             background-color: var(--bg-card);
             border: 1px solid rgba(239, 68, 68, 0.3);
@@ -411,10 +839,30 @@
             max-width: 450px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
         }
-        .reject-content h3 { margin-bottom: 16px; font-size: 1.3rem; color: var(--danger); }
-        .reject-content p { color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem; }
-        .reject-field { margin-bottom: 20px; }
-        .reject-field label { display: block; color: var(--text-secondary); margin-bottom: 8px; font-size: 0.95rem; }
+
+        .reject-content h3 {
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+            color: var(--danger);
+        }
+
+        .reject-content p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .reject-field {
+            margin-bottom: 20px;
+        }
+
+        .reject-field label {
+            display: block;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
         .reject-field textarea {
             width: 100%;
             background-color: var(--bg-primary);
@@ -428,11 +876,38 @@
             resize: vertical;
             font-family: inherit;
         }
-        .reject-field textarea:focus { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
-        .reject-actions { display: flex; gap: 12px; margin-top: 24px; }
-        .reject-actions button { flex: 1; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; border: none; min-height: 52px; }
-        .btn-confirm-reject { background-color: var(--danger); color: white; }
-        .btn-cancel-reject { background-color: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
+
+        .reject-field textarea:focus {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+        }
+
+        .reject-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .reject-actions button {
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            min-height: 52px;
+        }
+
+        .btn-confirm-reject {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-cancel-reject {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
 
         /* --- Toast Notification --- */
         .toast {
@@ -452,319 +927,437 @@
             transition: transform 0.3s ease;
             max-width: 350px;
         }
-        .toast.show { transform: translateX(0); }
-        .toast.error { border-color: var(--danger); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(239, 68, 68, 0.3); }
-        .toast-icon { font-size: 1.5rem; }
-        .toast-message { color: var(--text-primary); font-weight: 500; }
 
-        /* --- Loading State --- */
-        .loading-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: rgba(10, 10, 12, 0.9);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 3000;
+        .toast.show {
+            transform: translateX(0);
         }
-        .loading-overlay.show { display: flex; }
-        .loading-spinner {
-            width: 50px; height: 50px;
-            border: 4px solid rgba(139, 92, 246, 0.2);
-            border-top-color: var(--accent);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
+
+        .toast-icon {
+            font-size: 1.5rem;
         }
-        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .toast-message {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
 
         /* --- Settings View --- */
         .settings-card {
             background-color: var(--bg-card);
-            border: 1px solid rgba(139, 92, 246, 0.3);
+            border: 1px solid rgba(239, 68, 68, 0.3);
             border-radius: var(--border-radius);
             padding: 32px;
             text-align: center;
             max-width: 600px;
             margin: 0 auto;
         }
-        .settings-card h3 { color: var(--accent); margin-bottom: 16px; font-size: 1.3rem; }
-        .settings-card p { color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
+
+        .settings-card h3 {
+            color: var(--danger);
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .settings-card p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .btn-reset {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 56px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn-reset:hover {
+            background-color: #dc2626;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+        }
 
         /* --- Responsive --- */
         @media (max-width: 768px) {
-            .header { flex-direction: column; align-items: flex-start; }
-            .header-info { align-items: flex-start; width: 100%; }
-            .request-item { grid-template-columns: 1fr; }
-            .btn-open { width: 100%; }
-            .modal-actions { grid-template-columns: 1fr; }
-            .btn-confirm, .btn-accept-car, .btn-next-status { grid-column: span 1; }
-            .stats-grid { grid-template-columns: 1fr 1fr; }
-            .dashboard-sections { grid-template-columns: 1fr; }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .header-info {
+                align-items: flex-start;
+                width: 100%;
+            }
+
+            .request-item {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-open {
+                width: 100%;
+            }
+
+            .modal-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-confirm, .btn-accept-car, .btn-next-status {
+                grid-column: span 1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .dashboard-sections {
+                grid-template-columns: 1fr;
+            }
         }
+
         @media (max-width: 480px) {
-            .stats-grid { grid-template-columns: 1fr; }
-            .nav { padding: 12px 16px; }
-            .main-content { padding: 16px; }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav {
+                padding: 12px 16px;
+            }
+            
+            .main-content {
+                padding: 16px;
+            }
         }
+
         @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
-            .stats-grid { grid-template-columns: repeat(4, 1fr); }
-            .modal-content { max-width: 800px; }
-            .dashboard-sections { grid-template-columns: 1fr 1fr; }
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .modal-content {
+                max-width: 800px;
+            }
+
+            .dashboard-sections {
+                grid-template-columns: 1fr 1fr;
+            }
         }
+
         @media (min-width: 1024px) {
-            .dashboard-sections { grid-template-columns: 1fr 1fr; }
+            .dashboard-sections {
+                grid-template-columns: 1fr 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Loading Overlay -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner"></div>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-section">
+            <div class="logo">GARAGE<span>ONE</span></div>
+        </div>
+        <div class="header-info">
+            <div class="current-date" id="currentDate"></div>
+            <div class="demo-badge">ДЕМОНСТРАЦИОННЫЙ РЕЖИМ</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <button class="nav-btn" data-view="dashboard">Главная</button>
+        <button class="nav-btn" data-view="requests">Все заявки</button>
+        <button class="nav-btn" data-view="cars">Автомобили</button>
+        <button class="nav-btn" data-view="settings">Настройки</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Dashboard View -->
+        <div id="view-dashboard" class="view active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon new">📥</div>
+                        <div class="stat-label">Новые заявки</div>
+                    </div>
+                    <div class="stat-value" id="count-new">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon confirmed">✓</div>
+                        <div class="stat-label">Подтверждённые записи</div>
+                    </div>
+                    <div class="stat-value" id="count-confirmed">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon progress">🔧</div>
+                        <div class="stat-label">Автомобили в работе</div>
+                    </div>
+                    <div class="stat-value" id="count-progress">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon ready">⭐</div>
+                        <div class="stat-label">Готовы к выдаче</div>
+                    </div>
+                    <div class="stat-value" id="count-ready">0</div>
+                </div>
+            </div>
+
+            <div class="dashboard-sections">
+                <div class="dashboard-section">
+                    <div class="section-title">
+                        <span class="icon">📅</span>
+                        Записи на сегодня
+                    </div>
+                    <div class="today-list" id="todayList"></div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-title">
+                        <span class="icon">🆕</span>
+                        Последние заявки
+                    </div>
+                    <div class="recent-list" id="recentList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Requests View -->
+        <div id="view-requests" class="view">
+            <div class="controls">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по имени, телефону, автомобилю или номеру заявки...">
+            </div>
+            <div class="filter-chips" id="filterChips">
+                <div class="chip" data-filter="new">Новые</div>
+                <div class="chip" data-filter="confirmed">Подтверждённые</div>
+                <div class="chip" data-filter="progress">В работе</div>
+                <div class="chip" data-filter="ready">Готовы</div>
+                <div class="chip active" data-filter="all">Все</div>
+            </div>
+            <div class="requests-list" id="requestsList" style="margin-top: 24px;"></div>
+        </div>
+
+        <!-- Cars View -->
+        <div id="view-cars" class="view">
+            <h2 style="margin-bottom: 24px; color: var(--text-primary);">Автомобили в сервисе</h2>
+            <div class="requests-list" id="carsList"></div>
+        </div>
+
+        <!-- Settings View -->
+        <div id="view-settings" class="view">
+            <div class="settings-card">
+                <h3>⚠️ Сброс демонстрационных данных</h3>
+                <p>Это действие удалит все внесённые изменения и вернёт список заявок к исходному демонстрационному состоянию.</p>
+                <button class="btn-reset" onclick="resetData()">Сбросить к исходным данным</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Request Modal -->
+    <div class="modal-overlay" id="requestModal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modalTitle">Заявка #000</h2>
+                <button class="btn-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <h4>Клиент</h4>
+                    <div class="info-row">
+                        <span class="info-label">Имя</span>
+                        <span class="info-value" id="modalClientName">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Телефон</span>
+                        <a href="#" class="info-value phone-link" id="modalPhone">-</a>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Автомобиль</h4>
+                    <div class="info-row">
+                        <span class="info-label">Автомобиль</span>
+                        <span class="info-value" id="modalCar">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Год выпуска</span>
+                        <span class="info-value" id="modalYear">-</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Детали записи</h4>
+                    <div class="info-row">
+                        <span class="info-label">Услуга</span>
+                        <span class="info-value" id="modalService">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Дата и время</span>
+                        <span class="info-value" id="modalDateTime">-</span>
+                    </div>
+                    <div class="info-row" style="flex-direction: column; gap: 8px; margin-top: 8px;">
+                        <span class="info-label">Описание неисправности:</span>
+                        <span class="info-value" style="text-align: left; color: var(--text-secondary); font-weight: 400;" id="modalIssue">-</span>
+                    </div>
+                    <div class="info-row" style="flex-direction: column; gap: 8px; margin-top: 8px;" id="modalCommentsRow">
+                        <span class="info-label">Комментарий клиента:</span>
+                        <span class="info-value" style="text-align: left; color: var(--text-secondary); font-weight: 400;" id="modalComments">-</span>
+                    </div>
+                </div>
+
+                <div class="status-selector" id="statusSelectorBlock">
+                    <label>Изменить статус:</label>
+                    <select class="status-select" id="statusSelect">
+                        <option value="new">Новая заявка</option>
+                        <option value="confirmed">Запись подтверждена</option>
+                        <option value="accepted">Автомобиль принят</option>
+                        <option value="diagnostics">Диагностика</option>
+                        <option value="in_repair">В ремонте</option>
+                        <option value="ready">Готов к выдаче</option>
+                        <option value="handed_over">Выдан клиенту</option>
+                        <option value="rejected">Отклонена</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions" id="modalActions"></div>
+        </div>
     </div>
 
-    <!-- Main Panel (виден сразу) -->
-    <div id="mainPanel">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo-section">
-                <div class="logo">GARAGE<span>ONE</span></div>
+    <!-- Date/Time Picker Modal -->
+    <div class="datetime-modal" id="datetimeModal">
+        <div class="datetime-content">
+            <h3>Изменить дату и время</h3>
+            <div class="datetime-field">
+                <label>Новая дата:</label>
+                <input type="date" id="newDateInput">
             </div>
-            <div class="header-info">
-                <div class="current-date" id="currentDate"></div>
-                <div class="demo-badge">ДЕМО РЕЖИМ</div>
+            <div class="datetime-field">
+                <label>Новое время:</label>
+                <input type="time" id="newTimeInput">
             </div>
-        </header>
-
-        <!-- Navigation -->
-        <nav class="nav">
-            <button class="nav-btn" data-view="dashboard">Главная</button>
-            <button class="nav-btn active" data-view="requests">Все заявки</button>
-            <button class="nav-btn" data-view="cars">Автомобили</button>
-            <button class="nav-btn" data-view="settings">Настройки</button>
-        </nav>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            
-            <!-- Dashboard View -->
-            <div id="view-dashboard" class="view">
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <div class="stat-icon new">📥</div>
-                            <div class="stat-label">Новые заявки</div>
-                        </div>
-                        <div class="stat-value" id="count-new">0</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <div class="stat-icon confirmed">✓</div>
-                            <div class="stat-label">Подтверждённые записи</div>
-                        </div>
-                        <div class="stat-value" id="count-confirmed">0</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <div class="stat-icon progress">🔧</div>
-                            <div class="stat-label">Автомобили в работе</div>
-                        </div>
-                        <div class="stat-value" id="count-progress">0</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <div class="stat-icon ready">⭐</div>
-                            <div class="stat-label">Готовы к выдаче</div>
-                        </div>
-                        <div class="stat-value" id="count-ready">0</div>
-                    </div>
-                </div>
-
-                <div class="dashboard-sections">
-                    <div class="dashboard-section">
-                        <div class="section-title">
-                            <span class="icon">📅</span>
-                            Записи на сегодня
-                        </div>
-                        <div class="today-list" id="todayList"></div>
-                    </div>
-
-                    <div class="dashboard-section">
-                        <div class="section-title">
-                            <span class="icon">🆕</span>
-                            Последние заявки
-                        </div>
-                        <div class="recent-list" id="recentList"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Requests View -->
-            <div id="view-requests" class="view active">
-                <div class="controls">
-                    <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по имени, телефону, автомобилю или номеру заявки...">
-                </div>
-                <div class="filter-chips" id="filterChips">
-                    <div class="chip active" data-filter="new">Новые</div>
-                    <div class="chip" data-filter="confirmed">Подтверждённые</div>
-                    <div class="chip" data-filter="progress">В работе</div>
-                    <div class="chip" data-filter="ready">Готовы</div>
-                    <div class="chip" data-filter="all">Все</div>
-                </div>
-                <div class="requests-list" id="requestsList" style="margin-top: 24px;"></div>
-            </div>
-
-            <!-- Cars View -->
-            <div id="view-cars" class="view">
-                <h2 style="margin-bottom: 24px; color: var(--text-primary);">Автомобили в сервисе</h2>
-                <div class="requests-list" id="carsList"></div>
-            </div>
-
-            <!-- Settings View -->
-            <div id="view-settings" class="view">
-                <div class="settings-card">
-                    <h3>ℹ️ Демонстрационный режим</h3>
-                    <p>Это демонстрационная версия панели управления GARAGEONE. Авторизация отключена. Все данные загружаются из Supabase в реальном времени и обновляются каждые 10 секунд.</p>
-                    <p style="margin-top: 16px; font-size: 0.9rem;">Проект: <strong>LeadPilot AI</strong><br>Клиент: <strong>GARAGEONE</strong></p>
-                </div>
-            </div>
-
-        </main>
-
-        <!-- Request Modal -->
-        <div class="modal-overlay" id="requestModal" onclick="closeModalOnOverlay(event)">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <div class="modal-header">
-                    <h2 id="modalTitle">Заявка #000</h2>
-                    <button class="btn-close" onclick="closeModal()">×</button>
-                </div>
-                <div class="modal-body">
-                    <div class="info-section">
-                        <h4>Клиент</h4>
-                        <div class="info-row">
-                            <span class="info-label">Имя</span>
-                            <span class="info-value" id="modalClientName">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Телефон</span>
-                            <a href="#" class="info-value phone-link" id="modalPhone">-</a>
-                        </div>
-                    </div>
-
-                    <div class="info-section">
-                        <h4>Автомобиль</h4>
-                        <div class="info-row">
-                            <span class="info-label">Автомобиль</span>
-                            <span class="info-value" id="modalCar">-</span>
-                        </div>
-                    </div>
-
-                    <div class="info-section">
-                        <h4>Детали записи</h4>
-                        <div class="info-row">
-                            <span class="info-label">Услуга</span>
-                            <span class="info-value" id="modalService">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Дата и время</span>
-                            <span class="info-value" id="modalDateTime">-</span>
-                        </div>
-                        <div class="info-row" style="flex-direction: column; gap: 8px; margin-top: 8px;">
-                            <span class="info-label">Описание / комментарий:</span>
-                            <span class="info-value" style="text-align: left; color: var(--text-secondary); font-weight: 400;" id="modalComment">-</span>
-                        </div>
-                        <div class="info-row" style="flex-direction: column; gap: 8px; margin-top: 8px; display: none;" id="rejectReasonRow">
-                            <span class="info-label" style="color: var(--danger);">Причина отклонения:</span>
-                            <span class="info-value" style="text-align: left; color: var(--danger); font-weight: 400;" id="modalRejectReason">-</span>
-                        </div>
-                    </div>
-
-                    <div class="status-selector" id="statusSelectorBlock">
-                        <label>Изменить статус:</label>
-                        <select class="status-select" id="statusSelect"></select>
-                    </div>
-                </div>
-                <div class="modal-actions" id="modalActions"></div>
+            <div class="datetime-actions">
+                <button class="btn-cancel-datetime" onclick="closeDateTimeModal()">Отмена</button>
+                <button class="btn-save-datetime" onclick="saveDateTime()">Сохранить</button>
             </div>
         </div>
+    </div>
 
-        <!-- Date/Time Picker Modal -->
-        <div class="datetime-modal" id="datetimeModal">
-            <div class="datetime-content">
-                <h3>Изменить дату и время</h3>
-                <div class="datetime-field">
-                    <label>Новая дата:</label>
-                    <input type="date" id="newDateInput">
-                </div>
-                <div class="datetime-field">
-                    <label>Новое время:</label>
-                    <input type="time" id="newTimeInput">
-                </div>
-                <div class="datetime-actions">
-                    <button class="btn-cancel-datetime" onclick="closeDateTimeModal()">Отмена</button>
-                    <button class="btn-save-datetime" onclick="saveDateTime()">Сохранить</button>
-                </div>
+    <!-- Reject Reason Modal -->
+    <div class="reject-modal" id="rejectModal">
+        <div class="reject-content">
+            <h3>Отклонить заявку</h3>
+            <p>Вы уверены, что хотите отклонить эту заявку? Укажите причину (необязательно):</p>
+            <div class="reject-field">
+                <label>Причина отклонения:</label>
+                <textarea id="rejectReason" placeholder="Например: нет свободных мест в указанное время..."></textarea>
+            </div>
+            <div class="reject-actions">
+                <button class="btn-cancel-reject" onclick="closeRejectModal()">Отмена</button>
+                <button class="btn-confirm-reject" onclick="confirmReject()">Отклонить</button>
             </div>
         </div>
+    </div>
 
-        <!-- Reject Reason Modal -->
-        <div class="reject-modal" id="rejectModal">
-            <div class="reject-content">
-                <h3>Отклонить заявку</h3>
-                <p>Вы уверены, что хотите отклонить эту заявку? Укажите причину (необязательно):</p>
-                <div class="reject-field">
-                    <label>Причина отклонения:</label>
-                    <textarea id="rejectReason" placeholder="Например: нет свободных мест в указанное время..."></textarea>
-                </div>
-                <div class="reject-actions">
-                    <button class="btn-cancel-reject" onclick="closeRejectModal()">Отмена</button>
-                    <button class="btn-confirm-reject" onclick="confirmReject()">Отклонить</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Toast Notification -->
-        <div class="toast" id="toast">
-            <span class="toast-icon" id="toastIcon">✓</span>
-            <span class="toast-message" id="toastMessage">Успешно</span>
-        </div>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message" id="toastMessage">Успешно</span>
     </div>
 
     <script>
-        // ============================================
-        // SUPABASE CONFIG
-        // ============================================
-        const SUPABASE_URL = 'https://yxxraftvmkrhviyemjwc.supabase.co';
-        const SUPABASE_KEY = 'ВСТАВЬТЕ_СЮДА_PUBLISHABLE_KEY';
-        
-        let supabase = null;
-        let supabaseReady = false;
-
-        if (typeof window.supabase !== 'undefined') {
-            if (!SUPABASE_KEY || SUPABASE_KEY.includes('ВСТАВЬТЕ') || SUPABASE_KEY.trim() === '') {
-                console.error('Supabase ключ не настроен. Вставьте настоящий publishable key.');
-            } else {
-                try {
-                    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-                    supabaseReady = true;
-                    console.log('Supabase клиент инициализирован (демо-режим без авторизации)');
-                } catch (err) {
-                    console.error('Ошибка инициализации Supabase:', err);
-                }
+        // --- Data & State ---
+        const defaultRequests = [
+            {
+                id: '1001',
+                clientName: 'Алексей Петров',
+                phone: '+7 (999) 123-45-67',
+                carMake: 'Toyota',
+                carModel: 'Camry',
+                carYear: 2020,
+                service: 'Замена масла и фильтров',
+                issueDescription: 'Плановое ТО, пробег 45000 км.',
+                date: '2026-12-05',
+                time: '10:00',
+                status: 'new',
+                comments: 'Позвоните за час до визита, пожалуйста.',
+                rejectReason: ''
+            },
+            {
+                id: '1002',
+                clientName: 'Мария Сидорова',
+                phone: '+7 (999) 987-65-43',
+                carMake: 'Kia',
+                carModel: 'Sportage',
+                carYear: 2019,
+                service: 'Диагностика подвески',
+                issueDescription: 'Стук спереди справа при проезде неровностей.',
+                date: '2026-12-04',
+                time: '14:30',
+                status: 'confirmed',
+                comments: '',
+                rejectReason: ''
+            },
+            {
+                id: '1003',
+                clientName: 'Иван Волков',
+                phone: '+7 (999) 456-78-90',
+                carMake: 'BMW',
+                carModel: 'X5',
+                carYear: 2021,
+                service: 'Замена тормозных колодок',
+                issueDescription: 'Скрип при торможении, горит индикатор износа.',
+                date: '2026-12-03',
+                time: '09:00',
+                status: 'in_repair',
+                comments: 'Использовать только оригинальные запчасти.',
+                rejectReason: ''
+            },
+            {
+                id: '1004',
+                clientName: 'Дмитрий Козлов',
+                phone: '+7 (999) 111-22-33',
+                carMake: 'Hyundai',
+                carModel: 'Solaris',
+                carYear: 2018,
+                service: 'Ремонт кондиционера',
+                issueDescription: 'Не холодит, возможен утечка фреона.',
+                date: '2026-12-02',
+                time: '11:00',
+                status: 'ready',
+                comments: 'Готов к выдаче, ожидает оплаты.',
+                rejectReason: ''
+            },
+            {
+                id: '1005',
+                clientName: 'Ольга Новикова',
+                phone: '+7 (999) 444-55-66',
+                carMake: 'Volkswagen',
+                carModel: 'Polo',
+                carYear: 2022,
+                service: 'Компьютерная диагностика',
+                issueDescription: 'Ошибка двигателя Check Engine.',
+                date: '2026-12-06',
+                time: '16:00',
+                status: 'new',
+                comments: 'Машина на гарантии, нужна официальная бумага.',
+                rejectReason: ''
             }
-        } else {
-            console.error('Supabase JS не загружен');
-        }
+        ];
 
-        // ============================================
-        // STATE
-        // ============================================
         let requests = [];
         let currentFilter = 'new';
         let currentModalId = null;
-        let autoRefreshInterval = null;
-
-        const ALLOWED_STATUSES = ['new', 'confirmed', 'accepted', 'diagnostics', 'in_repair', 'ready', 'handed_over', 'rejected'];
 
         const statusLabels = {
             'new': 'Новая заявка',
@@ -777,6 +1370,7 @@
             'rejected': 'Отклонена'
         };
 
+        // Последовательный workflow статусов
         const statusWorkflow = {
             'new': ['confirmed', 'rejected'],
             'confirmed': ['accepted', 'rejected'],
@@ -796,219 +1390,127 @@
             'ready': '🚗 Выдать клиенту'
         };
 
-        // ============================================
-        // STATUS VALIDATION
-        // ============================================
-        function isValidStatus(status) {
-            return ALLOWED_STATUSES.includes(status);
-        }
-
-        function getStatusLabel(status) {
-            if (isValidStatus(status)) {
-                return statusLabels[status] || 'Неизвестный статус';
-            }
-            return 'Неизвестный статус';
-        }
-
-        function getStatusClass(status) {
-            if (isValidStatus(status)) {
-                return 'status-' + status;
-            }
-            return 'status-unknown';
-        }
-
-        // ============================================
-        // HELPERS
-        // ============================================
+        // --- Helper: получение локальной даты в формате YYYY-MM-DD ---
         function getLocalToday() {
             const now = new Date();
             const year = now.getFullYear();
             const month = String(now.getMonth() + 1).padStart(2, '0');
             const day = String(now.getDate()).padStart(2, '0');
-            return year + '-' + month + '-' + day;
+            return `${year}-${month}-${day}`;
         }
 
-        function normalizePhone(phone) {
-            if (!phone) return '';
-            return String(phone).replace(/\D/g, '');
-        }
+        // --- Initialization ---
+        function init() {
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ru-RU', dateOptions);
 
-        function matchesPhoneSearch(phone, query) {
-            const normalized = normalizePhone(phone);
-            const queryDigits = String(query).replace(/\D/g, '');
-            if (!queryDigits) return false;
-            return normalized.endsWith(queryDigits);
-        }
-
-        function getAllowedStatuses(currentStatus) {
-            if (!isValidStatus(currentStatus)) {
-                return ['new'];
-            }
-            const allowed = [currentStatus];
-            const nextStatuses = statusWorkflow[currentStatus] || [];
-            return allowed.concat(nextStatuses);
-        }
-
-        function isStatusTransitionAllowed(currentStatus, newStatus) {
-            if (!isValidStatus(currentStatus) || !isValidStatus(newStatus)) {
-                return false;
-            }
-            if (currentStatus === newStatus) return true;
-            const allowed = statusWorkflow[currentStatus] || [];
-            return allowed.includes(newStatus);
-        }
-
-        function formatDate(dateString) {
-            if (!dateString) return '-';
-            const parts = dateString.split('-');
-            if (parts.length !== 3) return '-';
-            return parts[2] + '.' + parts[1] + '.' + parts[0];
-        }
-
-        function transformRequest(dbRecord) {
-            if (!dbRecord) return null;
-
-            let status = dbRecord.status || 'new';
-            if (!isValidStatus(status)) {
-                console.warn('Неизвестный статус заявки ID=' + dbRecord.id + ': "' + status + '". Установлен "new".');
-                status = 'new';
-            }
-
-            return {
-                id: dbRecord.id,
-                client_name: dbRecord.client_name || 'Не указано',
-                phone: dbRecord.phone || '-',
-                car: dbRecord.car || 'Не указан',
-                service: dbRecord.service || 'Не указана',
-                desired_date: dbRecord.desired_date || '',
-                desired_time: dbRecord.desired_time || '',
-                comment: dbRecord.comment || '',
-                reject_reason: dbRecord.reject_reason || null,
-                status: status,
-                created_at: dbRecord.created_at
-            };
-        }
-
-        // ============================================
-        // TOAST
-        // ============================================
-        function showToast(message, isError) {
-            if (isError === undefined) isError = false;
-            var toast = document.getElementById('toast');
-            var toastIcon = document.getElementById('toastIcon');
-            document.getElementById('toastMessage').textContent = message;
-            toastIcon.textContent = isError ? '✕' : '✓';
-            toast.className = 'toast show' + (isError ? ' error' : '');
-            
-            setTimeout(function() {
-                toast.classList.remove('show');
-            }, 3000);
-        }
-
-        // ============================================
-        // LOADING
-        // ============================================
-        function showLoading() {
-            document.getElementById('loadingOverlay').classList.add('show');
-        }
-
-        function hideLoading() {
-            document.getElementById('loadingOverlay').classList.remove('show');
-        }
-
-        // ============================================
-        // DATA LOADING (из Supabase, без авторизации)
-        // ============================================
-        async function loadRequests(showOverlay) {
-            if (!supabaseReady) {
-                showToast('Supabase не подключён. Проверьте publishable key.', true);
-                return;
-            }
-
-            if (showOverlay === undefined) showOverlay = true;
-
-            if (showOverlay) {
-                showLoading();
-            }
-
-            try {
-                var result = await supabase
-                    .from('requests')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-
-                if (result.error) {
-                    console.error('Supabase error:', result.error);
-                    var errorMsg = 'Ошибка загрузки заявок';
-                    if (result.error.message) {
-                        errorMsg += ': ' + result.error.message;
-                    }
-                    showToast(errorMsg, true);
-                    return;
-                }
-
-                if (result.data && Array.isArray(result.data)) {
-                    var transformed = [];
-                    for (var i = 0; i < result.data.length; i++) {
-                        var req = transformRequest(result.data[i]);
-                        if (req) {
-                            transformed.push(req);
-                        }
-                    }
-                    requests = transformed;
-                    renderAll();
-                } else {
-                    if (requests.length === 0) {
-                        showToast('Не удалось загрузить заявки. Проверьте подключение к интернету.', true);
+            // Безопасная загрузка данных из localStorage
+            const saved = localStorage.getItem('garageone_admin_demo_data');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        requests = parsed;
                     } else {
-                        showToast('Не удалось обновить заявки. Используются предыдущие данные.', true);
+                        requests = JSON.parse(JSON.stringify(defaultRequests));
                     }
+                } catch (error) {
+                    console.error('Ошибка загрузки данных из localStorage:', error);
+                    requests = JSON.parse(JSON.stringify(defaultRequests));
                 }
-            } catch (err) {
-                console.error('Load error:', err);
-                if (requests.length === 0) {
-                    showToast('Ошибка подключения к базе данных', true);
-                } else {
-                    showToast('Не удалось обновить заявки. Используются предыдущие данные.', true);
+            } else {
+                requests = JSON.parse(JSON.stringify(defaultRequests));
+            }
+            saveDataSilent();
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchView(this.dataset.view);
+                });
+            });
+
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    setFilter(this.dataset.filter);
+                });
+            });
+
+            document.getElementById('searchInput').addEventListener('input', renderRequests);
+
+            document.getElementById('statusSelect').addEventListener('change', function() {
+                if (currentModalId) {
+                    updateRequestStatus(currentModalId, this.value);
                 }
-            } finally {
-                hideLoading();
-            }
-        }
+            });
 
-        function startAutoRefresh() {
-            stopAutoRefresh();
-            autoRefreshInterval = setInterval(function() {
-                loadRequests(false);
-            }, 10000);
-        }
+            // Установить начальную активную вкладку на "Все заявки" с фильтром "Новые"
+            document.querySelector('.nav-btn[data-view="requests"]').classList.add('active');
+            document.querySelector('.nav-btn[data-view="dashboard"]').classList.remove('active');
+            document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+            document.getElementById('view-requests').classList.add('active');
+            
+            // Установить фильтр "Новые" по умолчанию
+            currentFilter = 'new';
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.filter === 'new');
+            });
 
-        function stopAutoRefresh() {
-            if (autoRefreshInterval) {
-                clearInterval(autoRefreshInterval);
-                autoRefreshInterval = null;
-            }
-        }
-
-        // ============================================
-        // RENDERING
-        // ============================================
-        function renderAll() {
             renderDashboard();
             renderRequests();
             renderCars();
         }
 
-        function renderDashboard() {
-            var counts = { new: 0, confirmed: 0, progress: 0, ready: 0 };
-
-            for (var i = 0; i < requests.length; i++) {
-                var r = requests[i];
-                if (r.status === 'new') counts.new++;
-                else if (r.status === 'confirmed') counts.confirmed++;
-                else if (r.status === 'accepted' || r.status === 'diagnostics' || r.status === 'in_repair') counts.progress++;
-                else if (r.status === 'ready') counts.ready++;
+        function saveData() {
+            try {
+                localStorage.setItem('garageone_admin_demo_data', JSON.stringify(requests));
+            } catch (error) {
+                console.error('Ошибка сохранения данных:', error);
             }
+            renderDashboard();
+            renderRequests();
+            renderCars();
+        }
+
+        function saveDataSilent() {
+            try {
+                localStorage.setItem('garageone_admin_demo_data', JSON.stringify(requests));
+            } catch (error) {
+                console.error('Ошибка сохранения данных:', error);
+            }
+        }
+
+        function resetData() {
+            if (confirm('Вы уверены? Все изменения будут потеряны.')) {
+                try {
+                    localStorage.removeItem('garageone_admin_demo_data');
+                } catch (error) {
+                    console.error('Ошибка очистки localStorage:', error);
+                }
+                requests = JSON.parse(JSON.stringify(defaultRequests));
+                saveData();
+                showToast('Данные сброшены к исходным');
+                switchView('dashboard');
+            }
+        }
+
+        // --- Navigation ---
+        function switchView(viewName) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === viewName);
+            });
+
+            document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+            document.getElementById(`view-${viewName}`).classList.add('active');
+        }
+
+        // --- Dashboard ---
+        function renderDashboard() {
+            const counts = {
+                new: requests.filter(r => r.status === 'new').length,
+                confirmed: requests.filter(r => r.status === 'confirmed').length,
+                progress: requests.filter(r => ['accepted', 'diagnostics', 'in_repair'].includes(r.status)).length,
+                ready: requests.filter(r => r.status === 'ready').length
+            };
 
             document.getElementById('count-new').textContent = counts.new;
             document.getElementById('count-confirmed').textContent = counts.confirmed;
@@ -1020,358 +1522,194 @@
         }
 
         function renderTodayList() {
-            var today = getLocalToday();
-            var todayRequests = [];
-            for (var i = 0; i < requests.length; i++) {
-                var r = requests[i];
-                if (r.desired_date === today && r.status !== 'handed_over' && r.status !== 'rejected') {
-                    todayRequests.push(r);
-                }
-            }
-            todayRequests.sort(function(a, b) {
-                return (a.desired_time || '').localeCompare(b.desired_time || '');
-            });
+            // Используем локальную дату вместо UTC
+            const today = getLocalToday();
+            const todayRequests = requests
+                .filter(r => r.date === today && !['handed_over', 'rejected'].includes(r.status))
+                .sort((a, b) => a.time.localeCompare(b.time));
 
-            var container = document.getElementById('todayList');
-            container.innerHTML = '';
+            const container = document.getElementById('todayList');
             
             if (todayRequests.length === 0) {
-                var empty = document.createElement('div');
-                empty.className = 'empty-section';
-                empty.textContent = 'На сегодня записей нет';
-                container.appendChild(empty);
+                container.innerHTML = '<div class="empty-section">На сегодня записей нет</div>';
                 return;
             }
 
-            for (var i = 0; i < todayRequests.length; i++) {
-                (function(req) {
-                    var item = document.createElement('div');
-                    item.className = 'today-item';
-                    
-                    var info = document.createElement('div');
-                    info.className = 'today-item-info';
-                    
-                    var h4 = document.createElement('h4');
-                    h4.textContent = req.car;
-                    info.appendChild(h4);
-                    
-                    var p = document.createElement('p');
-                    p.textContent = req.client_name + ' • ' + req.service;
-                    info.appendChild(p);
-                    
-                    var time = document.createElement('div');
-                    time.className = 'today-time';
-                    time.textContent = req.desired_time || '-';
-                    
-                    item.appendChild(info);
-                    item.appendChild(time);
-                    
-                    item.addEventListener('click', function() { openModal(req.id); });
-                    container.appendChild(item);
-                })(todayRequests[i]);
-            }
+            container.innerHTML = todayRequests.map(req => `
+                <div class="today-item" onclick="openModal('${req.id}')">
+                    <div class="today-item-info">
+                        <h4>${req.carMake} ${req.carModel}</h4>
+                        <p>${req.clientName} • ${req.service}</p>
+                    </div>
+                    <div class="today-time">${req.time}</div>
+                </div>
+            `).join('');
         }
 
         function renderRecentList() {
-            var recentRequests = [];
-            for (var i = 0; i < requests.length; i++) {
-                if (requests[i].status === 'new') {
-                    recentRequests.push(requests[i]);
-                }
-            }
-            recentRequests = recentRequests.slice(0, 3);
+            const recentRequests = requests
+                .filter(r => r.status === 'new')
+                .slice(0, 3);
 
-            var container = document.getElementById('recentList');
-            container.innerHTML = '';
+            const container = document.getElementById('recentList');
             
             if (recentRequests.length === 0) {
-                var empty = document.createElement('div');
-                empty.className = 'empty-section';
-                empty.textContent = 'Новых заявок нет';
-                container.appendChild(empty);
+                container.innerHTML = '<div class="empty-section">Новых заявок нет</div>';
                 return;
             }
 
-            for (var i = 0; i < recentRequests.length; i++) {
-                (function(req) {
-                    var item = document.createElement('div');
-                    item.className = 'recent-item';
-                    
-                    var info = document.createElement('div');
-                    info.className = 'recent-item-info';
-                    
-                    var h4 = document.createElement('h4');
-                    h4.textContent = req.client_name;
-                    info.appendChild(h4);
-                    
-                    var p = document.createElement('p');
-                    p.textContent = req.car + ' • ' + req.service;
-                    info.appendChild(p);
-                    
-                    item.appendChild(info);
-                    
-                    var badge = document.createElement('span');
-                    badge.className = 'status-badge status-new';
-                    badge.textContent = 'NEW';
-                    item.appendChild(badge);
-                    
-                    item.addEventListener('click', function() { openModal(req.id); });
-                    container.appendChild(item);
-                })(recentRequests[i]);
-            }
+            container.innerHTML = recentRequests.map(req => `
+                <div class="recent-item" onclick="openModal('${req.id}')">
+                    <div class="recent-item-info">
+                        <h4>${req.clientName}</h4>
+                        <p>${req.carMake} ${req.carModel} • ${req.service}</p>
+                    </div>
+                    <span class="status-badge status-new">NEW</span>
+                </div>
+            `).join('');
         }
 
+        // --- Requests List ---
         function setFilter(filter) {
             currentFilter = filter;
-            var chips = document.querySelectorAll('.chip');
-            for (var i = 0; i < chips.length; i++) {
-                chips[i].classList.toggle('active', chips[i].dataset.filter === filter);
-            }
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.filter === filter);
+            });
             renderRequests();
         }
 
         function renderRequests() {
-            var searchTerm = document.getElementById('searchInput').value.trim();
-            var listContainer = document.getElementById('requestsList');
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            const listContainer = document.getElementById('requestsList');
             listContainer.innerHTML = '';
 
-            var filtered = [];
-            for (var i = 0; i < requests.length; i++) {
-                var req = requests[i];
-                var matchesSearch = true;
-                
+            const filtered = requests.filter(req => {
+                // Поиск по имени, телефону, автомобилю и номеру заявки
+                let matchesSearch = true;
                 if (searchTerm) {
-                    var searchLower = searchTerm.toLowerCase();
-                    var queryDigits = searchTerm.replace(/\D/g, '');
-
-                    var textSearch = [
-                        req.client_name || '',
-                        req.car || '',
-                        String(req.id || ''),
-                        req.service || ''
+                    const searchableText = [
+                        req.clientName || '',
+                        req.phone || '',
+                        req.carMake || '',
+                        req.carModel || '',
+                        req.id || ''
                     ].join(' ').toLowerCase();
-
-                    var matchesText = textSearch.indexOf(searchLower) !== -1;
-                    var matchesPhone = queryDigits.length >= 1 && matchesPhoneSearch(req.phone, queryDigits);
-
-                    matchesSearch = matchesText || matchesPhone;
+                    matchesSearch = searchableText.includes(searchTerm);
                 }
                 
-                var matchesFilter = true;
+                let matchesFilter = true;
                 if (currentFilter === 'new') matchesFilter = req.status === 'new';
                 else if (currentFilter === 'confirmed') matchesFilter = req.status === 'confirmed';
-                else if (currentFilter === 'progress') matchesFilter = (req.status === 'accepted' || req.status === 'diagnostics' || req.status === 'in_repair');
+                else if (currentFilter === 'progress') matchesFilter = ['accepted', 'diagnostics', 'in_repair'].includes(req.status);
                 else if (currentFilter === 'ready') matchesFilter = req.status === 'ready';
 
-                if (matchesSearch && matchesFilter) {
-                    filtered.push(req);
-                }
-            }
+                return matchesSearch && matchesFilter;
+            });
 
             if (filtered.length === 0) {
-                var empty = document.createElement('div');
-                empty.style.textAlign = 'center';
-                empty.style.padding = '40px';
-                empty.style.color = 'var(--text-secondary)';
-                empty.textContent = 'Заявки не найдены';
-                listContainer.appendChild(empty);
+                listContainer.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-secondary);">Заявки не найдены</div>';
                 return;
             }
 
-            for (var i = 0; i < filtered.length; i++) {
-                (function(req) {
-                    var item = document.createElement('div');
-                    var extraClass = '';
-                    
-                    if (req.status === 'new') {
-                        extraClass = 'new-request';
-                    } else if (req.status === 'confirmed') {
-                        extraClass = 'confirmed-request';
-                    }
+            filtered.forEach(req => {
+                const item = document.createElement('div');
+                let extraClass = '';
+                let badge = '';
+                
+                if (req.status === 'new') {
+                    extraClass = 'new-request';
+                    badge = '<span class="new-badge">NEW</span>';
+                } else if (req.status === 'confirmed') {
+                    extraClass = 'confirmed-request';
+                    badge = '<span class="confirmed-badge">Клиент записан</span>';
+                }
 
-                    item.className = 'request-item ' + extraClass;
-                    
-                    var info = document.createElement('div');
-                    info.className = 'request-info';
-                    
-                    var h3 = document.createElement('h3');
-                    h3.textContent = '№' + req.id + ' • ' + req.car;
-                    
-                    if (req.status === 'new') {
-                        var badge = document.createElement('span');
-                        badge.className = 'new-badge';
-                        badge.textContent = 'NEW';
-                        h3.appendChild(badge);
-                    } else if (req.status === 'confirmed') {
-                        var badge = document.createElement('span');
-                        badge.className = 'confirmed-badge';
-                        badge.textContent = 'Клиент записан';
-                        h3.appendChild(badge);
-                    }
-                    
-                    info.appendChild(h3);
-                    
-                    var meta = document.createElement('div');
-                    meta.className = 'request-meta';
-                    
-                    var metaItems = [
-                        '👤 ' + req.client_name,
-                        '📞 ' + req.phone,
-                        '📅 ' + formatDate(req.desired_date) + (req.desired_time ? ' в ' + req.desired_time : ''),
-                        '🔧 ' + req.service
-                    ];
-                    
-                    for (var j = 0; j < metaItems.length; j++) {
-                        var span = document.createElement('span');
-                        span.textContent = metaItems[j];
-                        meta.appendChild(span);
-                    }
-                    
-                    info.appendChild(meta);
-                    item.appendChild(info);
-                    
-                    var actions = document.createElement('div');
-                    actions.style.display = 'flex';
-                    actions.style.flexDirection = 'column';
-                    actions.style.alignItems = 'flex-end';
-                    actions.style.gap = '12px';
-                    
-                    var statusBadge = document.createElement('span');
-                    statusBadge.className = 'status-badge ' + getStatusClass(req.status);
-                    statusBadge.textContent = getStatusLabel(req.status);
-                    actions.appendChild(statusBadge);
-                    
-                    var openBtn = document.createElement('button');
-                    openBtn.className = 'btn-open';
-                    openBtn.textContent = 'Открыть заявку';
-                    openBtn.addEventListener('click', function() { openModal(req.id); });
-                    actions.appendChild(openBtn);
-                    
-                    item.appendChild(actions);
-                    listContainer.appendChild(item);
-                })(filtered[i]);
-            }
+                item.className = `request-item ${extraClass}`;
+                item.innerHTML = `
+                    <div class="request-info">
+                        <h3>
+                            №${req.id} • ${req.carMake} ${req.carModel} (${req.carYear})
+                            ${badge}
+                        </h3>
+                        <div class="request-meta">
+                            <span>👤 ${req.clientName}</span>
+                            <span>📞 ${req.phone}</span>
+                            <span>📅 ${formatDate(req.date)} в ${req.time}</span>
+                            <span>🔧 ${req.service}</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 12px;">
+                        <span class="status-badge status-${req.status}">${statusLabels[req.status]}</span>
+                        <button class="btn-open" onclick="openModal('${req.id}')">Открыть заявку</button>
+                    </div>
+                `;
+                listContainer.appendChild(item);
+            });
         }
 
+        // --- Cars View ---
         function renderCars() {
-            var listContainer = document.getElementById('carsList');
+            const listContainer = document.getElementById('carsList');
             listContainer.innerHTML = '';
             
-            var activeCars = [];
-            for (var i = 0; i < requests.length; i++) {
-                var r = requests[i];
-                if (r.status === 'accepted' || r.status === 'diagnostics' || r.status === 'in_repair' || r.status === 'ready') {
-                    activeCars.push(r);
-                }
-            }
+            const activeCars = requests.filter(r => ['accepted', 'diagnostics', 'in_repair', 'ready'].includes(r.status));
             
             if (activeCars.length === 0) {
-                var empty = document.createElement('div');
-                empty.style.textAlign = 'center';
-                empty.style.padding = '40px';
-                empty.style.color = 'var(--text-secondary)';
-                empty.textContent = 'В данный момент автомобилей в работе нет';
-                listContainer.appendChild(empty);
+                listContainer.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-secondary);">В данный момент автомобилей в работе нет</div>';
                 return;
             }
 
-            for (var i = 0; i < activeCars.length; i++) {
-                (function(req) {
-                    var item = document.createElement('div');
-                    item.className = 'request-item';
-                    
-                    var info = document.createElement('div');
-                    info.className = 'request-info';
-                    
-                    var h3 = document.createElement('h3');
-                    h3.textContent = '№' + req.id + ' • ' + req.car;
-                    info.appendChild(h3);
-                    
-                    var meta = document.createElement('div');
-                    meta.className = 'request-meta';
-                    
-                    var metaItems = [
-                        '🔧 ' + req.service,
-                        '👤 ' + req.client_name,
-                        '📅 ' + formatDate(req.desired_date) + (req.desired_time ? ' в ' + req.desired_time : '')
-                    ];
-                    
-                    for (var j = 0; j < metaItems.length; j++) {
-                        var span = document.createElement('span');
-                        span.textContent = metaItems[j];
-                        meta.appendChild(span);
-                    }
-                    
-                    info.appendChild(meta);
-                    item.appendChild(info);
-                    
-                    var statusBadge = document.createElement('span');
-                    statusBadge.className = 'status-badge ' + getStatusClass(req.status);
-                    statusBadge.textContent = getStatusLabel(req.status);
-                    item.appendChild(statusBadge);
-                    
-                    listContainer.appendChild(item);
-                })(activeCars[i]);
-            }
+            activeCars.forEach(req => {
+                const item = document.createElement('div');
+                item.className = 'request-item';
+                item.innerHTML = `
+                    <div class="request-info">
+                        <h3>№${req.id} • ${req.carMake} ${req.carModel} <span style="color: var(--text-secondary); font-weight: 400;">${req.carYear}</span></h3>
+                        <div class="request-meta">
+                            <span>🔧 ${req.service}</span>
+                            <span>👤 ${req.clientName}</span>
+                            <span>📅 ${formatDate(req.date)} в ${req.time}</span>
+                        </div>
+                    </div>
+                    <span class="status-badge status-${req.status}">${statusLabels[req.status]}</span>
+                `;
+                listContainer.appendChild(item);
+            });
         }
 
-        // ============================================
-        // MODAL
-        // ============================================
+        // --- Modal ---
         function openModal(id) {
-            var req = null;
-            for (var i = 0; i < requests.length; i++) {
-                if (String(requests[i].id) === String(id)) {
-                    req = requests[i];
-                    break;
-                }
-            }
+            const req = requests.find(r => r.id === id);
             if (!req) return;
 
-            currentModalId = req.id;
-            document.getElementById('modalTitle').textContent = 'Заявка №' + req.id;
-            document.getElementById('modalClientName').textContent = req.client_name;
+            currentModalId = id;
+            document.getElementById('modalTitle').textContent = `Заявка №${req.id}`;
+            document.getElementById('modalClientName').textContent = req.clientName;
             
-            var phoneLink = document.getElementById('modalPhone');
+            const phoneLink = document.getElementById('modalPhone');
             phoneLink.textContent = req.phone;
-            phoneLink.href = 'tel:' + normalizePhone(req.phone);
+            phoneLink.href = `tel:${req.phone.replace(/\D/g, '')}`;
             
-            document.getElementById('modalCar').textContent = req.car;
+            document.getElementById('modalCar').textContent = `${req.carMake} ${req.carModel}`;
+            document.getElementById('modalYear').textContent = req.carYear;
             document.getElementById('modalService').textContent = req.service;
-            document.getElementById('modalDateTime').textContent = formatDate(req.desired_date) + (req.desired_time ? ' в ' + req.desired_time : '');
-            document.getElementById('modalComment').textContent = req.comment || 'Не указан';
-
-            var rejectReasonRow = document.getElementById('rejectReasonRow');
-            var modalRejectReason = document.getElementById('modalRejectReason');
-            if (req.status === 'rejected' && req.reject_reason) {
-                rejectReasonRow.style.display = 'flex';
-                modalRejectReason.textContent = req.reject_reason;
+            document.getElementById('modalDateTime').textContent = `${formatDate(req.date)} в ${req.time}`;
+            document.getElementById('modalIssue').textContent = req.issueDescription;
+            
+            const commentsRow = document.getElementById('modalCommentsRow');
+            if (req.comments) {
+                commentsRow.style.display = 'flex';
+                document.getElementById('modalComments').textContent = req.comments;
             } else {
-                rejectReasonRow.style.display = 'none';
-                modalRejectReason.textContent = '-';
+                commentsRow.style.display = 'none';
             }
 
-            var statusSelectorBlock = document.getElementById('statusSelectorBlock');
-            var statusSelect = document.getElementById('statusSelect');
-            var allowedStatuses = getAllowedStatuses(req.status);
-            var hasTransitions = allowedStatuses.length > 1;
-            
-            if (hasTransitions) {
-                statusSelectorBlock.style.display = 'flex';
-                statusSelect.innerHTML = '';
-                for (var i = 0; i < allowedStatuses.length; i++) {
-                    var status = allowedStatuses[i];
-                    var option = document.createElement('option');
-                    option.value = status;
-                    option.textContent = statusLabels[status] || status;
-                    if (status === req.status) {
-                        option.selected = true;
-                        option.textContent = 'Текущий: ' + (statusLabels[status] || status);
-                    }
-                    statusSelect.appendChild(option);
-                }
-            } else {
+            const statusSelectorBlock = document.getElementById('statusSelectorBlock');
+            if (req.status === 'new' || req.status === 'confirmed' || req.status === 'rejected' || req.status === 'handed_over') {
                 statusSelectorBlock.style.display = 'none';
+            } else {
+                statusSelectorBlock.style.display = 'flex';
+                document.getElementById('statusSelect').value = req.status;
             }
 
             renderModalActions(req.status);
@@ -1379,98 +1717,40 @@
         }
 
         function renderModalActions(status) {
-            var actionsContainer = document.getElementById('modalActions');
+            const actionsContainer = document.getElementById('modalActions');
             actionsContainer.innerHTML = '';
 
             if (status === 'new') {
                 actionsContainer.className = 'modal-actions single-column';
-                
-                var btn1 = document.createElement('button');
-                btn1.className = 'btn-action btn-confirm';
-                btn1.textContent = '✓ Подтвердить запись';
-                btn1.addEventListener('click', confirmRequest);
-                actionsContainer.appendChild(btn1);
-                
-                var btn2 = document.createElement('button');
-                btn2.className = 'btn-action btn-contact';
-                btn2.textContent = '📞 Связаться с клиентом';
-                btn2.addEventListener('click', contactClient);
-                actionsContainer.appendChild(btn2);
-                
-                var btn3 = document.createElement('button');
-                btn3.className = 'btn-action btn-reject';
-                btn3.textContent = '✕ Отклонить заявку';
-                btn3.addEventListener('click', openRejectModal);
-                actionsContainer.appendChild(btn3);
-                
+                actionsContainer.innerHTML = `
+                    <button class="btn-action btn-confirm" onclick="confirmRequest()">✓ Подтвердить запись</button>
+                    <button class="btn-action btn-contact" onclick="contactClient()">📞 Связаться с клиентом</button>
+                    <button class="btn-action btn-reject" onclick="openRejectModal()">✕ Отклонить заявку</button>
+                `;
             } else if (status === 'confirmed') {
                 actionsContainer.className = 'modal-actions single-column';
-                
-                var btn1 = document.createElement('button');
-                btn1.className = 'btn-action btn-accept-car';
-                btn1.textContent = '🚗 Автомобиль принят';
-                btn1.addEventListener('click', acceptCar);
-                actionsContainer.appendChild(btn1);
-                
-                var btn2 = document.createElement('button');
-                btn2.className = 'btn-action btn-contact';
-                btn2.textContent = '📞 Связаться с клиентом';
-                btn2.addEventListener('click', contactClient);
-                actionsContainer.appendChild(btn2);
-                
-                var btn3 = document.createElement('button');
-                btn3.className = 'btn-action btn-date';
-                btn3.textContent = '📅 Изменить дату и время';
-                btn3.addEventListener('click', openDateTimeModal);
-                actionsContainer.appendChild(btn3);
-                
-                var btn4 = document.createElement('button');
-                btn4.className = 'btn-action btn-reject';
-                btn4.textContent = '✕ Отклонить запись';
-                btn4.addEventListener('click', openRejectModal);
-                actionsContainer.appendChild(btn4);
-                
+                actionsContainer.innerHTML = `
+                    <button class="btn-action btn-accept-car" onclick="acceptCar()">🚗 Автомобиль принят</button>
+                    <button class="btn-action btn-contact" onclick="contactClient()">📞 Связаться с клиентом</button>
+                    <button class="btn-action btn-date" onclick="openDateTimeModal()">📅 Изменить дату и время</button>
+                    <button class="btn-action btn-reject" onclick="openRejectModal()">✕ Отклонить запись</button>
+                `;
             } else if (status === 'rejected' || status === 'handed_over') {
                 actionsContainer.className = 'modal-actions single-column';
-                
-                var btn1 = document.createElement('button');
-                btn1.className = 'btn-action btn-contact';
-                btn1.textContent = '📞 Связаться с клиентом';
-                btn1.addEventListener('click', contactClient);
-                actionsContainer.appendChild(btn1);
-                
-            } else if (isValidStatus(status)) {
-                actionsContainer.className = 'modal-actions';
-                var nextStatus = statusWorkflow[status] ? statusWorkflow[status][0] : null;
-                
-                if (nextStatus) {
-                    var btn1 = document.createElement('button');
-                    btn1.className = 'btn-action btn-next-status';
-                    btn1.textContent = nextStatusLabels[status] || 'Следующий этап';
-                    btn1.addEventListener('click', goToNextStatus);
-                    actionsContainer.appendChild(btn1);
-                }
-                
-                var btn2 = document.createElement('button');
-                btn2.className = 'btn-action btn-contact';
-                btn2.textContent = '📞 Связаться';
-                btn2.addEventListener('click', contactClient);
-                actionsContainer.appendChild(btn2);
-                
-                var btn3 = document.createElement('button');
-                btn3.className = 'btn-action btn-date';
-                btn3.textContent = '📅 Изменить дату';
-                btn3.addEventListener('click', openDateTimeModal);
-                actionsContainer.appendChild(btn3);
-                
+                actionsContainer.innerHTML = `
+                    <button class="btn-action btn-contact" onclick="contactClient()">📞 Связаться с клиентом</button>
+                `;
             } else {
-                actionsContainer.className = 'modal-actions single-column';
+                actionsContainer.className = 'modal-actions';
+                const nextStatus = statusWorkflow[status][0];
+                const nextButton = nextStatus ? 
+                    `<button class="btn-action btn-next-status" onclick="goToNextStatus()">${nextStatusLabels[status] || 'Следующий этап'}</button>` : '';
                 
-                var btn1 = document.createElement('button');
-                btn1.className = 'btn-action btn-contact';
-                btn1.textContent = '📞 Связаться с клиентом';
-                btn1.addEventListener('click', contactClient);
-                actionsContainer.appendChild(btn1);
+                actionsContainer.innerHTML = `
+                    ${nextButton}
+                    <button class="btn-action btn-contact" onclick="contactClient()">📞 Связаться</button>
+                    <button class="btn-action btn-date" onclick="openDateTimeModal()">📅 Изменить дату</button>
+                `;
             }
         }
 
@@ -1485,162 +1765,62 @@
             }
         }
 
-        // ============================================
-        // STATUS ACTIONS (через Supabase, анонимно)
-        // ============================================
-        async function updateStatusInSupabase(id, newStatus, additionalFields) {
-            if (!additionalFields) additionalFields = {};
-            
-            if (!supabaseReady) {
-                showToast('Supabase не подключён', true);
-                return false;
-            }
-
-            try {
-                var updateData = Object.assign({ status: newStatus }, additionalFields);
-                var result = await supabase
-                    .from('requests')
-                    .update(updateData)
-                    .eq('id', id);
-
-                if (result.error) {
-                    console.error('Update error:', result.error);
-                    showToast('Ошибка сохранения: ' + (result.error.message || 'неизвестная ошибка'), true);
-                    return false;
-                }
-                return true;
-            } catch (err) {
-                console.error('Update error:', err);
-                showToast('Ошибка подключения', true);
-                return false;
-            }
-        }
-
-        async function confirmRequest() {
+        // --- Status Actions ---
+        function confirmRequest() {
             if (!currentModalId) return;
-            var req = null;
-            for (var i = 0; i < requests.length; i++) {
-                if (String(requests[i].id) === String(currentModalId)) {
-                    req = requests[i];
-                    break;
-                }
-            }
-            if (!req) return;
-
-            if (!isStatusTransitionAllowed(req.status, 'confirmed')) {
-                showToast('Нельзя подтвердить эту заявку', true);
-                return;
-            }
-
-            var success = await updateStatusInSupabase(req.id, 'confirmed');
-            if (success) {
+            const req = requests.find(r => r.id === currentModalId);
+            if (req) {
+                req.status = 'confirmed';
+                saveData();
                 closeModal();
                 showToast('Запись успешно подтверждена');
-                await loadRequests(false);
+                
+                // Автоматический переход на вкладку "Все заявки" с фильтром "Подтверждённые"
                 switchView('requests');
                 setFilter('confirmed');
             }
         }
 
-        async function acceptCar() {
+        function acceptCar() {
             if (!currentModalId) return;
-            var req = null;
-            for (var i = 0; i < requests.length; i++) {
-                if (String(requests[i].id) === String(currentModalId)) {
-                    req = requests[i];
-                    break;
-                }
-            }
-            if (!req) return;
-
-            if (!isStatusTransitionAllowed(req.status, 'accepted')) {
-                showToast('Нельзя принять автомобиль', true);
-                return;
-            }
-
-            var success = await updateStatusInSupabase(req.id, 'accepted');
-            if (success) {
+            const req = requests.find(r => r.id === currentModalId);
+            if (req) {
+                req.status = 'accepted';
+                saveData();
                 closeModal();
                 showToast('Автомобиль принят в сервис');
-                await loadRequests(false);
-                switchView('requests');
-                setFilter('progress');
             }
         }
 
-        async function goToNextStatus() {
+        function goToNextStatus() {
             if (!currentModalId) return;
-            var req = null;
-            for (var i = 0; i < requests.length; i++) {
-                if (String(requests[i].id) === String(currentModalId)) {
-                    req = requests[i];
-                    break;
-                }
-            }
-            if (!req) return;
-
-            if (!isValidStatus(req.status)) {
-                showToast('Неизвестный статус заявки', true);
-                return;
-            }
-
-            var nextStatus = statusWorkflow[req.status] ? statusWorkflow[req.status][0] : null;
-            if (!nextStatus) {
-                showToast('Нет следующего этапа', true);
-                return;
-            }
-
-            var success = await updateStatusInSupabase(req.id, nextStatus);
-            if (success) {
+            const req = requests.find(r => r.id === currentModalId);
+            if (req && statusWorkflow[req.status] && statusWorkflow[req.status][0]) {
+                req.status = statusWorkflow[req.status][0];
+                saveData();
                 closeModal();
-                showToast('Статус изменён: ' + getStatusLabel(nextStatus));
-                await loadRequests(false);
+                showToast(`Статус изменён: ${statusLabels[req.status]}`);
             }
         }
 
-        async function updateRequestStatus(id, newStatus) {
-            var req = null;
-            for (var i = 0; i < requests.length; i++) {
-                if (String(requests[i].id) === String(id)) {
-                    req = requests[i];
-                    break;
-                }
-            }
-            if (!req) return;
-
-            if (!isStatusTransitionAllowed(req.status, newStatus)) {
-                showToast('Нельзя перейти из "' + getStatusLabel(req.status) + '" в "' + getStatusLabel(newStatus) + '"', true);
-                document.getElementById('statusSelect').value = req.status;
-                return;
-            }
-
-            if (req.status === newStatus) return;
-
-            var success = await updateStatusInSupabase(req.id, newStatus);
-            if (success) {
+        function updateRequestStatus(id, newStatus) {
+            const req = requests.find(r => r.id === id);
+            if (req) {
+                req.status = newStatus;
+                saveData();
                 closeModal();
-                showToast('Статус изменён: ' + getStatusLabel(newStatus));
-                await loadRequests(false);
+                showToast(`Статус изменён: ${statusLabels[newStatus]}`);
             }
         }
 
         function contactClient() {
-            if (!currentModalId) return;
-            var req = null;
-            for (var i = 0; i < requests.length; i++) {
-                if (String(requests[i].id) === String(currentModalId)) {
-                    req = requests[i];
-                    break;
-                }
-            }
+            const req = requests.find(r => r.id === currentModalId);
             if (req) {
-                window.location.href = 'tel:' + normalizePhone(req.phone);
+                window.location.href = `tel:${req.phone.replace(/\D/g, '')}`;
             }
         }
 
-        // ============================================
-        // REJECT FLOW
-        // ============================================
+        // --- Reject Flow ---
         function openRejectModal() {
             document.getElementById('rejectReason').value = '';
             document.getElementById('rejectModal').classList.add('active');
@@ -1650,51 +1830,26 @@
             document.getElementById('rejectModal').classList.remove('active');
         }
 
-        async function confirmReject() {
+        function confirmReject() {
             if (!currentModalId) return;
-            var req = null;
-            for (var i = 0; i < requests.length; i++) {
-                if (String(requests[i].id) === String(currentModalId)) {
-                    req = requests[i];
-                    break;
-                }
-            }
-            if (!req) return;
-
-            if (!isStatusTransitionAllowed(req.status, 'rejected')) {
-                showToast('Нельзя отклонить эту заявку', true);
-                closeRejectModal();
-                return;
-            }
-
-            var rejectReasonText = document.getElementById('rejectReason').value.trim();
-            var rejectReasonValue = rejectReasonText ? rejectReasonText : null;
-
-            var success = await updateStatusInSupabase(req.id, 'rejected', { reject_reason: rejectReasonValue });
-            if (success) {
+            const req = requests.find(r => r.id === currentModalId);
+            if (req) {
+                req.status = 'rejected';
+                req.rejectReason = document.getElementById('rejectReason').value;
+                saveData();
                 closeRejectModal();
                 closeModal();
                 showToast('Заявка отклонена');
-                await loadRequests(false);
             }
         }
 
-        // ============================================
-        // DATE/TIME MODAL
-        // ============================================
+        // --- Date/Time Modal ---
         function openDateTimeModal() {
-            if (!currentModalId) return;
-            var req = null;
-            for (var i = 0; i < requests.length; i++) {
-                if (String(requests[i].id) === String(currentModalId)) {
-                    req = requests[i];
-                    break;
-                }
-            }
+            const req = requests.find(r => r.id === currentModalId);
             if (!req) return;
 
-            document.getElementById('newDateInput').value = req.desired_date || '';
-            document.getElementById('newTimeInput').value = req.desired_time || '';
+            document.getElementById('newDateInput').value = req.date;
+            document.getElementById('newTimeInput').value = req.time;
             document.getElementById('datetimeModal').classList.add('active');
         }
 
@@ -1702,115 +1857,45 @@
             document.getElementById('datetimeModal').classList.remove('active');
         }
 
-        async function saveDateTime() {
-            if (!currentModalId) return;
-            var req = null;
-            for (var i = 0; i < requests.length; i++) {
-                if (String(requests[i].id) === String(currentModalId)) {
-                    req = requests[i];
-                    break;
-                }
-            }
+        function saveDateTime() {
+            const req = requests.find(r => r.id === currentModalId);
             if (!req) return;
 
-            var newDate = document.getElementById('newDateInput').value;
-            var newTime = document.getElementById('newTimeInput').value;
+            const newDate = document.getElementById('newDateInput').value;
+            const newTime = document.getElementById('newTimeInput').value;
 
-            if (!newDate || !newTime) {
-                showToast('Пожалуйста, выберите дату и время', true);
-                return;
-            }
-
-            if (!supabaseReady) {
-                showToast('Supabase не подключён', true);
-                return;
-            }
-
-            try {
-                var result = await supabase
-                    .from('requests')
-                    .update({ 
-                        desired_date: newDate,
-                        desired_time: newTime
-                    })
-                    .eq('id', req.id);
-
-                if (result.error) {
-                    console.error('Update error:', result.error);
-                    showToast('Ошибка сохранения: ' + (result.error.message || 'неизвестная ошибка'), true);
-                    return;
-                }
-
+            if (newDate && newTime) {
+                req.date = newDate;
+                req.time = newTime;
+                saveData();
                 closeDateTimeModal();
                 closeModal();
                 showToast('Дата и время обновлены');
-                await loadRequests(false);
-            } catch (err) {
-                console.error('Update error:', err);
-                showToast('Ошибка подключения', true);
+            } else {
+                alert('Пожалуйста, выберите дату и время');
             }
         }
 
-        // ============================================
-        // NAVIGATION
-        // ============================================
-        function switchView(viewName) {
-            var navBtns = document.querySelectorAll('.nav-btn');
-            for (var i = 0; i < navBtns.length; i++) {
-                navBtns[i].classList.toggle('active', navBtns[i].dataset.view === viewName);
-            }
-
-            var views = document.querySelectorAll('.view');
-            for (var i = 0; i < views.length; i++) {
-                views[i].classList.remove('active');
-            }
-            var targetView = document.getElementById('view-' + viewName);
-            if (targetView) targetView.classList.add('active');
+        // --- Toast Notification ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
         }
 
-        // ============================================
-        // INIT (без авторизации — сразу показываем панель)
-        // ============================================
-        document.addEventListener('DOMContentLoaded', function() {
-            // Показываем текущую дату
-            var dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ru-RU', dateOptions);
+        // --- Utilities ---
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const [year, month, day] = dateString.split('-');
+            return `${day}.${month}.${year}`;
+        }
 
-            if (!supabaseReady) {
-                showToast('Supabase не настроен. Вставьте publishable key в код панели.', true);
-                return;
-            }
-
-            // Сразу загружаем заявки и запускаем автообновление
-            loadRequests(true);
-            startAutoRefresh();
-
-            // Обработчики навигации
-            var navBtns = document.querySelectorAll('.nav-btn');
-            for (var i = 0; i < navBtns.length; i++) {
-                navBtns[i].addEventListener('click', function() {
-                    switchView(this.dataset.view);
-                });
-            }
-
-            // Обработчики фильтров
-            var chips = document.querySelectorAll('.chip');
-            for (var i = 0; i < chips.length; i++) {
-                chips[i].addEventListener('click', function() {
-                    setFilter(this.dataset.filter);
-                });
-            }
-
-            // Поиск
-            document.getElementById('searchInput').addEventListener('input', renderRequests);
-
-            // Селект статуса
-            document.getElementById('statusSelect').addEventListener('change', function() {
-                if (currentModalId) {
-                    updateRequestStatus(currentModalId, this.value);
-                }
-            });
-        });
+        // Start
+        init();
     </script>
 </body>
 </html>
