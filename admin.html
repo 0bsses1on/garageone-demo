@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GARAGEONE — Панель управления</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0c;
+            --bg-card: #16141f;
+            --bg-card-hover: #1e1b2e;
+            --accent: #8b5cf6;
+            --accent-light: #a78bfa;
+            --accent-glow: rgba(139, 92, 246, 0.35);
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header --- */
+        .header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .header-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .current-date {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-transform: capitalize;
+        }
+
+        .demo-badge {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Navigation --- */
+        .nav {
+            display: flex;
+            gap: 8px;
+            padding: 16px 24px;
+            background-color: var(--bg-primary);
+            overflow-x: auto;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-btn {
+            background-color: transparent;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--text-secondary);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            min-height: 48px;
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Dashboard Cards --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-light);
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        /* --- Requests List --- */
+        .controls {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        .chip.active {
+            background-color: rgba(139, 92, 246, 0.2);
+            border-color: var(--accent);
+            color: var(--accent-light);
+        }
+
+        .requests-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .request-item {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .request-item:hover {
+            background-color: var(--bg-card-hover);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .request-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .request-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .request-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-new { background-color: rgba(139, 92, 246, 0.2); color: var(--accent-light); }
+        .status-confirmed { background-color: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .status-accepted { background-color: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .status-diagnostics { background-color: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .status-in_repair { background-color: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .status-ready { background-color: rgba(16, 185, 129, 0.3); color: #34d399; border: 1px solid var(--success); }
+        .status-handed_over { background-color: rgba(107, 114, 128, 0.2); color: var(--text-secondary); }
+        .status-rejected { background-color: rgba(239, 68, 68, 0.1); color: var(--danger); text-decoration: line-through; }
+
+        .btn-open {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 48px;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-open:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px var(--accent-glow);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+        }
+
+        .btn-close {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-secondary);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn-close:hover {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .info-section {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .info-section h4 {
+            color: var(--accent-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .phone-link {
+            color: var(--accent-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .phone-link:hover {
+            text-decoration: underline;
+        }
+
+        .status-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .status-selector label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .status-select {
+            background-color: var(--bg-primary);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--text-primary);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            outline: none;
+            cursor: pointer;
+            min-height: 56px;
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-action {
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-confirm {
+            background-color: var(--success);
+            color: white;
+            grid-column: span 2;
+        }
+
+        .btn-confirm:hover { background-color: #059669; }
+
+        .btn-contact {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-contact:hover { background-color: var(--accent-light); }
+
+        .btn-date {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .btn-date:hover { background-color: rgba(255, 255, 255, 0.2); }
+
+        .btn-reject {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-reject:hover { background-color: rgba(239, 68, 68, 0.3); }
+
+        /* --- Settings View --- */
+        .settings-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .settings-card h3 {
+            color: var(--danger);
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+        .settings-card p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .btn-reset {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 56px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn-reset:hover {
+            background-color: #dc2626;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .header-info {
+                align-items: flex-start;
+                width: 100%;
+            }
+
+            .request-item {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-open {
+                width: 100%;
+            }
+
+            .modal-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-confirm {
+                grid-column: span 1;
+                order: -1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav {
+                padding: 12px 16px;
+            }
+            
+            .main-content {
+                padding: 16px;
+            }
+        }
+
+        /* Tablet landscape optimization */
+        @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .modal-content {
+                max-width: 800px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-section">
+            <div class="logo">GARAGE<span>ONE</span></div>
+        </div>
+        <div class="header-info">
+            <div class="current-date" id="currentDate"></div>
+            <div class="demo-badge">ДЕМОНСТРАЦИОННЫЙ РЕЖИМ</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <button class="nav-btn active" onclick="switchView('dashboard')">Главная</button>
+        <button class="nav-btn" onclick="switchView('requests')">Все заявки</button>
+        <button class="nav-btn" onclick="switchView('cars')">Автомобили</button>
+        <button class="nav-btn" onclick="switchView('settings')">Настройки</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Dashboard View -->
+        <div id="view-dashboard" class="view active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Новые заявки</div>
+                    <div class="stat-value" id="count-new">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Подтверждённые записи</div>
+                    <div class="stat-value" id="count-confirmed">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Автомобили в работе</div>
+                    <div class="stat-value" id="count-progress">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Готовы к выдаче</div>
+                    <div class="stat-value" id="count-ready">0</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                <p style="font-size: 1.1rem; margin-bottom: 16px;">💡 Совет: Используйте вкладку «Все заявки» для управления записями.</p>
+                <button class="btn-open" onclick="switchView('requests')" style="max-width: 300px; margin: 0 auto;">Перейти к заявкам</button>
+            </div>
+        </div>
+
+        <!-- Requests View -->
+        <div id="view-requests" class="view">
+            <div class="controls">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по имени или автомобилю..." oninput="renderRequests()">
+            </div>
+            <div class="filter-chips" id="filterChips">
+                <div class="chip active" onclick="setFilter('all')">Все</div>
+                <div class="chip" onclick="setFilter('new')">Новые</div>
+                <div class="chip" onclick="setFilter('confirmed')">Подтверждённые</div>
+                <div class="chip" onclick="setFilter('progress')">В работе</div>
+                <div class="chip" onclick="setFilter('ready')">Готовы</div>
+            </div>
+            <div class="requests-list" id="requestsList" style="margin-top: 24px;">
+                <!-- Requests will be injected here -->
+            </div>
+        </div>
+
+        <!-- Cars View (Simplified list of active cars) -->
+        <div id="view-cars" class="view">
+            <h2 style="margin-bottom: 24px; color: var(--text-primary);">Автомобили в сервисе</h2>
+            <div class="requests-list" id="carsList">
+                <!-- Active cars will be injected here -->
+            </div>
+        </div>
+
+        <!-- Settings View -->
+        <div id="view-settings" class="view">
+            <div class="settings-card">
+                <h3>⚠️ Сброс демонстрационных данных</h3>
+                <p>Это действие удалит все внесённые изменения и вернёт список заявок к исходному демонстрационному состоянию. Это полезно, если вы хотите показать прототип клиенту с чистого листа.</p>
+                <button class="btn-reset" onclick="resetData()">Сбросить к исходным данным</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="requestModal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modalTitle">Заявка #000</h2>
+                <button class="btn-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <h4>Клиент</h4>
+                    <div class="info-row">
+                        <span class="info-label">Имя</span>
+                        <span class="info-value" id="modalClientName">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Телефон</span>
+                        <a href="#" class="info-value phone-link" id="modalPhone">-</a>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Автомобиль</h4>
+                    <div class="info-row">
+                        <span class="info-label">Автомобиль</span>
+                        <span class="info-value" id="modalCar">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Год выпуска</span>
+                        <span class="info-value" id="modalYear">-</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Детали записи</h4>
+                    <div class="info-row">
+                        <span class="info-label">Услуга</span>
+                        <span class="info-value" id="modalService">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Дата и время</span>
+                        <span class="info-value" id="modalDateTime">-</span>
+                    </div>
+                    <div class="info-row" style="flex-direction: column; gap: 8px; margin-top: 8px;">
+                        <span class="info-label">Описание неисправности:</span>
+                        <span class="info-value" style="text-align: left; color: var(--text-secondary); font-weight: 400;" id="modalIssue">-</span>
+                    </div>
+                    <div class="info-row" style="flex-direction: column; gap: 8px; margin-top: 8px;" id="modalCommentsRow">
+                        <span class="info-label">Комментарий клиента:</span>
+                        <span class="info-value" style="text-align: left; color: var(--text-secondary); font-weight: 400;" id="modalComments">-</span>
+                    </div>
+                </div>
+
+                <div class="status-selector">
+                    <label>Изменить статус:</label>
+                    <select class="status-select" id="statusSelect" onchange="updateStatusFromModal()">
+                        <option value="new">Новая заявка</option>
+                        <option value="confirmed">Запись подтверждена</option>
+                        <option value="accepted">Автомобиль принят</option>
+                        <option value="diagnostics">Диагностика</option>
+                        <option value="in_repair">В ремонте</option>
+                        <option value="ready">Готов к выдаче</option>
+                        <option value="handed_over">Выдан клиенту</option>
+                        <option value="rejected">Отклонена</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-action btn-confirm" onclick="quickAction('confirmed')">✓ Подтвердить запись</button>
+                <button class="btn-action btn-contact" onclick="contactClient()">📞 Связаться</button>
+                <button class="btn-action btn-date" onclick="changeDate()">📅 Изменить дату</button>
+                <button class="btn-action btn-reject" onclick="quickAction('rejected')">✕ Отклонить</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Data & State ---
+        const defaultRequests = [
+            {
+                id: '1001',
+                clientName: 'Алексей Петров',
+                phone: '+7 (999) 123-45-67',
+                carMake: 'Toyota',
+                carModel: 'Camry',
+                carYear: 2020,
+                service: 'Замена масла и фильтров',
+                issueDescription: 'Плановое ТО, пробег 45000 км.',
+                date: '2026-12-05',
+                time: '10:00',
+                status: 'new',
+                comments: 'Позвоните за час до визита, пожалуйста.'
+            },
+            {
+                id: '1002',
+                clientName: 'Мария Сидорова',
+                phone: '+7 (999) 987-65-43',
+                carMake: 'Kia',
+                carModel: 'Sportage',
+                carYear: 2019,
+                service: 'Диагностика подвески',
+                issueDescription: 'Стук спереди справа при проезде неровностей.',
+                date: '2026-12-04',
+                time: '14:30',
+                status: 'confirmed',
+                comments: ''
+            },
+            {
+                id: '1003',
+                clientName: 'Иван Волков',
+                phone: '+7 (999) 456-78-90',
+                carMake: 'BMW',
+                carModel: 'X5',
+                carYear: 2021,
+                service: 'Замена тормозных колодок',
+                issueDescription: 'Скрип при торможении, горит индикатор износа.',
+                date: '2026-12-03',
+                time: '09:00',
+                status: 'in_repair',
+                comments: 'Использовать только оригинальные запчасти.'
+            },
+            {
+                id: '1004',
+                clientName: 'Дмитрий Козлов',
+                phone: '+7 (999) 111-22-33',
+                carMake: 'Hyundai',
+                carModel: 'Solaris',
+                carYear: 2018,
+                service: 'Ремонт кондиционера',
+                issueDescription: 'Не холодит, возможен утечка фреона.',
+                date: '2026-12-02',
+                time: '11:00',
+                status: 'ready',
+                comments: 'Готов к выдаче, ожидает оплаты.'
+            },
+            {
+                id: '1005',
+                clientName: 'Ольга Новикова',
+                phone: '+7 (999) 444-55-66',
+                carMake: 'Volkswagen',
+                carModel: 'Polo',
+                carYear: 2022,
+                service: 'Компьютерная диагностика',
+                issueDescription: 'Ошибка двигателя Check Engine.',
+                date: '2026-12-06',
+                time: '16:00',
+                status: 'new',
+                comments: 'Машина на гарантии, нужна официальная бумага.'
+            }
+        ];
+
+        let requests = [];
+        let currentFilter = 'all';
+        let currentModalId = null;
+
+        const statusLabels = {
+            'new': 'Новая заявка',
+            'confirmed': 'Запись подтверждена',
+            'accepted': 'Автомобиль принят',
+            'diagnostics': 'Диагностика',
+            'in_repair': 'В ремонте',
+            'ready': 'Готов к выдаче',
+            'handed_over': 'Выдан клиенту',
+            'rejected': 'Отклонена'
+        };
+
+        // --- Initialization ---
+        function init() {
+            // Set current date
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ru-RU', dateOptions);
+
+            // Load data
+            const saved = localStorage.getItem('garageone_admin_demo_data');
+            if (saved) {
+                requests = JSON.parse(saved);
+            } else {
+                requests = JSON.parse(JSON.stringify(defaultRequests));
+                saveData();
+            }
+
+            renderDashboard();
+            renderRequests();
+            renderCars();
+        }
+
+        function saveData() {
+            localStorage.setItem('garageone_admin_demo_data', JSON.stringify(requests));
+            renderDashboard();
+            renderRequests();
+            renderCars();
+        }
+
+        function resetData() {
+            if (confirm('Вы уверены? Все изменения будут потеряны.')) {
+                localStorage.removeItem('garageone_admin_demo_data');
+                requests = JSON.parse(JSON.stringify(defaultRequests));
+                saveData();
+                alert('Данные успешно сброшены к исходному состоянию.');
+                switchView('dashboard');
+            }
+        }
+
+        // --- Navigation ---
+        function switchView(viewName) {
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update views
+            document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+            document.getElementById(`view-${viewName}`).classList.add('active');
+        }
+
+        // --- Dashboard ---
+        function renderDashboard() {
+            const counts = {
+                new: requests.filter(r => r.status === 'new').length,
+                confirmed: requests.filter(r => r.status === 'confirmed').length,
+                progress: requests.filter(r => ['accepted', 'diagnostics', 'in_repair'].includes(r.status)).length,
+                ready: requests.filter(r => r.status === 'ready').length
+            };
+
+            document.getElementById('count-new').textContent = counts.new;
+            document.getElementById('count-confirmed').textContent = counts.confirmed;
+            document.getElementById('count-progress').textContent = counts.progress;
+            document.getElementById('count-ready').textContent = counts.ready;
+        }
+
+        // --- Requests List ---
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('active'));
+            event.target.classList.add('active');
+            renderRequests();
+        }
+
+        function renderRequests() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const listContainer = document.getElementById('requestsList');
+            listContainer.innerHTML = '';
+
+            const filtered = requests.filter(req => {
+                const matchesSearch = req.clientName.toLowerCase().includes(searchTerm) || 
+                                    req.carMake.toLowerCase().includes(searchTerm) || 
+                                    req.carModel.toLowerCase().includes(searchTerm);
+                
+                let matchesFilter = true;
+                if (currentFilter === 'new') matchesFilter = req.status === 'new';
+                else if (currentFilter === 'confirmed') matchesFilter = req.status === 'confirmed';
+                else if (currentFilter === 'progress') matchesFilter = ['accepted', 'diagnostics', 'in_repair'].includes(req.status);
+                else if (currentFilter === 'ready') matchesFilter = req.status === 'ready';
+
+                return matchesSearch && matchesFilter;
+            });
+
+            if (filtered.length === 0) {
+                listContainer.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-secondary);">Заявки не найдены</div>';
+                return;
+            }
+
+            filtered.forEach(req => {
+                const item = document.createElement('div');
+                item.className = 'request-item';
+                item.innerHTML = `
+                    <div class="request-info">
+                        <h3>${req.carMake} ${req.carModel} (${req.carYear})</h3>
+                        <div class="request-meta">
+                            <span>👤 ${req.clientName}</span>
+                            <span>📅 ${formatDate(req.date)} в ${req.time}</span>
+                            <span>🔧 ${req.service}</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 12px;">
+                        <span class="status-badge status-${req.status}">${statusLabels[req.status]}</span>
+                        <button class="btn-open" onclick="openModal('${req.id}')">Открыть заявку</button>
+                    </div>
+                `;
+                listContainer.appendChild(item);
+            });
+        }
+
+        // --- Cars View ---
+        function renderCars() {
+            const listContainer = document.getElementById('carsList');
+            listContainer.innerHTML = '';
+            
+            const activeCars = requests.filter(r => ['accepted', 'diagnostics', 'in_repair', 'ready'].includes(r.status));
+            
+            if (activeCars.length === 0) {
+                listContainer.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-secondary);">В данный момент автомобилей в работе нет</div>';
+                return;
+            }
+
+            activeCars.forEach(req => {
+                const item = document.createElement('div');
+                item.className = 'request-item';
+                item.innerHTML = `
+                    <div class="request-info">
+                        <h3>${req.carMake} ${req.carModel} <span style="color: var(--text-secondary); font-weight: 400;">${req.carYear}</span></h3>
+                        <div class="request-meta">
+                            <span>🔧 ${req.service}</span>
+                            <span>👤 ${req.clientName}</span>
+                        </div>
+                    </div>
+                    <span class="status-badge status-${req.status}">${statusLabels[req.status]}</span>
+                `;
+                listContainer.appendChild(item);
+            });
+        }
+
+        // --- Modal ---
+        function openModal(id) {
+            const req = requests.find(r => r.id === id);
+            if (!req) return;
+
+            currentModalId = id;
+            document.getElementById('modalTitle').textContent = `Заявка #${req.id}`;
+            document.getElementById('modalClientName').textContent = req.clientName;
+            
+            const phoneLink = document.getElementById('modalPhone');
+            phoneLink.textContent = req.phone;
+            phoneLink.href = `tel:${req.phone.replace(/\D/g, '')}`;
+            
+            document.getElementById('modalCar').textContent = `${req.carMake} ${req.carModel}`;
+            document.getElementById('modalYear').textContent = req.carYear;
+            document.getElementById('modalService').textContent = req.service;
+            document.getElementById('modalDateTime').textContent = `${formatDate(req.date)} в ${req.time}`;
+            document.getElementById('modalIssue').textContent = req.issueDescription;
+            
+            const commentsRow = document.getElementById('modalCommentsRow');
+            if (req.comments) {
+                commentsRow.style.display = 'flex';
+                document.getElementById('modalComments').textContent = req.comments;
+            } else {
+                commentsRow.style.display = 'none';
+            }
+
+            document.getElementById('statusSelect').value = req.status;
+            document.getElementById('requestModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('requestModal').classList.remove('active');
+            currentModalId = null;
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target === document.getElementById('requestModal')) {
+                closeModal();
+            }
+        }
+
+        function updateStatusFromModal() {
+            if (!currentModalId) return;
+            const newStatus = document.getElementById('statusSelect').value;
+            updateRequestStatus(currentModalId, newStatus);
+        }
+
+        function updateRequestStatus(id, newStatus) {
+            const req = requests.find(r => r.id === id);
+            if (req) {
+                req.status = newStatus;
+                saveData();
+                // Visual feedback
+                const badge = document.querySelector(`.status-badge`); // Simplified for demo
+                closeModal();
+            }
+        }
+
+        function quickAction(status) {
+            if (currentModalId) {
+                updateRequestStatus(currentModalId, status);
+            }
+        }
+
+        function contactClient() {
+            const req = requests.find(r => r.id === currentModalId);
+            if (req) {
+                window.location.href = `tel:${req.phone.replace(/\D/g, '')}`;
+            }
+        }
+
+        function changeDate() {
+            const req = requests.find(r => r.id === currentModalId);
+            if (req) {
+                const newDate = prompt('Введите новую дату (ДД.ММ.ГГГГ):', formatDate(req.date));
+                if (newDate) {
+                    // Simple parsing for demo
+                    req.date = newDate; // In real app, validate format
+                    saveData();
+                    alert('Дата обновлена (демо-режим)');
+                    closeModal();
+                }
+            }
+        }
+
+        // --- Utilities ---
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const [year, month, day] = dateString.split('-');
+            return `${day}.${month}.${year}`;
+        }
+
+        // Start
+        init();
+    </script>
+</body>
+</html>
