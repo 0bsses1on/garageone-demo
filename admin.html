@@ -17,6 +17,7 @@
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
+            --info: #3b82f6;
             --border-radius: 16px;
         }
 
@@ -172,6 +173,18 @@
             flex-direction: column;
             gap: 12px;
             transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
         }
 
         .stat-card:hover {
@@ -179,6 +192,27 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
             border-color: rgba(139, 92, 246, 0.4);
         }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.new { background-color: rgba(139, 92, 246, 0.2); }
+        .stat-icon.confirmed { background-color: rgba(16, 185, 129, 0.2); }
+        .stat-icon.progress { background-color: rgba(59, 130, 246, 0.2); }
+        .stat-icon.ready { background-color: rgba(245, 158, 11, 0.2); }
 
         .stat-label {
             color: var(--text-secondary);
@@ -191,6 +225,80 @@
             font-weight: 800;
             color: var(--accent-light);
             text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        /* --- Dashboard Sections --- */
+        .dashboard-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .dashboard-section {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: var(--border-radius);
+            padding: 24px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .today-list, .recent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .today-item, .recent-item {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .today-item:hover, .recent-item:hover {
+            background-color: rgba(139, 92, 246, 0.1);
+        }
+
+        .today-item-info h4, .recent-item-info h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .today-item-info p, .recent-item-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .today-time {
+            font-weight: 700;
+            color: var(--accent-light);
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .empty-section {
+            text-align: center;
+            padding: 32px;
+            color: var(--text-secondary);
+            font-style: italic;
         }
 
         /* --- Requests List --- */
@@ -233,20 +341,26 @@
             background-color: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.1);
             color: var(--text-secondary);
-            padding: 10px 18px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
-            min-height: 44px;
+            min-height: 52px;
             display: flex;
             align-items: center;
+            gap: 8px;
         }
 
         .chip.active {
             background-color: rgba(139, 92, 246, 0.2);
             border-color: var(--accent);
             color: var(--accent-light);
+        }
+
+        .chip:hover:not(.active) {
+            background-color: var(--bg-card-hover);
         }
 
         .requests-list {
@@ -265,6 +379,37 @@
             gap: 16px;
             align-items: center;
             transition: all 0.2s;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .request-item.new-request {
+            border-color: var(--accent);
+            border-width: 2px;
+            box-shadow: 0 0 20px var(--accent-glow);
+            position: relative;
+        }
+
+        .request-item.new-request::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(45deg, var(--accent), transparent, var(--accent));
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
         }
 
         .request-item:hover {
@@ -276,6 +421,25 @@
             font-size: 1.2rem;
             margin-bottom: 6px;
             color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .new-badge {
+            background-color: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            animation: pulseBadge 1.5s infinite;
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(139, 92, 246, 0); }
         }
 
         .request-meta {
@@ -293,8 +457,8 @@
         }
 
         .status-badge {
-            padding: 6px 14px;
-            border-radius: 8px;
+            padding: 8px 16px;
+            border-radius: 10px;
             font-size: 0.85rem;
             font-weight: 600;
             white-space: nowrap;
@@ -527,6 +691,95 @@
 
         .btn-reject:hover { background-color: rgba(239, 68, 68, 0.3); }
 
+        /* --- Date/Time Picker Modal --- */
+        .datetime-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+            padding: 20px;
+        }
+
+        .datetime-modal.active {
+            display: flex;
+        }
+
+        .datetime-content {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            padding: 32px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .datetime-content h3 {
+            margin-bottom: 24px;
+            font-size: 1.3rem;
+        }
+
+        .datetime-field {
+            margin-bottom: 20px;
+        }
+
+        .datetime-field label {
+            display: block;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .datetime-field input {
+            width: 100%;
+            background-color: var(--bg-primary);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--text-primary);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            outline: none;
+            min-height: 56px;
+        }
+
+        .datetime-field input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .datetime-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .datetime-actions button {
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            min-height: 52px;
+        }
+
+        .btn-save-datetime {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-cancel-datetime {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
         /* --- Settings View --- */
         .settings-card {
             background-color: var(--bg-card);
@@ -602,6 +855,10 @@
             .stats-grid {
                 grid-template-columns: 1fr 1fr;
             }
+
+            .dashboard-sections {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 480px) {
@@ -627,6 +884,17 @@
             .modal-content {
                 max-width: 800px;
             }
+
+            .dashboard-sections {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Large tablets and desktops */
+        @media (min-width: 1024px) {
+            .dashboard-sections {
+                grid-template-columns: 1fr 1fr;
+            }
         }
     </style>
 </head>
@@ -645,10 +913,10 @@
 
     <!-- Navigation -->
     <nav class="nav">
-        <button class="nav-btn active" onclick="switchView('dashboard')">Главная</button>
-        <button class="nav-btn" onclick="switchView('requests')">Все заявки</button>
-        <button class="nav-btn" onclick="switchView('cars')">Автомобили</button>
-        <button class="nav-btn" onclick="switchView('settings')">Настройки</button>
+        <button class="nav-btn active" data-view="dashboard">Главная</button>
+        <button class="nav-btn" data-view="requests">Все заявки</button>
+        <button class="nav-btn" data-view="cars">Автомобили</button>
+        <button class="nav-btn" data-view="settings">Настройки</button>
     </nav>
 
     <!-- Main Content -->
@@ -658,47 +926,76 @@
         <div id="view-dashboard" class="view active">
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-label">Новые заявки</div>
+                    <div class="stat-header">
+                        <div class="stat-icon new">📥</div>
+                        <div class="stat-label">Новые заявки</div>
+                    </div>
                     <div class="stat-value" id="count-new">0</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-label">Подтверждённые записи</div>
+                    <div class="stat-header">
+                        <div class="stat-icon confirmed">✓</div>
+                        <div class="stat-label">Подтверждённые записи</div>
+                    </div>
                     <div class="stat-value" id="count-confirmed">0</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-label">Автомобили в работе</div>
+                    <div class="stat-header">
+                        <div class="stat-icon progress">🔧</div>
+                        <div class="stat-label">Автомобили в работе</div>
+                    </div>
                     <div class="stat-value" id="count-progress">0</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-label">Готовы к выдаче</div>
+                    <div class="stat-header">
+                        <div class="stat-icon ready">⭐</div>
+                        <div class="stat-label">Готовы к выдаче</div>
+                    </div>
                     <div class="stat-value" id="count-ready">0</div>
                 </div>
             </div>
-            
-            <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
-                <p style="font-size: 1.1rem; margin-bottom: 16px;">💡 Совет: Используйте вкладку «Все заявки» для управления записями.</p>
-                <button class="btn-open" onclick="switchView('requests')" style="max-width: 300px; margin: 0 auto;">Перейти к заявкам</button>
+
+            <div class="dashboard-sections">
+                <div class="dashboard-section">
+                    <div class="section-title">
+                        <span class="icon">📅</span>
+                        Записи на сегодня
+                    </div>
+                    <div class="today-list" id="todayList">
+                        <!-- Today's appointments will be injected here -->
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-title">
+                        <span class="icon">🆕</span>
+                        Последние заявки
+                    </div>
+                    <div class="recent-list" id="recentList">
+                        <!-- Recent requests will be injected here -->
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- Requests View -->
         <div id="view-requests" class="view">
             <div class="controls">
-                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по имени или автомобилю..." oninput="renderRequests()">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по имени или автомобилю...">
             </div>
             <div class="filter-chips" id="filterChips">
-                <div class="chip active" onclick="setFilter('all')">Все</div>
-                <div class="chip" onclick="setFilter('new')">Новые</div>
-                <div class="chip" onclick="setFilter('confirmed')">Подтверждённые</div>
-                <div class="chip" onclick="setFilter('progress')">В работе</div>
-                <div class="chip" onclick="setFilter('ready')">Готовы</div>
+                <div class="chip active" data-filter="all">Все</div>
+                <div class="chip" data-filter="new">Новые</div>
+                <div class="chip" data-filter="confirmed">Подтверждённые</div>
+                <div class="chip" data-filter="progress">В работе</div>
+                <div class="chip" data-filter="ready">Готовы</div>
             </div>
             <div class="requests-list" id="requestsList" style="margin-top: 24px;">
                 <!-- Requests will be injected here -->
             </div>
         </div>
 
-        <!-- Cars View (Simplified list of active cars) -->
+        <!-- Cars View -->
         <div id="view-cars" class="view">
             <h2 style="margin-bottom: 24px; color: var(--text-primary);">Автомобили в сервисе</h2>
             <div class="requests-list" id="carsList">
@@ -717,7 +1014,7 @@
 
     </main>
 
-    <!-- Modal -->
+    <!-- Request Modal -->
     <div class="modal-overlay" id="requestModal" onclick="closeModalOnOverlay(event)">
         <div class="modal-content" onclick="event.stopPropagation()">
             <div class="modal-header">
@@ -771,7 +1068,7 @@
 
                 <div class="status-selector">
                     <label>Изменить статус:</label>
-                    <select class="status-select" id="statusSelect" onchange="updateStatusFromModal()">
+                    <select class="status-select" id="statusSelect">
                         <option value="new">Новая заявка</option>
                         <option value="confirmed">Запись подтверждена</option>
                         <option value="accepted">Автомобиль принят</option>
@@ -786,8 +1083,27 @@
             <div class="modal-actions">
                 <button class="btn-action btn-confirm" onclick="quickAction('confirmed')">✓ Подтвердить запись</button>
                 <button class="btn-action btn-contact" onclick="contactClient()">📞 Связаться</button>
-                <button class="btn-action btn-date" onclick="changeDate()">📅 Изменить дату</button>
+                <button class="btn-action btn-date" onclick="openDateTimeModal()">📅 Изменить дату</button>
                 <button class="btn-action btn-reject" onclick="quickAction('rejected')">✕ Отклонить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Date/Time Picker Modal -->
+    <div class="datetime-modal" id="datetimeModal">
+        <div class="datetime-content">
+            <h3>Изменить дату и время</h3>
+            <div class="datetime-field">
+                <label>Новая дата:</label>
+                <input type="date" id="newDateInput">
+            </div>
+            <div class="datetime-field">
+                <label>Новое время:</label>
+                <input type="time" id="newTimeInput">
+            </div>
+            <div class="datetime-actions">
+                <button class="btn-cancel-datetime" onclick="closeDateTimeModal()">Отмена</button>
+                <button class="btn-save-datetime" onclick="saveDateTime()">Сохранить</button>
             </div>
         </div>
     </div>
@@ -897,6 +1213,30 @@
                 saveData();
             }
 
+            // Setup navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchView(this.dataset.view);
+                });
+            });
+
+            // Setup filters
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    setFilter(this.dataset.filter);
+                });
+            });
+
+            // Setup search
+            document.getElementById('searchInput').addEventListener('input', renderRequests);
+
+            // Setup status select change
+            document.getElementById('statusSelect').addEventListener('change', function() {
+                if (currentModalId) {
+                    updateRequestStatus(currentModalId, this.value);
+                }
+            });
+
             renderDashboard();
             renderRequests();
             renderCars();
@@ -922,8 +1262,9 @@
         // --- Navigation ---
         function switchView(viewName) {
             // Update nav buttons
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === viewName);
+            });
 
             // Update views
             document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
@@ -943,13 +1284,64 @@
             document.getElementById('count-confirmed').textContent = counts.confirmed;
             document.getElementById('count-progress').textContent = counts.progress;
             document.getElementById('count-ready').textContent = counts.ready;
+
+            renderTodayList();
+            renderRecentList();
+        }
+
+        function renderTodayList() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayRequests = requests
+                .filter(r => r.date === today && !['handed_over', 'rejected'].includes(r.status))
+                .sort((a, b) => a.time.localeCompare(b.time));
+
+            const container = document.getElementById('todayList');
+            
+            if (todayRequests.length === 0) {
+                container.innerHTML = '<div class="empty-section">На сегодня записей нет</div>';
+                return;
+            }
+
+            container.innerHTML = todayRequests.map(req => `
+                <div class="today-item" onclick="openModal('${req.id}')">
+                    <div class="today-item-info">
+                        <h4>${req.carMake} ${req.carModel}</h4>
+                        <p>${req.clientName} • ${req.service}</p>
+                    </div>
+                    <div class="today-time">${req.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderRecentList() {
+            const recentRequests = requests
+                .filter(r => r.status === 'new')
+                .slice(0, 3);
+
+            const container = document.getElementById('recentList');
+            
+            if (recentRequests.length === 0) {
+                container.innerHTML = '<div class="empty-section">Новых заявок нет</div>';
+                return;
+            }
+
+            container.innerHTML = recentRequests.map(req => `
+                <div class="recent-item" onclick="openModal('${req.id}')">
+                    <div class="recent-item-info">
+                        <h4>${req.clientName}</h4>
+                        <p>${req.carMake} ${req.carModel} • ${req.service}</p>
+                    </div>
+                    <span class="status-badge status-new">NEW</span>
+                </div>
+            `).join('');
         }
 
         // --- Requests List ---
         function setFilter(filter) {
             currentFilter = filter;
-            document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('active'));
-            event.target.classList.add('active');
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.filter === filter);
+            });
             renderRequests();
         }
 
@@ -979,12 +1371,16 @@
 
             filtered.forEach(req => {
                 const item = document.createElement('div');
-                item.className = 'request-item';
+                item.className = `request-item ${req.status === 'new' ? 'new-request' : ''}`;
                 item.innerHTML = `
                     <div class="request-info">
-                        <h3>${req.carMake} ${req.carModel} (${req.carYear})</h3>
+                        <h3>
+                            ${req.carMake} ${req.carModel} (${req.carYear})
+                            ${req.status === 'new' ? '<span class="new-badge">NEW</span>' : ''}
+                        </h3>
                         <div class="request-meta">
                             <span>👤 ${req.clientName}</span>
+                            <span>📞 ${req.phone}</span>
                             <span>📅 ${formatDate(req.date)} в ${req.time}</span>
                             <span>🔧 ${req.service}</span>
                         </div>
@@ -1069,19 +1465,11 @@
             }
         }
 
-        function updateStatusFromModal() {
-            if (!currentModalId) return;
-            const newStatus = document.getElementById('statusSelect').value;
-            updateRequestStatus(currentModalId, newStatus);
-        }
-
         function updateRequestStatus(id, newStatus) {
             const req = requests.find(r => r.id === id);
             if (req) {
                 req.status = newStatus;
                 saveData();
-                // Visual feedback
-                const badge = document.querySelector(`.status-badge`); // Simplified for demo
                 closeModal();
             }
         }
@@ -1099,17 +1487,35 @@
             }
         }
 
-        function changeDate() {
+        // --- Date/Time Modal ---
+        function openDateTimeModal() {
             const req = requests.find(r => r.id === currentModalId);
-            if (req) {
-                const newDate = prompt('Введите новую дату (ДД.ММ.ГГГГ):', formatDate(req.date));
-                if (newDate) {
-                    // Simple parsing for demo
-                    req.date = newDate; // In real app, validate format
-                    saveData();
-                    alert('Дата обновлена (демо-режим)');
-                    closeModal();
-                }
+            if (!req) return;
+
+            document.getElementById('newDateInput').value = req.date;
+            document.getElementById('newTimeInput').value = req.time;
+            document.getElementById('datetimeModal').classList.add('active');
+        }
+
+        function closeDateTimeModal() {
+            document.getElementById('datetimeModal').classList.remove('active');
+        }
+
+        function saveDateTime() {
+            const req = requests.find(r => r.id === currentModalId);
+            if (!req) return;
+
+            const newDate = document.getElementById('newDateInput').value;
+            const newTime = document.getElementById('newTimeInput').value;
+
+            if (newDate && newTime) {
+                req.date = newDate;
+                req.time = newTime;
+                saveData();
+                closeModal();
+                closeDateTimeModal();
+            } else {
+                alert('Пожалуйста, выберите дату и время');
             }
         }
 
