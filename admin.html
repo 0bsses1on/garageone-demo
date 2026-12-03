@@ -1138,11 +1138,11 @@
                 <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по имени или автомобилю...">
             </div>
             <div class="filter-chips" id="filterChips">
-                <div class="chip active" data-filter="all">Все</div>
                 <div class="chip" data-filter="new">Новые</div>
                 <div class="chip" data-filter="confirmed">Подтверждённые</div>
                 <div class="chip" data-filter="progress">В работе</div>
                 <div class="chip" data-filter="ready">Готовы</div>
+                <div class="chip active" data-filter="all">Все</div>
             </div>
             <div class="requests-list" id="requestsList" style="margin-top: 24px;"></div>
         </div>
@@ -1370,7 +1370,6 @@
             'rejected': 'Отклонена'
         };
 
-        // Workflow: какие статусы идут после какого
         const statusWorkflow = {
             'new': ['confirmed', 'rejected'],
             'confirmed': ['accepted', 'rejected'],
@@ -1423,8 +1422,17 @@
                 }
             });
 
-            // Set first nav button active
-            document.querySelector('.nav-btn[data-view="dashboard"]').classList.add('active');
+            // Установить начальную активную вкладку на "Все заявки" с фильтром "Новые"
+            document.querySelector('.nav-btn[data-view="requests"]').classList.add('active');
+            document.querySelector('.nav-btn[data-view="dashboard"]').classList.remove('active');
+            document.querySelector('.view.active').classList.remove('active');
+            document.getElementById('view-requests').classList.add('active');
+            
+            // Установить фильтр "Новые" по умолчанию
+            currentFilter = 'new';
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.filter === 'new');
+            });
 
             renderDashboard();
             renderRequests();
@@ -1649,7 +1657,6 @@
                 commentsRow.style.display = 'none';
             }
 
-            // Show/hide status selector based on status
             const statusSelectorBlock = document.getElementById('statusSelectorBlock');
             if (req.status === 'new' || req.status === 'confirmed' || req.status === 'rejected' || req.status === 'handed_over') {
                 statusSelectorBlock.style.display = 'none';
@@ -1667,7 +1674,6 @@
             actionsContainer.innerHTML = '';
 
             if (status === 'new') {
-                // Новая заявка: Подтвердить, Связаться, Отклонить
                 actionsContainer.className = 'modal-actions single-column';
                 actionsContainer.innerHTML = `
                     <button class="btn-action btn-confirm" onclick="confirmRequest()">✓ Подтвердить запись</button>
@@ -1675,7 +1681,6 @@
                     <button class="btn-action btn-reject" onclick="openRejectModal()">✕ Отклонить заявку</button>
                 `;
             } else if (status === 'confirmed') {
-                // Подтверждённая: Связаться, Изменить дату, Принять авто, Отклонить
                 actionsContainer.className = 'modal-actions single-column';
                 actionsContainer.innerHTML = `
                     <button class="btn-action btn-accept-car" onclick="acceptCar()">🚗 Автомобиль принят</button>
@@ -1684,13 +1689,11 @@
                     <button class="btn-action btn-reject" onclick="openRejectModal()">✕ Отклонить запись</button>
                 `;
             } else if (status === 'rejected' || status === 'handed_over') {
-                // Финальные статусы: только связаться
                 actionsContainer.className = 'modal-actions single-column';
                 actionsContainer.innerHTML = `
                     <button class="btn-action btn-contact" onclick="contactClient()">📞 Связаться с клиентом</button>
                 `;
             } else {
-                // В работе (accepted, diagnostics, in_repair, ready): статус-селект + кнопки
                 actionsContainer.className = 'modal-actions';
                 const nextStatus = statusWorkflow[status][0];
                 const nextButton = nextStatus ? 
@@ -1724,6 +1727,10 @@
                 saveData();
                 closeModal();
                 showToast('Запись успешно подтверждена');
+                
+                // Автоматический переход на вкладку "Все заявки" с фильтром "Подтверждённые"
+                switchView('requests');
+                setFilter('confirmed');
             }
         }
 
