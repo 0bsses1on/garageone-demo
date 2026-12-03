@@ -25,12 +25,7 @@
             --border-radius: 16px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
         body {
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -42,6 +37,7 @@
             flex-direction: column;
         }
 
+        /* --- Login Screen --- */
         .login-screen {
             display: flex;
             justify-content: center;
@@ -61,47 +57,14 @@
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px var(--accent-glow);
         }
 
-        .login-logo {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+        .login-logo { text-align: center; margin-bottom: 30px; }
+        .login-logo h1 { font-size: 2rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .login-logo h1 span { color: var(--accent); text-shadow: 0 0 10px var(--accent-glow); }
+        .login-logo p { color: var(--text-secondary); margin-top: 8px; font-size: 0.95rem; }
 
-        .login-logo h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .login-logo h1 span {
-            color: var(--accent);
-            text-shadow: 0 0 10px var(--accent-glow);
-        }
-
-        .login-logo p {
-            color: var(--text-secondary);
-            margin-top: 8px;
-            font-size: 0.95rem;
-        }
-
-        .login-form {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .login-field {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .login-field label {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
+        .login-form { display: flex; flex-direction: column; gap: 16px; }
+        .login-field { display: flex; flex-direction: column; gap: 8px; }
+        .login-field label { color: var(--text-secondary); font-size: 0.9rem; font-weight: 500; }
         .login-field input {
             width: 100%;
             background-color: var(--bg-primary);
@@ -114,11 +77,7 @@
             min-height: 52px;
             transition: border-color 0.2s;
         }
-
-        .login-field input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-        }
+        .login-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
         .login-error {
             background-color: rgba(239, 68, 68, 0.15);
@@ -129,10 +88,7 @@
             font-size: 0.9rem;
             display: none;
         }
-
-        .login-error.show {
-            display: block;
-        }
+        .login-error.show { display: block; }
 
         .btn-login {
             background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
@@ -147,17 +103,10 @@
             transition: all 0.2s;
             box-shadow: 0 4px 15px var(--accent-glow);
         }
+        .btn-login:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
+        .btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .btn-login:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px var(--accent-glow);
-        }
-
-        .btn-login:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
+        /* --- Header --- */
         .header {
             background-color: var(--bg-card);
             border-bottom: 1px solid rgba(139, 92, 246, 0.2);
@@ -173,37 +122,11 @@
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: var(--text-primary);
-            text-transform: uppercase;
-        }
-
-        .logo span {
-            color: var(--accent);
-            text-shadow: 0 0 10px var(--accent-glow);
-        }
-
-        .header-info {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .current-date {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            text-transform: capitalize;
-        }
-
+        .logo-section { display: flex; align-items: center; gap: 16px; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; color: var(--text-primary); text-transform: uppercase; }
+        .logo span { color: var(--accent); text-shadow: 0 0 10px var(--accent-glow); }
+        .header-info { display: flex; align-items: center; gap: 16px; }
+        .current-date { font-size: 0.95rem; color: var(--text-secondary); text-transform: capitalize; }
         .user-email {
             font-size: 0.85rem;
             color: var(--accent-light);
@@ -211,7 +134,6 @@
             background-color: rgba(139, 92, 246, 0.15);
             border-radius: 20px;
         }
-
         .btn-logout {
             background-color: rgba(239, 68, 68, 0.15);
             color: var(--danger);
@@ -224,11 +146,9 @@
             transition: all 0.2s;
             min-height: 40px;
         }
+        .btn-logout:hover { background-color: rgba(239, 68, 68, 0.3); }
 
-        .btn-logout:hover {
-            background-color: rgba(239, 68, 68, 0.3);
-        }
-
+        /* --- Navigation --- */
         .nav {
             display: flex;
             gap: 8px;
@@ -237,7 +157,6 @@
             overflow-x: auto;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
-
         .nav-btn {
             background-color: transparent;
             border: 1px solid rgba(139, 92, 246, 0.3);
@@ -251,48 +170,22 @@
             white-space: nowrap;
             min-height: 48px;
         }
-
         .nav-btn.active {
             background-color: var(--accent);
             color: white;
             border-color: var(--accent);
             box-shadow: 0 0 15px var(--accent-glow);
         }
+        .nav-btn:hover:not(.active) { background-color: var(--bg-card); color: var(--text-primary); }
 
-        .nav-btn:hover:not(.active) {
-            background-color: var(--bg-card);
-            color: var(--text-primary);
-        }
+        /* --- Main Content --- */
+        .main-content { flex: 1; padding: 24px; max-width: 1400px; width: 100%; margin: 0 auto; }
+        .view { display: none; animation: fadeIn 0.3s ease; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .main-content {
-            flex: 1;
-            padding: 24px;
-            max-width: 1400px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .view {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .view.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-            margin-bottom: 32px;
-        }
-
+        /* --- Dashboard Cards --- */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 32px; }
         .stat-card {
             background-color: var(--bg-card);
             border: 1px solid rgba(139, 92, 246, 0.15);
@@ -305,90 +198,29 @@
             position: relative;
             overflow: hidden;
         }
-
         .stat-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             height: 3px;
             background: linear-gradient(90deg, var(--accent), var(--accent-light));
         }
-
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-            border-color: rgba(139, 92, 246, 0.4);
-        }
-
-        .stat-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .stat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
+        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); border-color: rgba(139, 92, 246, 0.4); }
+        .stat-header { display: flex; align-items: center; gap: 12px; }
+        .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
         .stat-icon.new { background-color: rgba(139, 92, 246, 0.2); }
         .stat-icon.confirmed { background-color: rgba(16, 185, 129, 0.2); }
         .stat-icon.progress { background-color: rgba(59, 130, 246, 0.2); }
         .stat-icon.ready { background-color: rgba(245, 158, 11, 0.2); }
+        .stat-label { color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; }
+        .stat-value { font-size: 2.5rem; font-weight: 800; color: var(--accent-light); text-shadow: 0 0 20px var(--accent-glow); }
 
-        .stat-label {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--accent-light);
-            text-shadow: 0 0 20px var(--accent-glow);
-        }
-
-        .dashboard-sections {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin-top: 32px;
-        }
-
-        .dashboard-section {
-            background-color: var(--bg-card);
-            border: 1px solid rgba(139, 92, 246, 0.15);
-            border-radius: var(--border-radius);
-            padding: 24px;
-        }
-
-        .section-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-title .icon {
-            font-size: 1.3rem;
-        }
-
-        .today-list, .recent-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
+        /* --- Dashboard Sections --- */
+        .dashboard-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+        .dashboard-section { background-color: var(--bg-card); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: var(--border-radius); padding: 24px; }
+        .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .section-title .icon { font-size: 1.3rem; }
+        .today-list, .recent-list { display: flex; flex-direction: column; gap: 12px; }
         .today-item, .recent-item {
             background-color: rgba(0, 0, 0, 0.3);
             border-radius: 12px;
@@ -400,42 +232,14 @@
             cursor: pointer;
             transition: all 0.2s;
         }
+        .today-item:hover, .recent-item:hover { background-color: rgba(139, 92, 246, 0.1); }
+        .today-item-info h4, .recent-item-info h4 { font-size: 1rem; margin-bottom: 4px; }
+        .today-item-info p, .recent-item-info p { color: var(--text-secondary); font-size: 0.9rem; }
+        .today-time { font-weight: 700; color: var(--accent-light); font-size: 1.1rem; white-space: nowrap; }
+        .empty-section { text-align: center; padding: 32px; color: var(--text-secondary); font-style: italic; }
 
-        .today-item:hover, .recent-item:hover {
-            background-color: rgba(139, 92, 246, 0.1);
-        }
-
-        .today-item-info h4, .recent-item-info h4 {
-            font-size: 1rem;
-            margin-bottom: 4px;
-        }
-
-        .today-item-info p, .recent-item-info p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .today-time {
-            font-weight: 700;
-            color: var(--accent-light);
-            font-size: 1.1rem;
-            white-space: nowrap;
-        }
-
-        .empty-section {
-            text-align: center;
-            padding: 32px;
-            color: var(--text-secondary);
-            font-style: italic;
-        }
-
-        .controls {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-
+        /* --- Requests List --- */
+        .controls { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
         .search-input {
             flex: 1;
             min-width: 250px;
@@ -448,22 +252,9 @@
             outline: none;
             transition: border-color 0.2s;
         }
-
-        .search-input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-        }
-
-        .search-input::placeholder {
-            color: var(--text-secondary);
-        }
-
-        .filter-chips {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
+        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .search-input::placeholder { color: var(--text-secondary); }
+        .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; }
         .chip {
             background-color: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -479,23 +270,10 @@
             align-items: center;
             gap: 8px;
         }
+        .chip.active { background-color: rgba(139, 92, 246, 0.2); border-color: var(--accent); color: var(--accent-light); }
+        .chip:hover:not(.active) { background-color: var(--bg-card-hover); }
 
-        .chip.active {
-            background-color: rgba(139, 92, 246, 0.2);
-            border-color: var(--accent);
-            color: var(--accent-light);
-        }
-
-        .chip:hover:not(.active) {
-            background-color: var(--bg-card-hover);
-        }
-
-        .requests-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
+        .requests-list { display: flex; flex-direction: column; gap: 16px; }
         .request-item {
             background-color: var(--bg-card);
             border: 1px solid rgba(139, 92, 246, 0.1);
@@ -508,40 +286,11 @@
             transition: all 0.2s;
             animation: slideIn 0.3s ease;
         }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-10px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        .request-item.new-request {
-            border-color: var(--accent);
-            border-width: 2px;
-            box-shadow: 0 0 20px var(--accent-glow);
-            position: relative;
-        }
-
-        .request-item.confirmed-request {
-            border-color: var(--success);
-            border-width: 2px;
-            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
-        }
-
-        .request-item:hover {
-            background-color: var(--bg-card-hover);
-            border-color: rgba(139, 92, 246, 0.3);
-        }
-
-        .request-info h3 {
-            font-size: 1.2rem;
-            margin-bottom: 6px;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+        .request-item.new-request { border-color: var(--accent); border-width: 2px; box-shadow: 0 0 20px var(--accent-glow); position: relative; }
+        .request-item.confirmed-request { border-color: var(--success); border-width: 2px; box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+        .request-item:hover { background-color: var(--bg-card-hover); border-color: rgba(139, 92, 246, 0.3); }
+        .request-info h3 { font-size: 1.2rem; margin-bottom: 6px; color: var(--text-primary); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .new-badge {
             background-color: var(--accent);
             color: white;
@@ -552,44 +301,12 @@
             letter-spacing: 0.5px;
             animation: pulseBadge 1.5s infinite;
         }
+        @keyframes pulseBadge { 0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7); } 50% { box-shadow: 0 0 0 8px rgba(139, 92, 246, 0); } }
+        .confirmed-badge { background-color: var(--success); color: white; padding: 3px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; }
+        .request-meta { display: flex; gap: 16px; flex-wrap: wrap; color: var(--text-secondary); font-size: 0.95rem; }
+        .request-meta span { display: flex; align-items: center; gap: 6px; }
 
-        @keyframes pulseBadge {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7); }
-            50% { box-shadow: 0 0 0 8px rgba(139, 92, 246, 0); }
-        }
-
-        .confirmed-badge {
-            background-color: var(--success);
-            color: white;
-            padding: 3px 10px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .request-meta {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        .request-meta span {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .status-badge {
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
+        .status-badge { padding: 8px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
         .status-new { background-color: rgba(139, 92, 246, 0.2); color: var(--accent-light); }
         .status-confirmed { background-color: rgba(16, 185, 129, 0.2); color: var(--success); }
         .status-accepted { background-color: rgba(59, 130, 246, 0.2); color: #60a5fa; }
@@ -613,18 +330,12 @@
             min-height: 48px;
             box-shadow: 0 4px 15px var(--accent-glow);
         }
+        .btn-open:hover { background-color: var(--accent-light); transform: translateY(-1px); }
 
-        .btn-open:hover {
-            background-color: var(--accent-light);
-            transform: translateY(-1px);
-        }
-
+        /* --- Modal --- */
         .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
             background-color: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(8px);
             display: none;
@@ -633,11 +344,7 @@
             z-index: 1000;
             padding: 20px;
         }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
+        .modal-overlay.active { display: flex; }
         .modal-content {
             background-color: var(--bg-card);
             border: 1px solid rgba(139, 92, 246, 0.3);
@@ -649,31 +356,14 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px var(--accent-glow);
             animation: modalIn 0.3s ease;
         }
-
-        @keyframes modalIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .modal-header {
-            padding: 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-header h2 {
-            font-size: 1.4rem;
-            color: var(--text-primary);
-        }
-
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .modal-header { padding: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h2 { font-size: 1.4rem; color: var(--text-primary); }
         .btn-close {
             background-color: rgba(255, 255, 255, 0.1);
             border: none;
             color: var(--text-secondary);
-            width: 44px;
-            height: 44px;
+            width: 44px; height: 44px;
             border-radius: 50%;
             font-size: 1.5rem;
             cursor: pointer;
@@ -682,76 +372,18 @@
             justify-content: center;
             transition: all 0.2s;
         }
-
-        .btn-close:hover {
-            background-color: rgba(239, 68, 68, 0.2);
-            color: var(--danger);
-        }
-
-        .modal-body {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .info-section {
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 12px;
-            padding: 20px;
-        }
-
-        .info-section h4 {
-            color: var(--accent-light);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
-
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .info-row:last-child {
-            border-bottom: none;
-        }
-
-        .info-label {
-            color: var(--text-secondary);
-        }
-
-        .info-value {
-            color: var(--text-primary);
-            font-weight: 500;
-            text-align: right;
-        }
-
-        .phone-link {
-            color: var(--accent-light);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .phone-link:hover {
-            text-decoration: underline;
-        }
-
-        .status-selector {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .status-selector label {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
+        .btn-close:hover { background-color: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .modal-body { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+        .info-section { background-color: rgba(0, 0, 0, 0.2); border-radius: 12px; padding: 20px; }
+        .info-section h4 { color: var(--accent-light); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+        .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: var(--text-secondary); }
+        .info-value { color: var(--text-primary); font-weight: 500; text-align: right; }
+        .phone-link { color: var(--accent-light); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+        .phone-link:hover { text-decoration: underline; }
+        .status-selector { display: flex; flex-direction: column; gap: 12px; }
+        .status-selector label { color: var(--text-secondary); font-size: 0.9rem; }
         .status-select {
             background-color: var(--bg-primary);
             border: 1px solid rgba(139, 92, 246, 0.3);
@@ -763,19 +395,8 @@
             cursor: pointer;
             min-height: 56px;
         }
-
-        .modal-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            padding: 24px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .modal-actions.single-column {
-            grid-template-columns: 1fr;
-        }
-
+        .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .modal-actions.single-column { grid-template-columns: 1fr; }
         .btn-action {
             padding: 18px;
             border-radius: 12px;
@@ -790,76 +411,27 @@
             justify-content: center;
             gap: 8px;
         }
-
-        .btn-confirm {
-            background-color: var(--success);
-            color: white;
-            grid-column: span 2;
-        }
-
-        .modal-actions.single-column .btn-confirm {
-            grid-column: span 1;
-        }
-
+        .btn-confirm { background-color: var(--success); color: white; grid-column: span 2; }
+        .modal-actions.single-column .btn-confirm { grid-column: span 1; }
         .btn-confirm:hover { background-color: #059669; }
-
-        .btn-accept-car {
-            background-color: var(--info);
-            color: white;
-            grid-column: span 2;
-        }
-
-        .modal-actions.single-column .btn-accept-car {
-            grid-column: span 1;
-        }
-
+        .btn-accept-car { background-color: var(--info); color: white; grid-column: span 2; }
+        .modal-actions.single-column .btn-accept-car { grid-column: span 1; }
         .btn-accept-car:hover { background-color: #2563eb; }
-
-        .btn-contact {
-            background-color: var(--accent);
-            color: white;
-        }
-
+        .btn-contact { background-color: var(--accent); color: white; }
         .btn-contact:hover { background-color: var(--accent-light); }
-
-        .btn-date {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: var(--text-primary);
-        }
-
+        .btn-date { background-color: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
         .btn-date:hover { background-color: rgba(255, 255, 255, 0.2); }
-
-        .btn-reject {
-            background-color: rgba(239, 68, 68, 0.15);
-            color: var(--danger);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-        }
-
+        .btn-reject { background-color: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
         .btn-reject:hover { background-color: rgba(239, 68, 68, 0.3); }
-
-        .btn-next-status {
-            background-color: var(--accent);
-            color: white;
-            grid-column: span 2;
-        }
-
-        .modal-actions.single-column .btn-next-status {
-            grid-column: span 1;
-        }
-
+        .btn-next-status { background-color: var(--accent); color: white; grid-column: span 2; }
+        .modal-actions.single-column .btn-next-status { grid-column: span 1; }
         .btn-next-status:hover { background-color: var(--accent-light); }
+        .btn-action:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        .btn-action:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
+        /* --- Date/Time Picker Modal --- */
         .datetime-modal {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
             background-color: rgba(0, 0, 0, 0.9);
             display: none;
             justify-content: center;
@@ -867,11 +439,7 @@
             z-index: 1001;
             padding: 20px;
         }
-
-        .datetime-modal.active {
-            display: flex;
-        }
-
+        .datetime-modal.active { display: flex; }
         .datetime-content {
             background-color: var(--bg-card);
             border: 1px solid rgba(139, 92, 246, 0.3);
@@ -881,23 +449,9 @@
             max-width: 400px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
         }
-
-        .datetime-content h3 {
-            margin-bottom: 24px;
-            font-size: 1.3rem;
-        }
-
-        .datetime-field {
-            margin-bottom: 20px;
-        }
-
-        .datetime-field label {
-            display: block;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-        }
-
+        .datetime-content h3 { margin-bottom: 24px; font-size: 1.3rem; }
+        .datetime-field { margin-bottom: 20px; }
+        .datetime-field label { display: block; color: var(--text-secondary); margin-bottom: 8px; font-size: 0.95rem; }
         .datetime-field input {
             width: 100%;
             background-color: var(--bg-primary);
@@ -909,45 +463,16 @@
             outline: none;
             min-height: 56px;
         }
+        .datetime-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .datetime-actions { display: flex; gap: 12px; margin-top: 24px; }
+        .datetime-actions button { flex: 1; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; border: none; min-height: 52px; }
+        .btn-save-datetime { background-color: var(--accent); color: white; }
+        .btn-cancel-datetime { background-color: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
 
-        .datetime-field input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-        }
-
-        .datetime-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .datetime-actions button {
-            flex: 1;
-            padding: 16px;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            min-height: 52px;
-        }
-
-        .btn-save-datetime {
-            background-color: var(--accent);
-            color: white;
-        }
-
-        .btn-cancel-datetime {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: var(--text-primary);
-        }
-
+        /* --- Reject Reason Modal --- */
         .reject-modal {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
             background-color: rgba(0, 0, 0, 0.9);
             display: none;
             justify-content: center;
@@ -955,11 +480,7 @@
             z-index: 1002;
             padding: 20px;
         }
-
-        .reject-modal.active {
-            display: flex;
-        }
-
+        .reject-modal.active { display: flex; }
         .reject-content {
             background-color: var(--bg-card);
             border: 1px solid rgba(239, 68, 68, 0.3);
@@ -969,30 +490,10 @@
             max-width: 450px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
         }
-
-        .reject-content h3 {
-            margin-bottom: 16px;
-            font-size: 1.3rem;
-            color: var(--danger);
-        }
-
-        .reject-content p {
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-            font-size: 0.95rem;
-        }
-
-        .reject-field {
-            margin-bottom: 20px;
-        }
-
-        .reject-field label {
-            display: block;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-        }
-
+        .reject-content h3 { margin-bottom: 16px; font-size: 1.3rem; color: var(--danger); }
+        .reject-content p { color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem; }
+        .reject-field { margin-bottom: 20px; }
+        .reject-field label { display: block; color: var(--text-secondary); margin-bottom: 8px; font-size: 0.95rem; }
         .reject-field textarea {
             width: 100%;
             background-color: var(--bg-primary);
@@ -1006,39 +507,13 @@
             resize: vertical;
             font-family: inherit;
         }
+        .reject-field textarea:focus { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+        .reject-actions { display: flex; gap: 12px; margin-top: 24px; }
+        .reject-actions button { flex: 1; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; border: none; min-height: 52px; }
+        .btn-confirm-reject { background-color: var(--danger); color: white; }
+        .btn-cancel-reject { background-color: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
 
-        .reject-field textarea:focus {
-            border-color: var(--danger);
-            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
-        }
-
-        .reject-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .reject-actions button {
-            flex: 1;
-            padding: 16px;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            min-height: 52px;
-        }
-
-        .btn-confirm-reject {
-            background-color: var(--danger);
-            color: white;
-        }
-
-        .btn-cancel-reject {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: var(--text-primary);
-        }
-
+        /* --- Toast Notification --- */
         .toast {
             position: fixed;
             bottom: 24px;
@@ -1056,55 +531,32 @@
             transition: transform 0.3s ease;
             max-width: 350px;
         }
+        .toast.show { transform: translateX(0); }
+        .toast.error { border-color: var(--danger); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(239, 68, 68, 0.3); }
+        .toast-icon { font-size: 1.5rem; }
+        .toast-message { color: var(--text-primary); font-weight: 500; }
 
-        .toast.show {
-            transform: translateX(0);
-        }
-
-        .toast.error {
-            border-color: var(--danger);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(239, 68, 68, 0.3);
-        }
-
-        .toast-icon {
-            font-size: 1.5rem;
-        }
-
-        .toast-message {
-            color: var(--text-primary);
-            font-weight: 500;
-        }
-
+        /* --- Loading State --- */
         .loading-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
             background-color: rgba(10, 10, 12, 0.9);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 3000;
         }
-
-        .loading-overlay.show {
-            display: flex;
-        }
-
+        .loading-overlay.show { display: flex; }
         .loading-spinner {
-            width: 50px;
-            height: 50px;
+            width: 50px; height: 50px;
             border: 4px solid rgba(139, 92, 246, 0.2);
             border-top-color: var(--accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
+        /* --- Settings View --- */
         .settings-card {
             background-color: var(--bg-card);
             border: 1px solid rgba(239, 68, 68, 0.3);
@@ -1114,19 +566,8 @@
             max-width: 600px;
             margin: 0 auto;
         }
-
-        .settings-card h3 {
-            color: var(--danger);
-            margin-bottom: 16px;
-            font-size: 1.3rem;
-        }
-
-        .settings-card p {
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
-
+        .settings-card h3 { color: var(--danger); margin-bottom: 16px; font-size: 1.3rem; }
+        .settings-card p { color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
         .btn-logout-large {
             background-color: var(--danger);
             color: white;
@@ -1141,93 +582,43 @@
             width: 100%;
             max-width: 300px;
         }
+        .btn-logout-large:hover { background-color: #dc2626; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
 
-        .btn-logout-large:hover {
-            background-color: #dc2626;
-            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
-        }
-
+        /* --- Responsive --- */
         @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .header-info {
-                align-items: flex-start;
-                width: 100%;
-            }
-
-            .request-item {
-                grid-template-columns: 1fr;
-            }
-
-            .btn-open {
-                width: 100%;
-            }
-
-            .modal-actions {
-                grid-template-columns: 1fr;
-            }
-
-            .btn-confirm, .btn-accept-car, .btn-next-status {
-                grid-column: span 1;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .dashboard-sections {
-                grid-template-columns: 1fr;
-            }
+            .header { flex-direction: column; align-items: flex-start; }
+            .header-info { align-items: flex-start; width: 100%; }
+            .request-item { grid-template-columns: 1fr; }
+            .btn-open { width: 100%; }
+            .modal-actions { grid-template-columns: 1fr; }
+            .btn-confirm, .btn-accept-car, .btn-next-status { grid-column: span 1; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .dashboard-sections { grid-template-columns: 1fr; }
         }
-
         @media (max-width: 480px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .nav {
-                padding: 12px 16px;
-            }
-            
-            .main-content {
-                padding: 16px;
-            }
-
-            .login-card {
-                padding: 30px 20px;
-            }
+            .stats-grid { grid-template-columns: 1fr; }
+            .nav { padding: 12px 16px; }
+            .main-content { padding: 16px; }
+            .login-card { padding: 30px 20px; }
         }
-
         @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
-            .stats-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-            
-            .modal-content {
-                max-width: 800px;
-            }
-
-            .dashboard-sections {
-                grid-template-columns: 1fr 1fr;
-            }
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+            .modal-content { max-width: 800px; }
+            .dashboard-sections { grid-template-columns: 1fr 1fr; }
         }
-
         @media (min-width: 1024px) {
-            .dashboard-sections {
-                grid-template-columns: 1fr 1fr;
-            }
+            .dashboard-sections { grid-template-columns: 1fr 1fr; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
     </div>
 
+    <!-- Login Screen -->
     <div class="login-screen" id="loginScreen">
         <div class="login-card">
             <div class="login-logo">
@@ -1249,7 +640,9 @@
         </div>
     </div>
 
+    <!-- Main Panel (hidden by default) -->
     <div id="mainPanel" style="display: none;">
+        <!-- Header -->
         <header class="header">
             <div class="logo-section">
                 <div class="logo">GARAGE<span>ONE</span></div>
@@ -1261,16 +654,19 @@
             </div>
         </header>
 
+        <!-- Navigation -->
         <nav class="nav">
             <button class="nav-btn" data-view="dashboard">Главная</button>
-            <button class="nav-btn" data-view="requests">Все заявки</button>
+            <button class="nav-btn active" data-view="requests">Все заявки</button>
             <button class="nav-btn" data-view="cars">Автомобили</button>
             <button class="nav-btn" data-view="settings">Настройки</button>
         </nav>
 
+        <!-- Main Content -->
         <main class="main-content">
             
-            <div id="view-dashboard" class="view active">
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="view">
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-header">
@@ -1321,35 +717,39 @@
                 </div>
             </div>
 
-            <div id="view-requests" class="view">
+            <!-- Requests View -->
+            <div id="view-requests" class="view active">
                 <div class="controls">
                     <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по имени, телефону, автомобилю или номеру заявки...">
                 </div>
                 <div class="filter-chips" id="filterChips">
-                    <div class="chip" data-filter="new">Новые</div>
+                    <div class="chip active" data-filter="new">Новые</div>
                     <div class="chip" data-filter="confirmed">Подтверждённые</div>
                     <div class="chip" data-filter="progress">В работе</div>
                     <div class="chip" data-filter="ready">Готовы</div>
-                    <div class="chip active" data-filter="all">Все</div>
+                    <div class="chip" data-filter="all">Все</div>
                 </div>
                 <div class="requests-list" id="requestsList" style="margin-top: 24px;"></div>
             </div>
 
+            <!-- Cars View -->
             <div id="view-cars" class="view">
                 <h2 style="margin-bottom: 24px; color: var(--text-primary);">Автомобили в сервисе</h2>
                 <div class="requests-list" id="carsList"></div>
             </div>
 
+            <!-- Settings View -->
             <div id="view-settings" class="view">
                 <div class="settings-card">
                     <h3>🚪 Выход из аккаунта</h3>
-                    <p>Нажмите кнопку ниже, чтобы выйти из системы. Все несохранённые изменения будут потеряны.</p>
+                    <p>Нажмите кнопку ниже, чтобы выйти из системы.</p>
                     <button class="btn-logout-large" id="logoutBtnLarge">Выйти из аккаунта</button>
                 </div>
             </div>
 
         </main>
 
+        <!-- Request Modal -->
         <div class="modal-overlay" id="requestModal" onclick="closeModalOnOverlay(event)">
             <div class="modal-content" onclick="event.stopPropagation()">
                 <div class="modal-header">
@@ -1406,6 +806,7 @@
             </div>
         </div>
 
+        <!-- Date/Time Picker Modal -->
         <div class="datetime-modal" id="datetimeModal">
             <div class="datetime-content">
                 <h3>Изменить дату и время</h3>
@@ -1424,6 +825,7 @@
             </div>
         </div>
 
+        <!-- Reject Reason Modal -->
         <div class="reject-modal" id="rejectModal">
             <div class="reject-content">
                 <h3>Отклонить заявку</h3>
@@ -1439,6 +841,7 @@
             </div>
         </div>
 
+        <!-- Toast Notification -->
         <div class="toast" id="toast">
             <span class="toast-icon" id="toastIcon">✓</span>
             <span class="toast-message" id="toastMessage">Успешно</span>
@@ -1456,13 +859,14 @@
         let supabase = null;
         let supabaseReady = false;
 
-        if (window.supabase) {
+        if (typeof window.supabase !== 'undefined') {
             if (!SUPABASE_KEY || SUPABASE_KEY.includes('ВСТАВЬТЕ') || SUPABASE_KEY.trim() === '') {
                 console.error('Supabase ключ не настроен. Вставьте настоящий publishable key.');
             } else {
                 try {
                     supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
                     supabaseReady = true;
+                    console.log('Supabase клиент инициализирован');
                 } catch (err) {
                     console.error('Ошибка инициализации Supabase:', err);
                 }
@@ -1513,19 +917,6 @@
             'in_repair': '⭐ Готов к выдаче',
             'ready': '🚗 Выдать клиенту'
         };
-
-        // ============================================
-        // ESCAPE HTML
-        // ============================================
-        function escapeHTML(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
 
         // ============================================
         // STATUS VALIDATION
@@ -1596,6 +987,7 @@
             return parts[2] + '.' + parts[1] + '.' + parts[0];
         }
 
+        // Преобразование записи из Supabase в формат интерфейса
         function transformRequest(dbRecord) {
             if (!dbRecord) return null;
 
@@ -1607,14 +999,14 @@
 
             return {
                 id: dbRecord.id,
-                clientName: dbRecord.client_name || 'Не указано',
+                client_name: dbRecord.client_name || 'Не указано',
                 phone: dbRecord.phone || '-',
                 car: dbRecord.car || 'Не указан',
                 service: dbRecord.service || 'Не указана',
-                date: dbRecord.desired_date || '',
-                time: dbRecord.desired_time || '',
+                desired_date: dbRecord.desired_date || '',
+                desired_time: dbRecord.desired_time || '',
                 comment: dbRecord.comment || '',
-                rejectReason: dbRecord.reject_reason || null,
+                reject_reason: dbRecord.reject_reason || null,
                 status: status,
                 created_at: dbRecord.created_at
             };
@@ -1656,9 +1048,7 @@
                 return;
             }
 
-            if (isProcessingAuth) {
-                return;
-            }
+            if (isProcessingAuth) return;
 
             var loginBtn = document.getElementById('loginBtn');
             loginBtn.disabled = true;
@@ -1685,6 +1075,7 @@
                     return;
                 }
 
+                // Показываем индикатор загрузки до обработки onAuthStateChange
                 showLoading();
             } catch (err) {
                 showLoginError('Ошибка подключения к серверу');
@@ -1807,8 +1198,8 @@
                 authHandlerInitialized = true;
                 showMainPanel();
                 
+                // Асинхронные операции — через setTimeout (рекомендация Supabase)
                 setTimeout(function() {
-                    // Первоначальная загрузка — с полноэкранным индикатором
                     loadRequests(true);
                     startAutoRefresh();
                 }, 0);
@@ -1816,7 +1207,7 @@
         }
 
         // ============================================
-        // DATA LOADING
+        // DATA LOADING (из Supabase)
         // ============================================
         async function loadRequests(showOverlay) {
             if (!supabaseReady) {
@@ -1824,7 +1215,6 @@
                 return;
             }
 
-            // По умолчанию показываем оверлей (для обратной совместимости)
             if (showOverlay === undefined) showOverlay = true;
 
             if (showOverlay) {
@@ -1872,7 +1262,6 @@
                     showToast('Не удалось обновить заявки. Используются предыдущие данные.', true);
                 }
             } finally {
-                // Всегда скрываем оверлей, даже если он не показывался (classList.remove безопасен)
                 hideLoading();
             }
         }
@@ -1881,7 +1270,7 @@
             stopAutoRefresh();
             autoRefreshInterval = setInterval(function() {
                 if (currentUser) {
-                    // Автообновление — без полноэкранного индикатора
+                    // Автообновление без полноэкранного индикатора
                     loadRequests(false);
                 }
             }, 10000);
@@ -1904,12 +1293,7 @@
         }
 
         function renderDashboard() {
-            var counts = {
-                new: 0,
-                confirmed: 0,
-                progress: 0,
-                ready: 0
-            };
+            var counts = { new: 0, confirmed: 0, progress: 0, ready: 0 };
 
             for (var i = 0; i < requests.length; i++) {
                 var r = requests[i];
@@ -1933,12 +1317,12 @@
             var todayRequests = [];
             for (var i = 0; i < requests.length; i++) {
                 var r = requests[i];
-                if (r.date === today && r.status !== 'handed_over' && r.status !== 'rejected') {
+                if (r.desired_date === today && r.status !== 'handed_over' && r.status !== 'rejected') {
                     todayRequests.push(r);
                 }
             }
             todayRequests.sort(function(a, b) {
-                return (a.time || '').localeCompare(b.time || '');
+                return (a.desired_time || '').localeCompare(b.desired_time || '');
             });
 
             var container = document.getElementById('todayList');
@@ -1965,12 +1349,12 @@
                     info.appendChild(h4);
                     
                     var p = document.createElement('p');
-                    p.textContent = req.clientName + ' • ' + req.service;
+                    p.textContent = req.client_name + ' • ' + req.service;
                     info.appendChild(p);
                     
                     var time = document.createElement('div');
                     time.className = 'today-time';
-                    time.textContent = req.time || '-';
+                    time.textContent = req.desired_time || '-';
                     
                     item.appendChild(info);
                     item.appendChild(time);
@@ -2010,7 +1394,7 @@
                     info.className = 'recent-item-info';
                     
                     var h4 = document.createElement('h4');
-                    h4.textContent = req.clientName;
+                    h4.textContent = req.client_name;
                     info.appendChild(h4);
                     
                     var p = document.createElement('p');
@@ -2054,7 +1438,7 @@
                     var queryDigits = searchTerm.replace(/\D/g, '');
 
                     var textSearch = [
-                        req.clientName || '',
+                        req.client_name || '',
                         req.car || '',
                         String(req.id || ''),
                         req.service || ''
@@ -2124,9 +1508,9 @@
                     meta.className = 'request-meta';
                     
                     var metaItems = [
-                        '👤 ' + req.clientName,
+                        '👤 ' + req.client_name,
                         '📞 ' + req.phone,
-                        '📅 ' + formatDate(req.date) + (req.time ? ' в ' + req.time : ''),
+                        '📅 ' + formatDate(req.desired_date) + (req.desired_time ? ' в ' + req.desired_time : ''),
                         '🔧 ' + req.service
                     ];
                     
@@ -2201,8 +1585,8 @@
                     
                     var metaItems = [
                         '🔧 ' + req.service,
-                        '👤 ' + req.clientName,
-                        '📅 ' + formatDate(req.date) + (req.time ? ' в ' + req.time : '')
+                        '👤 ' + req.client_name,
+                        '📅 ' + formatDate(req.desired_date) + (req.desired_time ? ' в ' + req.desired_time : '')
                     ];
                     
                     for (var j = 0; j < metaItems.length; j++) {
@@ -2239,7 +1623,7 @@
 
             currentModalId = req.id;
             document.getElementById('modalTitle').textContent = 'Заявка №' + req.id;
-            document.getElementById('modalClientName').textContent = req.clientName;
+            document.getElementById('modalClientName').textContent = req.client_name;
             
             var phoneLink = document.getElementById('modalPhone');
             phoneLink.textContent = req.phone;
@@ -2247,14 +1631,14 @@
             
             document.getElementById('modalCar').textContent = req.car;
             document.getElementById('modalService').textContent = req.service;
-            document.getElementById('modalDateTime').textContent = formatDate(req.date) + (req.time ? ' в ' + req.time : '');
+            document.getElementById('modalDateTime').textContent = formatDate(req.desired_date) + (req.desired_time ? ' в ' + req.desired_time : '');
             document.getElementById('modalComment').textContent = req.comment || 'Не указан';
 
             var rejectReasonRow = document.getElementById('rejectReasonRow');
             var modalRejectReason = document.getElementById('modalRejectReason');
-            if (req.status === 'rejected' && req.rejectReason) {
+            if (req.status === 'rejected' && req.reject_reason) {
                 rejectReasonRow.style.display = 'flex';
-                modalRejectReason.textContent = req.rejectReason;
+                modalRejectReason.textContent = req.reject_reason;
             } else {
                 rejectReasonRow.style.display = 'none';
                 modalRejectReason.textContent = '-';
@@ -2395,7 +1779,7 @@
         }
 
         // ============================================
-        // STATUS ACTIONS
+        // STATUS ACTIONS (через Supabase)
         // ============================================
         async function updateStatusInSupabase(id, newStatus, additionalFields) {
             if (!additionalFields) additionalFields = {};
@@ -2445,7 +1829,6 @@
             if (success) {
                 closeModal();
                 showToast('Запись успешно подтверждена');
-                // После ручного действия — без оверлея (toast уже показывает результат)
                 await loadRequests(false);
                 switchView('requests');
                 setFilter('confirmed');
@@ -2603,8 +1986,8 @@
             }
             if (!req) return;
 
-            document.getElementById('newDateInput').value = req.date || '';
-            document.getElementById('newTimeInput').value = req.time || '';
+            document.getElementById('newDateInput').value = req.desired_date || '';
+            document.getElementById('newTimeInput').value = req.desired_time || '';
             document.getElementById('datetimeModal').classList.add('active');
         }
 
@@ -2720,6 +2103,7 @@
                 }
             });
 
+            // Единый механизм проверки сессии через onAuthStateChange
             supabase.auth.onAuthStateChange(function(event, session) {
                 setTimeout(function() { handleAuthStateChange(event, session); }, 0);
             });
