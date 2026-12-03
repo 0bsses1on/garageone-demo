@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GARAGEONE — Панель управления</title>
+    <title>GARAGEONE — Панель управления (ДЕМО)</title>
     
     <!-- Supabase JS v2 -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -37,75 +37,6 @@
             flex-direction: column;
         }
 
-        /* --- Login Screen --- */
-        .login-screen {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            background: linear-gradient(135deg, #0a0a0c 0%, #151020 100%);
-        }
-
-        .login-card {
-            background-color: var(--bg-card);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            border-radius: 20px;
-            padding: 40px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px var(--accent-glow);
-        }
-
-        .login-logo { text-align: center; margin-bottom: 30px; }
-        .login-logo h1 { font-size: 2rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-        .login-logo h1 span { color: var(--accent); text-shadow: 0 0 10px var(--accent-glow); }
-        .login-logo p { color: var(--text-secondary); margin-top: 8px; font-size: 0.95rem; }
-
-        .login-form { display: flex; flex-direction: column; gap: 16px; }
-        .login-field { display: flex; flex-direction: column; gap: 8px; }
-        .login-field label { color: var(--text-secondary); font-size: 0.9rem; font-weight: 500; }
-        .login-field input {
-            width: 100%;
-            background-color: var(--bg-primary);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            color: var(--text-primary);
-            padding: 16px;
-            border-radius: 12px;
-            font-size: 1rem;
-            outline: none;
-            min-height: 52px;
-            transition: border-color 0.2s;
-        }
-        .login-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-
-        .login-error {
-            background-color: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: var(--danger);
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            display: none;
-        }
-        .login-error.show { display: block; }
-
-        .btn-login {
-            background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
-            color: white;
-            border: none;
-            padding: 16px;
-            border-radius: 12px;
-            font-size: 1.05rem;
-            font-weight: 600;
-            cursor: pointer;
-            min-height: 52px;
-            transition: all 0.2s;
-            box-shadow: 0 4px 15px var(--accent-glow);
-        }
-        .btn-login:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
-        .btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
-
         /* --- Header --- */
         .header {
             background-color: var(--bg-card);
@@ -127,26 +58,16 @@
         .logo span { color: var(--accent); text-shadow: 0 0 10px var(--accent-glow); }
         .header-info { display: flex; align-items: center; gap: 16px; }
         .current-date { font-size: 0.95rem; color: var(--text-secondary); text-transform: capitalize; }
-        .user-email {
-            font-size: 0.85rem;
-            color: var(--accent-light);
-            padding: 6px 12px;
-            background-color: rgba(139, 92, 246, 0.15);
+        .demo-badge {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+            padding: 6px 14px;
             border-radius: 20px;
-        }
-        .btn-logout {
-            background-color: rgba(239, 68, 68, 0.15);
-            color: var(--danger);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            min-height: 40px;
+            letter-spacing: 0.5px;
         }
-        .btn-logout:hover { background-color: rgba(239, 68, 68, 0.3); }
 
         /* --- Navigation --- */
         .nav {
@@ -559,30 +480,15 @@
         /* --- Settings View --- */
         .settings-card {
             background-color: var(--bg-card);
-            border: 1px solid rgba(239, 68, 68, 0.3);
+            border: 1px solid rgba(139, 92, 246, 0.3);
             border-radius: var(--border-radius);
             padding: 32px;
             text-align: center;
             max-width: 600px;
             margin: 0 auto;
         }
-        .settings-card h3 { color: var(--danger); margin-bottom: 16px; font-size: 1.3rem; }
+        .settings-card h3 { color: var(--accent); margin-bottom: 16px; font-size: 1.3rem; }
         .settings-card p { color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
-        .btn-logout-large {
-            background-color: var(--danger);
-            color: white;
-            border: none;
-            padding: 18px 32px;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            min-height: 56px;
-            width: 100%;
-            max-width: 300px;
-        }
-        .btn-logout-large:hover { background-color: #dc2626; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
 
         /* --- Responsive --- */
         @media (max-width: 768px) {
@@ -599,7 +505,6 @@
             .stats-grid { grid-template-columns: 1fr; }
             .nav { padding: 12px 16px; }
             .main-content { padding: 16px; }
-            .login-card { padding: 30px 20px; }
         }
         @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
             .stats-grid { grid-template-columns: repeat(4, 1fr); }
@@ -618,30 +523,8 @@
         <div class="loading-spinner"></div>
     </div>
 
-    <!-- Login Screen -->
-    <div class="login-screen" id="loginScreen">
-        <div class="login-card">
-            <div class="login-logo">
-                <h1>GARAGE<span>ONE</span></h1>
-                <p>Панель управления автосервисом</p>
-            </div>
-            <form class="login-form" id="loginForm">
-                <div class="login-field">
-                    <label for="loginEmail">Email</label>
-                    <input type="email" id="loginEmail" required placeholder="admin@garageone.ru" autocomplete="email">
-                </div>
-                <div class="login-field">
-                    <label for="loginPassword">Пароль</label>
-                    <input type="password" id="loginPassword" required placeholder="Введите пароль" autocomplete="current-password">
-                </div>
-                <div class="login-error" id="loginError"></div>
-                <button type="submit" class="btn-login" id="loginBtn">Войти</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Main Panel (hidden by default) -->
-    <div id="mainPanel" style="display: none;">
+    <!-- Main Panel (виден сразу) -->
+    <div id="mainPanel">
         <!-- Header -->
         <header class="header">
             <div class="logo-section">
@@ -649,8 +532,7 @@
             </div>
             <div class="header-info">
                 <div class="current-date" id="currentDate"></div>
-                <div class="user-email" id="userEmail"></div>
-                <button class="btn-logout" id="logoutBtn">Выйти</button>
+                <div class="demo-badge">ДЕМО РЕЖИМ</div>
             </div>
         </header>
 
@@ -741,9 +623,9 @@
             <!-- Settings View -->
             <div id="view-settings" class="view">
                 <div class="settings-card">
-                    <h3>🚪 Выход из аккаунта</h3>
-                    <p>Нажмите кнопку ниже, чтобы выйти из системы.</p>
-                    <button class="btn-logout-large" id="logoutBtnLarge">Выйти из аккаунта</button>
+                    <h3>ℹ️ Демонстрационный режим</h3>
+                    <p>Это демонстрационная версия панели управления GARAGEONE. Авторизация отключена. Все данные загружаются из Supabase в реальном времени и обновляются каждые 10 секунд.</p>
+                    <p style="margin-top: 16px; font-size: 0.9rem;">Проект: <strong>LeadPilot AI</strong><br>Клиент: <strong>GARAGEONE</strong></p>
                 </div>
             </div>
 
@@ -853,8 +735,7 @@
         // SUPABASE CONFIG
         // ============================================
         const SUPABASE_URL = 'https://yxxraftvmkrhviyemjwc.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_xfoyV4r4PwmqSv_T9W9lQA_VLmSfMo5';
-        const ADMIN_UID = '55aec6fc-896e-467e-bbad-eb8cbd582341';
+        const SUPABASE_KEY = 'ВСТАВЬТЕ_СЮДА_PUBLISHABLE_KEY';
         
         let supabase = null;
         let supabaseReady = false;
@@ -866,7 +747,7 @@
                 try {
                     supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
                     supabaseReady = true;
-                    console.log('Supabase клиент инициализирован');
+                    console.log('Supabase клиент инициализирован (демо-режим без авторизации)');
                 } catch (err) {
                     console.error('Ошибка инициализации Supabase:', err);
                 }
@@ -882,9 +763,6 @@
         let currentFilter = 'new';
         let currentModalId = null;
         let autoRefreshInterval = null;
-        let currentUser = null;
-        let isProcessingAuth = false;
-        let authHandlerInitialized = false;
 
         const ALLOWED_STATUSES = ['new', 'confirmed', 'accepted', 'diagnostics', 'in_repair', 'ready', 'handed_over', 'rejected'];
 
@@ -987,7 +865,6 @@
             return parts[2] + '.' + parts[1] + '.' + parts[0];
         }
 
-        // Преобразование записи из Supabase в формат интерфейса
         function transformRequest(dbRecord) {
             if (!dbRecord) return null;
 
@@ -1040,178 +917,11 @@
         }
 
         // ============================================
-        // AUTH
-        // ============================================
-        async function handleLogin(email, password) {
-            if (!supabaseReady) {
-                showLoginError('Supabase не настроен. Проверьте publishable key в коде.');
-                return;
-            }
-
-            if (isProcessingAuth) return;
-
-            var loginBtn = document.getElementById('loginBtn');
-            loginBtn.disabled = true;
-            loginBtn.textContent = 'Вход...';
-            hideLoginError();
-            isProcessingAuth = true;
-
-            try {
-                var result = await supabase.auth.signInWithPassword({
-                    email: email,
-                    password: password
-                });
-
-                if (result.error) {
-                    isProcessingAuth = false;
-                    
-                    if (result.error.message && result.error.message.includes('Invalid login credentials')) {
-                        showLoginError('Неверный email или пароль');
-                    } else if (result.error.message && result.error.message.includes('Email not confirmed')) {
-                        showLoginError('Email не подтверждён');
-                    } else {
-                        showLoginError('Ошибка входа: ' + (result.error.message || 'неизвестная ошибка'));
-                    }
-                    return;
-                }
-
-                // Показываем индикатор загрузки до обработки onAuthStateChange
-                showLoading();
-            } catch (err) {
-                showLoginError('Ошибка подключения к серверу');
-                console.error('Login error:', err);
-                isProcessingAuth = false;
-                hideLoading();
-            } finally {
-                loginBtn.disabled = false;
-                loginBtn.textContent = 'Войти';
-            }
-        }
-
-        async function handleLogout() {
-            stopAutoRefresh();
-            currentUser = null;
-            requests = [];
-            isProcessingAuth = false;
-
-            if (supabaseReady) {
-                try {
-                    var result = await supabase.auth.signOut();
-                    if (result.error) {
-                        console.error('Logout error:', result.error);
-                    }
-                } catch (err) {
-                    console.error('Logout error:', err);
-                }
-            }
-
-            showLoginScreen();
-        }
-
-        function showLoginError(message) {
-            var errorEl = document.getElementById('loginError');
-            errorEl.textContent = message;
-            errorEl.classList.add('show');
-        }
-
-        function hideLoginError() {
-            var errorEl = document.getElementById('loginError');
-            errorEl.classList.remove('show');
-            errorEl.textContent = '';
-        }
-
-        function showLoginScreen() {
-            document.getElementById('loginScreen').style.display = 'flex';
-            document.getElementById('mainPanel').style.display = 'none';
-            document.getElementById('loginForm').reset();
-            hideLoginError();
-            hideLoading();
-        }
-
-        function showMainPanel() {
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('mainPanel').style.display = 'block';
-            
-            if (currentUser && currentUser.email) {
-                document.getElementById('userEmail').textContent = currentUser.email;
-            }
-
-            var dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ru-RU', dateOptions);
-
-            var navBtns = document.querySelectorAll('.nav-btn');
-            for (var i = 0; i < navBtns.length; i++) {
-                navBtns[i].classList.remove('active');
-            }
-            var requestsBtn = document.querySelector('.nav-btn[data-view="requests"]');
-            if (requestsBtn) requestsBtn.classList.add('active');
-            
-            var views = document.querySelectorAll('.view');
-            for (var i = 0; i < views.length; i++) {
-                views[i].classList.remove('active');
-            }
-            document.getElementById('view-requests').classList.add('active');
-            
-            currentFilter = 'new';
-            var chips = document.querySelectorAll('.chip');
-            for (var i = 0; i < chips.length; i++) {
-                chips[i].classList.toggle('active', chips[i].dataset.filter === 'new');
-            }
-        }
-
-        async function handleAuthStateChange(event, session) {
-            if (authHandlerInitialized && event === 'INITIAL_SESSION') {
-                return;
-            }
-
-            if (event === 'SIGNED_OUT' || !session || !session.user) {
-                stopAutoRefresh();
-                currentUser = null;
-                requests = [];
-                isProcessingAuth = false;
-                authHandlerInitialized = false;
-                showLoginScreen();
-                return;
-            }
-
-            if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') {
-                var user = session.user;
-
-                if (user.id !== ADMIN_UID) {
-                    console.warn('Попытка входа неавторизованного пользователя:', user.id);
-                    showLoginError('У вас нет доступа к панели управления');
-                    try {
-                        await supabase.auth.signOut();
-                    } catch (err) {
-                        console.error('Sign out error:', err);
-                    }
-                    currentUser = null;
-                    requests = [];
-                    isProcessingAuth = false;
-                    authHandlerInitialized = false;
-                    showLoginScreen();
-                    return;
-                }
-
-                currentUser = user;
-                isProcessingAuth = false;
-                authHandlerInitialized = true;
-                showMainPanel();
-                
-                // Асинхронные операции — через setTimeout (рекомендация Supabase)
-                setTimeout(function() {
-                    loadRequests(true);
-                    startAutoRefresh();
-                }, 0);
-            }
-        }
-
-        // ============================================
-        // DATA LOADING (из Supabase)
+        // DATA LOADING (из Supabase, без авторизации)
         // ============================================
         async function loadRequests(showOverlay) {
             if (!supabaseReady) {
-                showToast('Supabase не подключён', true);
+                showToast('Supabase не подключён. Проверьте publishable key.', true);
                 return;
             }
 
@@ -1269,10 +979,7 @@
         function startAutoRefresh() {
             stopAutoRefresh();
             autoRefreshInterval = setInterval(function() {
-                if (currentUser) {
-                    // Автообновление без полноэкранного индикатора
-                    loadRequests(false);
-                }
+                loadRequests(false);
             }, 10000);
         }
 
@@ -1779,7 +1486,7 @@
         }
 
         // ============================================
-        // STATUS ACTIONS (через Supabase)
+        // STATUS ACTIONS (через Supabase, анонимно)
         // ============================================
         async function updateStatusInSupabase(id, newStatus, additionalFields) {
             if (!additionalFields) additionalFields = {};
@@ -2062,25 +1769,23 @@
         }
 
         // ============================================
-        // INIT
+        // INIT (без авторизации — сразу показываем панель)
         // ============================================
         document.addEventListener('DOMContentLoaded', function() {
+            // Показываем текущую дату
+            var dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ru-RU', dateOptions);
+
             if (!supabaseReady) {
-                showLoginError('Supabase не настроен. Вставьте publishable key в код панели.');
-                document.getElementById('loginBtn').disabled = true;
+                showToast('Supabase не настроен. Вставьте publishable key в код панели.', true);
                 return;
             }
 
-            document.getElementById('loginForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-                var email = document.getElementById('loginEmail').value.trim();
-                var password = document.getElementById('loginPassword').value;
-                handleLogin(email, password);
-            });
+            // Сразу загружаем заявки и запускаем автообновление
+            loadRequests(true);
+            startAutoRefresh();
 
-            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
-            document.getElementById('logoutBtnLarge').addEventListener('click', handleLogout);
-
+            // Обработчики навигации
             var navBtns = document.querySelectorAll('.nav-btn');
             for (var i = 0; i < navBtns.length; i++) {
                 navBtns[i].addEventListener('click', function() {
@@ -2088,6 +1793,7 @@
                 });
             }
 
+            // Обработчики фильтров
             var chips = document.querySelectorAll('.chip');
             for (var i = 0; i < chips.length; i++) {
                 chips[i].addEventListener('click', function() {
@@ -2095,17 +1801,14 @@
                 });
             }
 
+            // Поиск
             document.getElementById('searchInput').addEventListener('input', renderRequests);
 
+            // Селект статуса
             document.getElementById('statusSelect').addEventListener('change', function() {
                 if (currentModalId) {
                     updateRequestStatus(currentModalId, this.value);
                 }
-            });
-
-            // Единый механизм проверки сессии через onAuthStateChange
-            supabase.auth.onAuthStateChange(function(event, session) {
-                setTimeout(function() { handleAuthStateChange(event, session); }, 0);
             });
         });
     </script>
