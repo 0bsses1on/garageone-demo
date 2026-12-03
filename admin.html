@@ -1218,16 +1218,7 @@
 
                 <div class="status-selector" id="statusSelectorBlock">
                     <label>Изменить статус:</label>
-                    <select class="status-select" id="statusSelect">
-                        <option value="new">Новая заявка</option>
-                        <option value="confirmed">Запись подтверждена</option>
-                        <option value="accepted">Автомобиль принят</option>
-                        <option value="diagnostics">Диагностика</option>
-                        <option value="in_repair">В ремонте</option>
-                        <option value="ready">Готов к выдаче</option>
-                        <option value="handed_over">Выдан клиенту</option>
-                        <option value="rejected">Отклонена</option>
-                    </select>
+                    <select class="status-select" id="statusSelect"></select>
                 </div>
             </div>
             <div class="modal-actions" id="modalActions"></div>
@@ -1370,7 +1361,7 @@
             'rejected': 'Отклонена'
         };
 
-        // Последовательный workflow статусов
+        // Строгий workflow: какие статусы разрешены после текущего
         const statusWorkflow = {
             'new': ['confirmed', 'rejected'],
             'confirmed': ['accepted', 'rejected'],
@@ -1390,13 +1381,42 @@
             'ready': '🚗 Выдать клиенту'
         };
 
-        // --- Helper: получение локальной даты в формате YYYY-MM-DD ---
+        // --- Helper: локальная дата ---
         function getLocalToday() {
             const now = new Date();
             const year = now.getFullYear();
             const month = String(now.getMonth() + 1).padStart(2, '0');
             const day = String(now.getDate()).padStart(2, '0');
             return `${year}-${month}-${day}`;
+        }
+
+        // --- Helper: нормализация телефона (только цифры) ---
+        function normalizePhone(phone) {
+            if (!phone) return '';
+            return String(phone).replace(/\D/g, '');
+        }
+
+        // --- Helper: проверка совпадения телефона по последним цифрам ---
+        function matchesPhoneSearch(phone, query) {
+            const normalized = normalizePhone(phone);
+            const queryDigits = String(query).replace(/\D/g, '');
+            if (!queryDigits) return false;
+            // Ищем совпадение последних цифр запроса с нормализованным номером
+            return normalized.endsWith(queryDigits);
+        }
+
+        // --- Helper: получить допустимые статусы для текущего ---
+        function getAllowedStatuses(currentStatus) {
+            const allowed = [currentStatus];
+            const nextStatuses = statusWorkflow[currentStatus] || [];
+            return allowed.concat(nextStatuses);
+        }
+
+        // --- Helper: проверка допустимости перехода ---
+        function isStatusTransitionAllowed(currentStatus, newStatus) {
+            if (currentStatus === newStatus) return true;
+            const allowed = statusWorkflow[currentStatus] || [];
+            return allowed.includes(newStatus);
         }
 
         // --- Initialization ---
@@ -1522,7 +1542,6 @@
         }
 
         function renderTodayList() {
-            // Используем локальную дату вместо UTC
             const today = getLocalToday();
             const todayRequests = requests
                 .filter(r => r.date === today && !['handed_over', 'rejected'].includes(r.status))
@@ -1579,22 +1598,31 @@
         }
 
         function renderRequests() {
-            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            const searchTerm = document.getElementById('searchInput').value.trim();
             const listContainer = document.getElementById('requestsList');
             listContainer.innerHTML = '';
 
             const filtered = requests.filter(req => {
-                // Поиск по имени, телефону, автомобилю и номеру заявки
                 let matchesSearch = true;
                 if (searchTerm) {
-                    const searchableText = [
+                    const searchLower = searchTerm.toLowerCase();
+                    const queryDigits = searchTerm.replace(/\D/g, '');
+
+                    // Поиск по имени, марке, модели, номеру заявки
+                    const textSearch = [
                         req.clientName || '',
-                        req.phone || '',
                         req.carMake || '',
                         req.carModel || '',
-                        req.id || ''
+                        req.id || '',
+                        req.service || ''
                     ].join(' ').toLowerCase();
-                    matchesSearch = searchableText.includes(searchTerm);
+
+                    const matchesText = textSearch.includes(searchLower);
+
+                    // Поиск по телефону: если в запросе есть цифры (4+), ищем по последним цифрам
+                    const matchesPhone = queryDigits.length >= 1 && matchesPhoneSearch(req.phone, queryDigits);
+
+                    matchesSearch = matchesText || matchesPhone;
                 }
                 
                 let matchesFilter = true;
@@ -1704,12 +1732,30 @@
                 commentsRow.style.display = 'none';
             }
 
+            // Заполняем селект только допустимыми статусами
             const statusSelectorBlock = document.getElementById('statusSelectorBlock');
-            if (req.status === 'new' || req.status === 'confirmed' || req.status === 'rejected' || req.status === 'handed_over') {
-                statusSelectorBlock.style.display = 'none';
-            } else {
+            const statusSelect = document.getElementById('statusSelect');
+            const allowedStatuses = getAllowedStatuses(req.status);
+
+            // Показываем селект только если есть куда переходить (кроме текущего)
+            const hasTransitions = allowedStatuses.length > 1;
+            
+            if (hasTransitions) {
                 statusSelectorBlock.style.display = 'flex';
-                document.getElementById('statusSelect').value = req.status;
+                statusSelect.innerHTML = '';
+                allowedStatuses.forEach(status => {
+                    const option = document.createElement('option');
+                    option.value = status;
+                    option.textContent = statusLabels[status];
+                    if (status === req.status) {
+                        option.selected = true;
+                        option.textContent = `Текущий: ${statusLabels[status]}`;
+                    }
+                    statusSelect.appendChild(option);
+                });
+            } else {
+                // Нет доступных переходов — скрываем селект
+                statusSelectorBlock.style.display = 'none';
             }
 
             renderModalActions(req.status);
@@ -1775,7 +1821,6 @@
                 closeModal();
                 showToast('Запись успешно подтверждена');
                 
-                // Автоматический переход на вкладку "Все заявки" с фильтром "Подтверждённые"
                 switchView('requests');
                 setFilter('confirmed');
             }
@@ -1789,6 +1834,10 @@
                 saveData();
                 closeModal();
                 showToast('Автомобиль принят в сервис');
+                
+                // Переход на вкладку заявок с фильтром "В работе"
+                switchView('requests');
+                setFilter('progress');
             }
         }
 
@@ -1796,21 +1845,35 @@
             if (!currentModalId) return;
             const req = requests.find(r => r.id === currentModalId);
             if (req && statusWorkflow[req.status] && statusWorkflow[req.status][0]) {
-                req.status = statusWorkflow[req.status][0];
+                const nextStatus = statusWorkflow[req.status][0];
+                req.status = nextStatus;
                 saveData();
                 closeModal();
-                showToast(`Статус изменён: ${statusLabels[req.status]}`);
+                showToast(`Статус изменён: ${statusLabels[nextStatus]}`);
             }
         }
 
         function updateRequestStatus(id, newStatus) {
             const req = requests.find(r => r.id === id);
-            if (req) {
-                req.status = newStatus;
-                saveData();
-                closeModal();
-                showToast(`Статус изменён: ${statusLabels[newStatus]}`);
+            if (!req) return;
+
+            // Строгая проверка допустимости перехода
+            if (!isStatusTransitionAllowed(req.status, newStatus)) {
+                showToast(`Нельзя перейти из "${statusLabels[req.status]}" в "${statusLabels[newStatus]}"`);
+                // Возвращаем селект к текущему статусу
+                document.getElementById('statusSelect').value = req.status;
+                return;
             }
+
+            if (req.status === newStatus) {
+                // Пользователь выбрал текущий статус — ничего не делаем
+                return;
+            }
+
+            req.status = newStatus;
+            saveData();
+            closeModal();
+            showToast(`Статус изменён: ${statusLabels[newStatus]}`);
         }
 
         function contactClient() {
