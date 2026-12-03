@@ -1135,7 +1135,7 @@
         <!-- Requests View -->
         <div id="view-requests" class="view">
             <div class="controls">
-                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по имени или автомобилю...">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по имени, телефону, автомобилю или номеру заявки...">
             </div>
             <div class="filter-chips" id="filterChips">
                 <div class="chip" data-filter="new">Новые</div>
@@ -1356,7 +1356,7 @@
         ];
 
         let requests = [];
-        let currentFilter = 'all';
+        let currentFilter = 'new';
         let currentModalId = null;
 
         const statusLabels = {
@@ -1370,6 +1370,7 @@
             'rejected': 'Отклонена'
         };
 
+        // Последовательный workflow статусов
         const statusWorkflow = {
             'new': ['confirmed', 'rejected'],
             'confirmed': ['accepted', 'rejected'],
@@ -1389,18 +1390,38 @@
             'ready': '🚗 Выдать клиенту'
         };
 
+        // --- Helper: получение локальной даты в формате YYYY-MM-DD ---
+        function getLocalToday() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
         // --- Initialization ---
         function init() {
             const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ru-RU', dateOptions);
 
+            // Безопасная загрузка данных из localStorage
             const saved = localStorage.getItem('garageone_admin_demo_data');
             if (saved) {
-                requests = JSON.parse(saved);
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        requests = parsed;
+                    } else {
+                        requests = JSON.parse(JSON.stringify(defaultRequests));
+                    }
+                } catch (error) {
+                    console.error('Ошибка загрузки данных из localStorage:', error);
+                    requests = JSON.parse(JSON.stringify(defaultRequests));
+                }
             } else {
                 requests = JSON.parse(JSON.stringify(defaultRequests));
-                saveData();
             }
+            saveDataSilent();
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
@@ -1425,7 +1446,7 @@
             // Установить начальную активную вкладку на "Все заявки" с фильтром "Новые"
             document.querySelector('.nav-btn[data-view="requests"]').classList.add('active');
             document.querySelector('.nav-btn[data-view="dashboard"]').classList.remove('active');
-            document.querySelector('.view.active').classList.remove('active');
+            document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
             document.getElementById('view-requests').classList.add('active');
             
             // Установить фильтр "Новые" по умолчанию
@@ -1440,15 +1461,31 @@
         }
 
         function saveData() {
-            localStorage.setItem('garageone_admin_demo_data', JSON.stringify(requests));
+            try {
+                localStorage.setItem('garageone_admin_demo_data', JSON.stringify(requests));
+            } catch (error) {
+                console.error('Ошибка сохранения данных:', error);
+            }
             renderDashboard();
             renderRequests();
             renderCars();
         }
 
+        function saveDataSilent() {
+            try {
+                localStorage.setItem('garageone_admin_demo_data', JSON.stringify(requests));
+            } catch (error) {
+                console.error('Ошибка сохранения данных:', error);
+            }
+        }
+
         function resetData() {
             if (confirm('Вы уверены? Все изменения будут потеряны.')) {
-                localStorage.removeItem('garageone_admin_demo_data');
+                try {
+                    localStorage.removeItem('garageone_admin_demo_data');
+                } catch (error) {
+                    console.error('Ошибка очистки localStorage:', error);
+                }
                 requests = JSON.parse(JSON.stringify(defaultRequests));
                 saveData();
                 showToast('Данные сброшены к исходным');
@@ -1485,7 +1522,8 @@
         }
 
         function renderTodayList() {
-            const today = new Date().toISOString().split('T')[0];
+            // Используем локальную дату вместо UTC
+            const today = getLocalToday();
             const todayRequests = requests
                 .filter(r => r.date === today && !['handed_over', 'rejected'].includes(r.status))
                 .sort((a, b) => a.time.localeCompare(b.time));
@@ -1541,14 +1579,23 @@
         }
 
         function renderRequests() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
             const listContainer = document.getElementById('requestsList');
             listContainer.innerHTML = '';
 
             const filtered = requests.filter(req => {
-                const matchesSearch = req.clientName.toLowerCase().includes(searchTerm) || 
-                                    req.carMake.toLowerCase().includes(searchTerm) || 
-                                    req.carModel.toLowerCase().includes(searchTerm);
+                // Поиск по имени, телефону, автомобилю и номеру заявки
+                let matchesSearch = true;
+                if (searchTerm) {
+                    const searchableText = [
+                        req.clientName || '',
+                        req.phone || '',
+                        req.carMake || '',
+                        req.carModel || '',
+                        req.id || ''
+                    ].join(' ').toLowerCase();
+                    matchesSearch = searchableText.includes(searchTerm);
+                }
                 
                 let matchesFilter = true;
                 if (currentFilter === 'new') matchesFilter = req.status === 'new';
@@ -1581,7 +1628,7 @@
                 item.innerHTML = `
                     <div class="request-info">
                         <h3>
-                            ${req.carMake} ${req.carModel} (${req.carYear})
+                            №${req.id} • ${req.carMake} ${req.carModel} (${req.carYear})
                             ${badge}
                         </h3>
                         <div class="request-meta">
@@ -1617,7 +1664,7 @@
                 item.className = 'request-item';
                 item.innerHTML = `
                     <div class="request-info">
-                        <h3>${req.carMake} ${req.carModel} <span style="color: var(--text-secondary); font-weight: 400;">${req.carYear}</span></h3>
+                        <h3>№${req.id} • ${req.carMake} ${req.carModel} <span style="color: var(--text-secondary); font-weight: 400;">${req.carYear}</span></h3>
                         <div class="request-meta">
                             <span>🔧 ${req.service}</span>
                             <span>👤 ${req.clientName}</span>
@@ -1636,7 +1683,7 @@
             if (!req) return;
 
             currentModalId = id;
-            document.getElementById('modalTitle').textContent = `Заявка #${req.id}`;
+            document.getElementById('modalTitle').textContent = `Заявка №${req.id}`;
             document.getElementById('modalClientName').textContent = req.clientName;
             
             const phoneLink = document.getElementById('modalPhone');
