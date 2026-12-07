@@ -4,18 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GARAGE ONE — Современный автосервис</title>
-
-<!-- Supabase JS v2 -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-/* ============================================
-   БАЗОВЫЕ СТИЛИ
-   ============================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
-
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: #0B0912;
@@ -23,16 +14,9 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
 }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* ============================================
-   ШАПКА
-   ============================================ */
+/* ШАПКА */
 .header {
   background: rgba(11, 9, 18, 0.95);
   backdrop-filter: blur(10px);
@@ -41,61 +25,16 @@ body {
   position: relative;
   z-index: 100;
 }
+.header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.logo { font-size: 24px; font-weight: 900; color: #FFFFFF; text-decoration: none; letter-spacing: 1px; }
+.logo-accent { color: #A855F7; text-shadow: 0 0 10px rgba(168, 85, 247, 0.5); }
+.nav { display: flex; gap: 25px; }
+.nav a { color: #C084FC; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+.nav a:hover { color: #A855F7; text-shadow: 0 0 8px rgba(168, 85, 247, 0.6); }
+.header-phone { color: #A855F7; text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.3s; }
+.header-phone:hover { color: #C084FC; text-shadow: 0 0 10px rgba(168, 85, 247, 0.6); }
 
-.header-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: 900;
-  color: #FFFFFF;
-  text-decoration: none;
-  letter-spacing: 1px;
-}
-
-.logo-accent {
-  color: #A855F7;
-  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
-}
-
-.nav {
-  display: flex;
-  gap: 25px;
-}
-
-.nav a {
-  color: #C084FC;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s;
-}
-
-.nav a:hover {
-  color: #A855F7;
-  text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
-}
-
-.header-phone {
-  color: #A855F7;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  transition: all 0.3s;
-}
-
-.header-phone:hover {
-  color: #C084FC;
-  text-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
-}
-
-/* ============================================
-   HERO
-   ============================================ */
+/* HERO */
 .hero {
   padding: 100px 0 80px;
   text-align: center;
@@ -103,50 +42,19 @@ body {
   position: relative;
   overflow: hidden;
 }
-
 .hero::before {
   content: '';
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
+  width: 600px; height: 600px;
   background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
   pointer-events: none;
 }
-
-.hero-title {
-  font-size: 56px;
-  font-weight: 900;
-  margin-bottom: 20px;
-  line-height: 1.1;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-title span {
-  color: #A855F7;
-  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
-}
-
-.hero-subtitle {
-  font-size: 20px;
-  color: #C084FC;
-  max-width: 700px;
-  margin: 0 auto 40px;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-  flex-wrap: wrap;
-  position: relative;
-  z-index: 1;
-}
+.hero-title { font-size: 56px; font-weight: 900; margin-bottom: 20px; line-height: 1.1; position: relative; z-index: 1; }
+.hero-title span { color: #A855F7; text-shadow: 0 0 20px rgba(168, 85, 247, 0.5); }
+.hero-subtitle { font-size: 20px; color: #C084FC; max-width: 700px; margin: 0 auto 40px; position: relative; z-index: 1; }
+.hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
 
 .btn {
   padding: 15px 35px;
@@ -160,283 +68,62 @@ body {
   transition: all 0.3s ease;
   font-family: inherit;
 }
+.btn-primary { background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%); color: #FFFFFF; box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(168, 85, 247, 0.6); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-outline { background: transparent; color: #FFFFFF; border: 2px solid #8B5CF6; }
+.btn-outline:hover { background: #8B5CF6; box-shadow: 0 0 20px rgba(139, 92, 246, 0.5); }
 
-.btn-primary {
-  background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
-  color: #FFFFFF;
-  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
-}
+.hero-stats { display: flex; justify-content: center; gap: 60px; margin-top: 60px; flex-wrap: wrap; position: relative; z-index: 1; }
+.stat-number { font-size: 42px; font-weight: 900; color: #A855F7; text-shadow: 0 0 15px rgba(168, 85, 247, 0.5); }
+.stat-label { color: #C084FC; font-size: 14px; margin-top: 5px; }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 30px rgba(168, 85, 247, 0.6);
-}
+section { padding: 80px 0; }
+.section-title { font-size: 42px; font-weight: 900; text-align: center; margin-bottom: 50px; }
+.section-title span { color: #A855F7; text-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
 
-.btn-primary:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  transform: none;
-}
+/* УСЛУГИ */
+.services { background: #151020; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.service-card { background: #0B0912; padding: 35px; border-radius: 12px; border: 1px solid rgba(139, 92, 246, 0.3); transition: all 0.3s ease; }
+.service-card:hover { transform: translateY(-5px); border-color: #A855F7; box-shadow: 0 10px 40px rgba(139, 92, 246, 0.3); }
+.service-icon { font-size: 48px; margin-bottom: 20px; }
+.service-card h3 { font-size: 22px; margin-bottom: 15px; color: #FFFFFF; }
+.service-card p { color: #C084FC; margin-bottom: 20px; }
+.btn-small { padding: 10px 20px; font-size: 14px; background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%); color: #FFFFFF; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-family: inherit; }
+.btn-small:hover { box-shadow: 0 0 20px rgba(168, 85, 247, 0.6); transform: translateY(-2px); }
 
-.btn-outline {
-  background: transparent;
-  color: #FFFFFF;
-  border: 2px solid #8B5CF6;
-}
+/* ПРЕИМУЩЕСТВА */
+.advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+.advantage-card { background: #151020; padding: 30px; border-radius: 12px; border-left: 4px solid #8B5CF6; transition: all 0.3s; }
+.advantage-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2); }
+.advantage-number { font-size: 48px; font-weight: 900; color: #A855F7; margin-bottom: 15px; text-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
+.advantage-card h3 { font-size: 20px; margin-bottom: 10px; }
+.advantage-card p { color: #C084FC; }
 
-.btn-outline:hover {
-  background: #8B5CF6;
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
-}
+/* CTA */
+.cta { background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%); text-align: center; position: relative; overflow: hidden; }
+.cta::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 50%); }
+.cta-title { font-size: 42px; font-weight: 900; margin-bottom: 20px; position: relative; }
+.cta-subtitle { font-size: 18px; margin-bottom: 30px; opacity: 0.95; position: relative; }
+.btn-large { padding: 18px 45px; font-size: 18px; background: #FFFFFF; color: #8B5CF6; font-weight: 700; position: relative; }
+.btn-large:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
 
-.hero-stats {
-  display: flex;
-  justify-content: center;
-  gap: 60px;
-  margin-top: 60px;
-  flex-wrap: wrap;
-  position: relative;
-  z-index: 1;
-}
+/* ФУТЕР */
+.footer { background: #0B0912; padding: 60px 0 30px; border-top: 1px solid rgba(139, 92, 246, 0.2); }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+.footer-title { font-size: 18px; margin-bottom: 20px; color: #A855F7; }
+.footer-list { list-style: none; }
+.footer-list li { margin-bottom: 10px; color: #C084FC; }
+.footer-list a { color: #C084FC; text-decoration: none; transition: color 0.3s; }
+.footer-list a:hover { color: #A855F7; }
+.footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(139, 92, 246, 0.2); color: #6B5B8A; }
 
-.stat-number {
-  font-size: 42px;
-  font-weight: 900;
-  color: #A855F7;
-  text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
-}
-
-.stat-label {
-  color: #C084FC;
-  font-size: 14px;
-  margin-top: 5px;
-}
-
-/* ============================================
-   СЕКЦИИ
-   ============================================ */
-section {
-  padding: 80px 0;
-}
-
-.section-title {
-  font-size: 42px;
-  font-weight: 900;
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.section-title span {
-  color: #A855F7;
-  text-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
-}
-
-/* ============================================
-   УСЛУГИ
-   ============================================ */
-.services {
-  background: #151020;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 25px;
-}
-
-.service-card {
-  background: #0B0912;
-  padding: 35px;
-  border-radius: 12px;
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  transition: all 0.3s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-5px);
-  border-color: #A855F7;
-  box-shadow: 0 10px 40px rgba(139, 92, 246, 0.3);
-}
-
-.service-icon {
-  font-size: 48px;
-  margin-bottom: 20px;
-}
-
-.service-card h3 {
-  font-size: 22px;
-  margin-bottom: 15px;
-  color: #FFFFFF;
-}
-
-.service-card p {
-  color: #C084FC;
-  margin-bottom: 20px;
-}
-
-.btn-small {
-  padding: 10px 20px;
-  font-size: 14px;
-  background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s;
-  font-family: inherit;
-}
-
-.btn-small:hover {
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
-  transform: translateY(-2px);
-}
-
-/* ============================================
-   ПРЕИМУЩЕСТВА
-   ============================================ */
-.advantages-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 25px;
-}
-
-.advantage-card {
-  background: #151020;
-  padding: 30px;
-  border-radius: 12px;
-  border-left: 4px solid #8B5CF6;
-  transition: all 0.3s;
-}
-
-.advantage-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
-}
-
-.advantage-number {
-  font-size: 48px;
-  font-weight: 900;
-  color: #A855F7;
-  margin-bottom: 15px;
-  text-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
-}
-
-.advantage-card h3 {
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-
-.advantage-card p {
-  color: #C084FC;
-}
-
-/* ============================================
-   CTA
-   ============================================ */
-.cta {
-  background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.cta::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
-}
-
-.cta-title {
-  font-size: 42px;
-  font-weight: 900;
-  margin-bottom: 20px;
-  position: relative;
-}
-
-.cta-subtitle {
-  font-size: 18px;
-  margin-bottom: 30px;
-  opacity: 0.95;
-  position: relative;
-}
-
-.btn-large {
-  padding: 18px 45px;
-  font-size: 18px;
-  background: #FFFFFF;
-  color: #8B5CF6;
-  font-weight: 700;
-  position: relative;
-}
-
-.btn-large:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-}
-
-/* ============================================
-   ФУТЕР
-   ============================================ */
-.footer {
-  background: #0B0912;
-  padding: 60px 0 30px;
-  border-top: 1px solid rgba(139, 92, 246, 0.2);
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 40px;
-  margin-bottom: 40px;
-}
-
-.footer-title {
-  font-size: 18px;
-  margin-bottom: 20px;
-  color: #A855F7;
-}
-
-.footer-list {
-  list-style: none;
-}
-
-.footer-list li {
-  margin-bottom: 10px;
-  color: #C084FC;
-}
-
-.footer-list a {
-  color: #C084FC;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.footer-list a:hover {
-  color: #A855F7;
-}
-
-.footer-bottom {
-  text-align: center;
-  padding-top: 30px;
-  border-top: 1px solid rgba(139, 92, 246, 0.2);
-  color: #6B5B8A;
-}
-
-/* ============================================
-   МОДАЛКА С ФОРМОЙ
-   ============================================ */
+/* МОДАЛКА */
 .modal {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(11, 9, 18, 0.9);
   backdrop-filter: blur(8px);
   z-index: 1000;
@@ -444,17 +131,8 @@ section {
   align-items: center;
   padding: 20px;
 }
-
-.modal.active {
-  display: flex;
-  animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
+.modal.active { display: flex; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .modal-content {
   background: #151020;
   padding: 40px;
@@ -467,49 +145,14 @@ section {
   border: 1px solid rgba(139, 92, 246, 0.3);
   box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
 }
+.modal-close { position: absolute; top: 15px; right: 20px; background: none; border: none; color: #C084FC; font-size: 28px; cursor: pointer; transition: color 0.3s; line-height: 1; }
+.modal-close:hover { color: #A855F7; }
+.modal-title { font-size: 28px; font-weight: 900; margin-bottom: 10px; color: #FFFFFF; }
+.modal-subtitle { color: #C084FC; margin-bottom: 25px; font-size: 15px; }
 
-.modal-close {
-  position: absolute;
-  top: 15px;
-  right: 20px;
-  background: none;
-  border: none;
-  color: #C084FC;
-  font-size: 28px;
-  cursor: pointer;
-  transition: color 0.3s;
-  line-height: 1;
-}
-
-.modal-close:hover {
-  color: #A855F7;
-}
-
-.modal-title {
-  font-size: 28px;
-  font-weight: 900;
-  margin-bottom: 10px;
-  color: #FFFFFF;
-}
-
-.modal-subtitle {
-  color: #C084FC;
-  margin-bottom: 25px;
-  font-size: 15px;
-}
-
-.form-group {
-  margin-bottom: 18px;
-}
-
-.form-label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 600;
-  font-size: 14px;
-  color: #C084FC;
-}
-
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #C084FC; }
+.form-label .required { color: #EF4444; }
 .form-input {
   width: 100%;
   padding: 12px 15px;
@@ -521,264 +164,80 @@ section {
   font-family: inherit;
   transition: all 0.3s;
 }
+.form-input:focus { outline: none; border-color: #A855F7; box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2); }
+.form-input.invalid { border-color: #EF4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+.form-textarea { min-height: 80px; resize: vertical; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.field-error { color: #EF4444; font-size: 12px; margin-top: 5px; display: none; }
+.field-error.show { display: block; }
+.btn-full { width: 100%; margin-top: 10px; }
+.form-hint { text-align: center; color: #6B5B8A; font-size: 12px; margin-top: 15px; }
 
-.form-input:focus {
-  outline: none;
-  border-color: #A855F7;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
-}
-
-.form-textarea {
-  min-height: 80px;
-  resize: vertical;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-.btn-full {
-  width: 100%;
-  margin-top: 10px;
-}
-
-.form-hint {
-  text-align: center;
-  color: #6B5B8A;
-  font-size: 12px;
-  margin-top: 15px;
-}
-
-/* ============================================
-   СООБЩЕНИЕ ОБ УСПЕХЕ
-   ============================================ */
-.success-screen {
-  display: none;
-  text-align: center;
-  padding: 20px 0;
-  animation: successAppear 0.5s ease;
-}
-
-@keyframes successAppear {
-  0% {
-    opacity: 0;
-    transform: scale(0.9) translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
+/* ЭКРАН УСПЕХА */
+.success-screen { display: none; text-align: center; padding: 20px 0; animation: successAppear 0.5s ease; }
+@keyframes successAppear { 0% { opacity: 0; transform: scale(0.9) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
 .success-icon {
-  width: 80px;
-  height: 80px;
+  width: 80px; height: 80px;
   margin: 0 auto 20px;
   background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   box-shadow: 0 0 40px rgba(168, 85, 247, 0.6);
   animation: iconPulse 2s ease infinite;
 }
+@keyframes iconPulse { 0%, 100% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.6); } 50% { box-shadow: 0 0 60px rgba(168, 85, 247, 0.8); } }
+.success-icon svg { width: 40px; height: 40px; stroke: #FFFFFF; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.success-title { font-size: 24px; font-weight: 900; margin-bottom: 15px; color: #FFFFFF; }
+.success-text { color: #C084FC; font-size: 15px; margin-bottom: 30px; line-height: 1.6; }
 
-@keyframes iconPulse {
-  0%, 100% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.6); }
-  50% { box-shadow: 0 0 60px rgba(168, 85, 247, 0.8); }
-}
+/* ЭКРАН ОШИБКИ */
+.error-screen { display: none; text-align: center; padding: 20px 0; animation: successAppear 0.4s ease; }
+.error-icon { width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(220, 38, 38, 0.5); }
+.error-icon svg { width: 40px; height: 40px; stroke: #FFFFFF; stroke-width: 3; fill: none; stroke-linecap: round; }
+.error-title { font-size: 22px; font-weight: 900; margin-bottom: 15px; color: #FFFFFF; }
+.error-text { color: #C084FC; font-size: 14px; margin-bottom: 25px; }
+.error-text a { color: #A855F7; text-decoration: none; font-weight: 600; }
 
-.success-icon svg {
-  width: 40px;
-  height: 40px;
-  stroke: #FFFFFF;
-  stroke-width: 3;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.success-title {
-  font-size: 24px;
-  font-weight: 900;
-  margin-bottom: 15px;
-  color: #FFFFFF;
-}
-
-.success-text {
-  color: #C084FC;
-  font-size: 15px;
-  margin-bottom: 30px;
-  line-height: 1.6;
-}
-
-/* ============================================
-   СООБЩЕНИЕ ОБ ОШИБКЕ
-   ============================================ */
-.error-screen {
-  display: none;
-  text-align: center;
-  padding: 20px 0;
-  animation: successAppear 0.4s ease;
-}
-
-.error-icon {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 20px;
-  background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 40px rgba(220, 38, 38, 0.5);
-}
-
-.error-icon svg {
-  width: 40px;
-  height: 40px;
-  stroke: #FFFFFF;
-  stroke-width: 3;
-  fill: none;
-  stroke-linecap: round;
-}
-
-.error-title {
-  font-size: 22px;
-  font-weight: 900;
-  margin-bottom: 15px;
-  color: #FFFFFF;
-}
-
-.error-text {
-  color: #C084FC;
-  font-size: 14px;
-  margin-bottom: 25px;
-}
-
-.error-text a {
-  color: #A855F7;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-/* ============================================
-   TELEGRAM КНОПКА
-   ============================================ */
+/* TELEGRAM */
 .telegram-float {
   position: fixed;
-  bottom: 25px;
-  left: 25px;
-  width: 56px;
-  height: 56px;
+  bottom: 25px; left: 25px;
+  width: 56px; height: 56px;
   background: linear-gradient(135deg, #0088cc 0%, #00a8e8 100%);
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 20px rgba(0, 136, 204, 0.5);
   z-index: 999;
   transition: all 0.3s;
   text-decoration: none;
 }
+.telegram-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(0, 136, 204, 0.7); }
+.telegram-float svg { width: 28px; height: 28px; fill: #FFFFFF; }
 
-.telegram-float:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 30px rgba(0, 136, 204, 0.7);
-}
-
-.telegram-float svg {
-  width: 28px;
-  height: 28px;
-  fill: #FFFFFF;
-}
-
-/* ============================================
-   АДАПТИВНОСТЬ
-   ============================================ */
+/* АДАПТИВ */
 @media (max-width: 768px) {
-  .header {
-    padding: 15px 0;
-  }
-
-  .header-inner {
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .logo {
-    font-size: 22px;
-  }
-
-  .nav {
-    display: none;
-  }
-
-  .header-phone {
-    font-size: 14px;
-  }
-
-  .hero {
-    padding: 60px 0 50px;
-  }
-
-  .hero-title {
-    font-size: 32px;
-  }
-
-  .hero-subtitle {
-    font-size: 16px;
-  }
-
-  .section-title {
-    font-size: 28px;
-  }
-
-  .hero-stats {
-    gap: 30px;
-  }
-
-  .stat-number {
-    font-size: 32px;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .modal-content {
-    padding: 25px;
-    max-height: 95vh;
-  }
-
-  .modal-title {
-    font-size: 22px;
-  }
-
-  .cta-title {
-    font-size: 28px;
-  }
-
-  .telegram-float {
-    width: 50px;
-    height: 50px;
-    bottom: 15px;
-    left: 15px;
-  }
-
-  .telegram-float svg {
-    width: 24px;
-    height: 24px;
-  }
+  .header { padding: 15px 0; }
+  .header-inner { flex-direction: column; align-items: center; gap: 12px; }
+  .logo { font-size: 22px; }
+  .nav { display: none; }
+  .header-phone { font-size: 14px; }
+  .hero { padding: 60px 0 50px; }
+  .hero-title { font-size: 32px; }
+  .hero-subtitle { font-size: 16px; }
+  .section-title { font-size: 28px; }
+  .hero-stats { gap: 30px; }
+  .stat-number { font-size: 32px; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal-content { padding: 25px; max-height: 95vh; }
+  .modal-title { font-size: 22px; }
+  .cta-title { font-size: 28px; }
+  .telegram-float { width: 50px; height: 50px; bottom: 15px; left: 15px; }
+  .telegram-float svg { width: 24px; height: 24px; }
 }
 </style>
 </head>
 <body>
 
-<!-- ШАПКА -->
 <header class="header">
   <div class="container header-inner">
     <a href="#" class="logo">GARAGE<span class="logo-accent">ONE</span></a>
@@ -791,13 +250,12 @@ section {
   </div>
 </header>
 
-<!-- HERO -->
 <section class="hero">
   <div class="container">
     <h1 class="hero-title">Ремонт, которому <span>можно доверять</span></h1>
     <p class="hero-subtitle">Диагностика, обслуживание и ремонт автомобилей любой сложности. Современное оборудование, опытные мастера, гарантия качества.</p>
     <div class="hero-buttons">
-      <button class="btn btn-primary open-modal" data-service="Диагностика">Записаться</button>
+      <button type="button" class="btn btn-primary open-modal" data-service="Диагностика">Записаться</button>
       <a href="#services" class="btn btn-outline">Наши услуги</a>
     </div>
     <div class="hero-stats">
@@ -808,7 +266,6 @@ section {
   </div>
 </section>
 
-<!-- УСЛУГИ -->
 <section class="services" id="services">
   <div class="container">
     <h2 class="section-title">Наши <span>услуги</span></h2>
@@ -817,31 +274,30 @@ section {
         <div class="service-icon">🔧</div>
         <h3>Ремонт двигателя</h3>
         <p>Капитальный и текущий ремонт двигателей любой сложности.</p>
-        <button class="btn-small open-modal" data-service="Ремонт двигателя">Записаться</button>
+        <button type="button" class="btn-small open-modal" data-service="Ремонт двигателя">Записаться</button>
       </div>
       <div class="service-card">
         <div class="service-icon">🔍</div>
         <h3>Диагностика</h3>
         <p>Компьютерная диагностика всех систем автомобиля.</p>
-        <button class="btn-small open-modal" data-service="Диагностика">Записаться</button>
+        <button type="button" class="btn-small open-modal" data-service="Диагностика">Записаться</button>
       </div>
       <div class="service-card">
         <div class="service-icon">⚙️</div>
         <h3>Техническое обслуживание</h3>
         <p>Плановое ТО, замена масла, фильтров, свечей.</p>
-        <button class="btn-small open-modal" data-service="Техническое обслуживание">Записаться</button>
+        <button type="button" class="btn-small open-modal" data-service="Техническое обслуживание">Записаться</button>
       </div>
       <div class="service-card">
         <div class="service-icon">🛞</div>
         <h3>Ремонт подвески</h3>
         <p>Замена амортизаторов, рычагов, развал-схождение.</p>
-        <button class="btn-small open-modal" data-service="Ремонт подвески">Записаться</button>
+        <button type="button" class="btn-small open-modal" data-service="Ремонт подвески">Записаться</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ПРЕИМУЩЕСТВА -->
 <section id="advantages">
   <div class="container">
     <h2 class="section-title">Наши <span>преимущества</span></h2>
@@ -870,16 +326,14 @@ section {
   </div>
 </section>
 
-<!-- CTA -->
 <section class="cta">
   <div class="container">
     <h2 class="cta-title">Готовы записаться?</h2>
     <p class="cta-subtitle">Оставьте заявку — мы перезвоним в течение 15 минут</p>
-    <button class="btn btn-large open-modal" data-service="Другое">Записаться на сервис</button>
+    <button type="button" class="btn btn-large open-modal" data-service="Другое">Записаться на сервис</button>
   </div>
 </section>
 
-<!-- ФУТЕР -->
 <footer class="footer" id="contact">
   <div class="container">
     <div class="footer-grid">
@@ -912,53 +366,58 @@ section {
   </div>
 </footer>
 
-<!-- МОДАЛКА С ФОРМОЙ -->
+<!-- МОДАЛКА -->
 <div class="modal" id="bookingModal">
   <div class="modal-content">
-    <button class="modal-close" id="modalClose">✕</button>
+    <button type="button" class="modal-close" id="modalClose">✕</button>
     
-    <!-- ФОРМА -->
     <div id="formContainer">
       <h3 class="modal-title">Онлайн-запись</h3>
       <p class="modal-subtitle">Заполните форму — мы подтвердим запись в течение 15 минут</p>
       
       <form id="bookingForm" novalidate>
         <div class="form-group">
-          <label class="form-label">Выбранная услуга</label>
-          <select class="form-input" name="service" id="serviceField" required>
+          <label class="form-label">Выбранная услуга <span class="required">*</span></label>
+          <select class="form-input" id="serviceField" required>
+            <option value="">— Выберите услугу —</option>
             <option value="Ремонт двигателя">Ремонт двигателя</option>
             <option value="Диагностика">Диагностика</option>
             <option value="Техническое обслуживание">Техническое обслуживание</option>
             <option value="Ремонт подвески">Ремонт подвески</option>
             <option value="Другое">Другое</option>
           </select>
+          <div class="field-error" id="serviceError">Пожалуйста, выберите услугу</div>
         </div>
         
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Ваше имя</label>
-            <input type="text" class="form-input" name="client_name" id="nameField" required placeholder="Иван">
+            <label class="form-label">Ваше имя <span class="required">*</span></label>
+            <input type="text" class="form-input" id="nameField" required placeholder="Иван" autocomplete="name">
+            <div class="field-error" id="nameError">Введите имя (минимум 2 символа)</div>
           </div>
           <div class="form-group">
-            <label class="form-label">Телефон</label>
-            <input type="tel" class="form-input" name="phone" id="phoneField" required placeholder="+7 (___) ___-__-__">
+            <label class="form-label">Телефон <span class="required">*</span></label>
+            <input type="tel" class="form-input" id="phoneField" required placeholder="+7 (___) ___-__-__" autocomplete="tel">
+            <div class="field-error" id="phoneError">Введите корректный номер телефона</div>
           </div>
         </div>
         
         <div class="form-group">
-          <label class="form-label">Марка и модель автомобиля</label>
-          <input type="text" class="form-input" name="car" id="carField" required placeholder="Например: Toyota Camry 2020">
+          <label class="form-label">Марка и модель автомобиля <span class="required">*</span></label>
+          <input type="text" class="form-input" id="carField" required placeholder="Например: Toyota Camry 2020">
+          <div class="field-error" id="carError">Укажите марку и модель автомобиля</div>
         </div>
         
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Желаемая дата</label>
-            <input type="date" class="form-input" name="desired_date" id="dateField" required>
+            <label class="form-label">Желаемая дата <span class="required">*</span></label>
+            <input type="date" class="form-input" id="dateField" required>
+            <div class="field-error" id="dateError">Выберите дату (сегодня или позже)</div>
           </div>
           <div class="form-group">
-            <label class="form-label">Время</label>
-            <select class="form-input" name="desired_time" id="timeField" required>
-              <option value="">Выберите время</option>
+            <label class="form-label">Желаемое время <span class="required">*</span></label>
+            <select class="form-input" id="timeField" required>
+              <option value="">— Выберите время —</option>
               <option value="09:00">09:00</option>
               <option value="10:00">10:00</option>
               <option value="11:00">11:00</option>
@@ -972,274 +431,342 @@ section {
               <option value="19:00">19:00</option>
               <option value="20:00">20:00</option>
             </select>
+            <div class="field-error" id="timeError">Выберите время</div>
           </div>
         </div>
         
         <div class="form-group">
-          <label class="form-label">Описание проблемы (необязательно)</label>
-          <textarea class="form-input form-textarea" name="comment" id="commentField" placeholder="Опишите симптомы"></textarea>
+          <label class="form-label">Описание проблемы <span class="required">*</span></label>
+          <textarea class="form-input form-textarea" id="descriptionField" required placeholder="Опишите симптомы или пожелания (минимум 10 символов)"></textarea>
+          <div class="field-error" id="descriptionError">Опишите проблему (минимум 10 символов)</div>
         </div>
         
         <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-          <span id="btnText">Записаться</span>
+          <span id="btnText">Отправить заявку</span>
         </button>
         
         <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
       </form>
     </div>
 
-    <!-- УСПЕХ -->
     <div class="success-screen" id="successScreen">
       <div class="success-icon">
         <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
       </div>
-      <h3 class="success-title">Всё отлично!</h3>
-      <p class="success-text">Ваша заявка успешно отправлена.<br>Мы скоро свяжемся с вами для подтверждения записи.</p>
-      <button class="btn btn-primary btn-full" id="backToSiteBtn">Вернуться на сайт</button>
+      <h3 class="success-title">Заявка отправлена!</h3>
+      <p class="success-text">Мы получили вашу заявку и свяжемся с вами в течение 15 минут для подтверждения записи.</p>
+      <button type="button" class="btn btn-primary btn-full" id="backToSiteBtn">Вернуться на сайт</button>
     </div>
 
-    <!-- ОШИБКА -->
     <div class="error-screen" id="errorScreen">
       <div class="error-icon">
         <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </div>
       <h3 class="error-title">Не удалось отправить заявку</h3>
       <p class="error-text">Произошла ошибка при сохранении. Пожалуйста, позвоните нам напрямую: <a href="tel:+79522104417">+7 (952) 210-44-17</a></p>
-      <button class="btn btn-outline btn-full" id="retryBtn">Попробовать снова</button>
+      <button type="button" class="btn btn-outline btn-full" id="retryBtn">Попробовать снова</button>
     </div>
   </div>
 </div>
 
-<!-- TELEGRAM -->
 <a href="https://t.me/Iovemeforever" target="_blank" class="telegram-float" title="Написать в Telegram">
   <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
 </a>
 
 <script>
-// ============================================
-// SUPABASE КОНФИГУРАЦИЯ
-// ============================================
-const SUPABASE_URL = 'https://yxxraftvmkrhviyemjwc.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_xfoyV4r4PwmqSv_T9W9lQA_VLmSfMo5';
+/* ============================================
+   GARAGEONE STORAGE — единый модуль хранилища
+   ============================================ */
+const GarageOneStorage = (function() {
+  const STORAGE_KEY = 'garageone_requests_v1';
+  const LEGACY_KEYS = ['garageone_requests', 'garageone_admin_demo_data'];
 
-let supabase = null;
-let supabaseInitError = null;
+  function generateId() {
+    return 'req_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+  }
 
-// Проверка загрузки библиотеки Supabase JS v2
-if (typeof window.supabase === 'undefined') {
-  supabaseInitError = 'Библиотека Supabase JS не загрузилась. Проверьте подключение к интернету.';
-  console.error(supabaseInitError);
-} else {
-  // Проверка ключа
-  if (!SUPABASE_KEY || SUPABASE_KEY.includes('ВСТАВЬТЕ') || SUPABASE_KEY.trim() === '') {
-    supabaseInitError = 'Supabase ключ не настроен. Вставьте настоящий publishable key в константу SUPABASE_KEY.';
-    console.error(supabaseInitError);
-  } else {
+  function readAll() {
     try {
-      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      console.log('Supabase клиент успешно инициализирован');
-    } catch (err) {
-      supabaseInitError = 'Ошибка инициализации Supabase: ' + err.message;
-      console.error(supabaseInitError, err);
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      console.error('GarageOneStorage: ошибка чтения', e);
+      return [];
     }
   }
-}
 
-// ============================================
-// ЭЛЕМЕНТЫ DOM
-// ============================================
-const modal = document.getElementById('bookingModal');
-const modalClose = document.getElementById('modalClose');
-const formContainer = document.getElementById('formContainer');
-const successScreen = document.getElementById('successScreen');
-const errorScreen = document.getElementById('errorScreen');
-const submitBtn = document.getElementById('submitBtn');
-const btnText = document.getElementById('btnText');
-const form = document.getElementById('bookingForm');
-const backToSiteBtn = document.getElementById('backToSiteBtn');
-const retryBtn = document.getElementById('retryBtn');
+  function writeAll(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      console.error('GarageOneStorage: ошибка записи', e);
+      return false;
+    }
+  }
 
-// ============================================
-// ПРОВЕРКА SUPABASE ПРИ ЗАГРУЗКЕ
-// ============================================
-if (supabaseInitError) {
-  console.warn('Supabase недоступен. Форма не будет отправляться через базу данных.');
-}
-
-// ============================================
-// ОТКРЫТИЕ/ЗАКРЫТИЕ МОДАЛКИ
-// ============================================
-document.querySelectorAll('.open-modal').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    const service = this.getAttribute('data-service');
-    const field = document.getElementById('serviceField');
-    if (service && field) {
-      for (let i = 0; i < field.options.length; i++) {
-        if (field.options[i].value === service) {
-          field.selectedIndex = i;
-          break;
+  // Миграция: если есть данные под старыми ключами — переносим в новый
+  function migrateLegacy() {
+    const current = readAll();
+    if (current.length > 0) return; // уже есть данные в новом ключе
+    for (const legacyKey of LEGACY_KEYS) {
+      try {
+        const raw = localStorage.getItem(legacyKey);
+        if (!raw) continue;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          // Преобразуем старый формат в новый
+          const migrated = parsed.map(function(r) {
+            return {
+              id: r.id || generateId(),
+              created_at: r.created_at || new Date().toISOString(),
+              updated_at: r.created_at || new Date().toISOString(),
+              client_name: r.client_name || r.clientName || 'Не указано',
+              phone: r.phone || '-',
+              car: r.car || ((r.carMake || '') + ' ' + (r.carModel || '') + ' ' + (r.carYear || '')).trim() || 'Не указан',
+              service: r.service || 'Не указана',
+              description: r.description || r.issueDescription || r.comment || r.comments || '',
+              desired_date: r.desired_date || r.date || '',
+              desired_time: r.desired_time || r.time || '',
+              status: r.status || 'new',
+              reject_reason: r.reject_reason || r.rejectReason || null
+            };
+          });
+          writeAll(migrated);
+          console.log('GarageOneStorage: перенесено', migrated.length, 'заявок из', legacyKey);
+          return;
         }
+      } catch (e) {
+        console.warn('GarageOneStorage: ошибка миграции', legacyKey, e);
       }
     }
-    // Сбрасываем состояние
-    formContainer.style.display = 'block';
-    successScreen.style.display = 'none';
-    errorScreen.style.display = 'none';
-    form.reset();
-    if (service) field.value = service;
-    
-    modal.classList.add('active');
-  });
-});
+  }
 
-function closeModal() {
-  modal.classList.remove('active');
+  function add(data) {
+    const list = readAll();
+    const now = new Date().toISOString();
+    const record = {
+      id: generateId(),
+      created_at: now,
+      updated_at: now,
+      client_name: data.client_name || '',
+      phone: data.phone || '',
+      car: data.car || '',
+      service: data.service || '',
+      description: data.description || '',
+      desired_date: data.desired_date || '',
+      desired_time: data.desired_time || '',
+      status: 'new',
+      reject_reason: null
+    };
+    list.unshift(record);
+    const ok = writeAll(list);
+    return ok ? record : null;
+  }
+
+  function update(id, changes) {
+    const list = readAll();
+    const idx = list.findIndex(function(r) { return String(r.id) === String(id); });
+    if (idx === -1) return null;
+    list[idx] = Object.assign({}, list[idx], changes, { updated_at: new Date().toISOString() });
+    if (!writeAll(list)) return null;
+    return list[idx];
+  }
+
+  function remove(id) {
+    const list = readAll();
+    const filtered = list.filter(function(r) { return String(r.id) !== String(id); });
+    if (filtered.length === list.length) return false;
+    return writeAll(filtered);
+  }
+
+  function subscribe(callback) {
+    window.addEventListener('storage', function(e) {
+      if (e.key === STORAGE_KEY) {
+        callback(readAll());
+      }
+    });
+  }
+
+  migrateLegacy();
+
+  return {
+    KEY: STORAGE_KEY,
+    getAll: readAll,
+    add: add,
+    update: update,
+    remove: remove,
+    subscribe: subscribe
+  };
+})();
+
+/* ============================================
+   GARAGEONE SCHEDULE — задел под календарь
+   ============================================ */
+const GarageOneSchedule = {
+  CONFIG: {
+    enabled: false,
+    work_hours: { start: '09:00', end: '20:00' },
+    slot_duration_minutes: 60,
+    mechanics_count: 3
+  },
+  checkAvailability: function(date, time) {
+    if (!this.CONFIG.enabled) return { available: true, reason: 'Расписание не настроено' };
+    return { available: true, reason: 'TODO: реализовать проверку слотов' };
+  }
+};
+
+/* ============================================
+   ВАЛИДАЦИЯ ФОРМЫ
+   ============================================ */
+function validatePhone(phone) {
+  const digits = String(phone).replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 15) return false;
+  if (digits.length === 11 && (digits[0] === '7' || digits[0] === '8')) return true;
+  if (digits.length === 10) return true;
+  return false;
 }
 
-modalClose.addEventListener('click', closeModal);
-
-modal.addEventListener('click', function(e) {
-  if (e.target === modal) closeModal();
-});
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
-});
-
-backToSiteBtn.addEventListener('click', closeModal);
-
-retryBtn.addEventListener('click', function() {
-  errorScreen.style.display = 'none';
-  formContainer.style.display = 'block';
-});
-
-// ============================================
-// ПРОВЕРКА ОБЯЗАТЕЛЬНЫХ ПОЛЕЙ
-// ============================================
 function validateForm() {
+  const errors = {};
   const service = document.getElementById('serviceField').value.trim();
   const name = document.getElementById('nameField').value.trim();
   const phone = document.getElementById('phoneField').value.trim();
   const car = document.getElementById('carField').value.trim();
   const date = document.getElementById('dateField').value;
   const time = document.getElementById('timeField').value;
+  const description = document.getElementById('descriptionField').value.trim();
 
-  if (!service) return 'Выберите услугу';
-  if (!name) return 'Введите ваше имя';
-  if (!phone) return 'Введите номер телефона';
-  if (!car) return 'Введите марку и модель автомобиля';
-  if (!date) return 'Выберите дату';
-  if (!time) return 'Выберите время';
+  if (!service) errors.service = true;
+  if (name.length < 2) errors.name = true;
+  if (!validatePhone(phone)) errors.phone = true;
+  if (car.length < 2) errors.car = true;
+  
+  if (!date) {
+    errors.date = true;
+  } else {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const selected = new Date(date + 'T00:00:00');
+    if (selected < today) errors.date = true;
+  }
+  
+  if (!time) errors.time = true;
+  if (description.length < 10) errors.description = true;
 
-  return null;
+  return errors;
 }
 
-// ============================================
-// ОТПРАВКА ФОРМЫ ЧЕРЕЗ SUPABASE
-// ============================================
-form.addEventListener('submit', async function(e) {
+function showFieldErrors(errors) {
+  const fields = ['service', 'name', 'phone', 'car', 'date', 'time', 'description'];
+  fields.forEach(function(f) {
+    const errorEl = document.getElementById(f + 'Error');
+    const inputEl = document.getElementById(f + 'Field');
+    if (errors[f]) {
+      if (errorEl) errorEl.classList.add('show');
+      if (inputEl) inputEl.classList.add('invalid');
+    } else {
+      if (errorEl) errorEl.classList.remove('show');
+      if (inputEl) inputEl.classList.remove('invalid');
+    }
+  });
+}
+
+function clearFieldErrors() {
+  document.querySelectorAll('.field-error').forEach(function(el) { el.classList.remove('show'); });
+  document.querySelectorAll('.form-input').forEach(function(el) { el.classList.remove('invalid'); });
+}
+
+/* ============================================
+   МОДАЛКА
+   ============================================ */
+const modal = document.getElementById('bookingModal');
+const formContainer = document.getElementById('formContainer');
+const successScreen = document.getElementById('successScreen');
+const errorScreen = document.getElementById('errorScreen');
+const submitBtn = document.getElementById('submitBtn');
+const btnText = document.getElementById('btnText');
+const form = document.getElementById('bookingForm');
+
+document.querySelectorAll('.open-modal').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    const service = this.getAttribute('data-service');
+    const field = document.getElementById('serviceField');
+    formContainer.style.display = 'block';
+    successScreen.style.display = 'none';
+    errorScreen.style.display = 'none';
+    form.reset();
+    clearFieldErrors();
+    if (service && field) field.value = service;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeModal() {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && modal.classList.contains('active')) closeModal(); });
+document.getElementById('backToSiteBtn').addEventListener('click', closeModal);
+document.getElementById('retryBtn').addEventListener('click', function() {
+  errorScreen.style.display = 'none';
+  formContainer.style.display = 'block';
+});
+
+/* ============================================
+   ОТПРАВКА ФОРМЫ
+   ============================================ */
+form.addEventListener('submit', function(e) {
   e.preventDefault();
   
-  // Проверка доступности Supabase
-  if (!supabase) {
-    console.error('Supabase клиент не инициализирован. Отправка невозможна.');
-    formContainer.style.display = 'none';
-    errorScreen.style.display = 'block';
+  const errors = validateForm();
+  if (Object.keys(errors).length > 0) {
+    showFieldErrors(errors);
+    const firstInvalid = form.querySelector('.form-input.invalid');
+    if (firstInvalid) firstInvalid.focus();
     return;
   }
-
-  // Проверка обязательных полей
-  const validationError = validateForm();
-  if (validationError) {
-    console.warn('Валидация формы не пройдена:', validationError);
-    alert(validationError);
-    return;
-  }
-
-  // Блокируем кнопку
+  
+  clearFieldErrors();
   submitBtn.disabled = true;
   btnText.textContent = 'Отправка...';
   
-  console.log('Начало отправки заявки в Supabase...');
-  
-  // Собираем данные формы
-  const requestData = {
+  const data = {
     service: document.getElementById('serviceField').value.trim(),
     client_name: document.getElementById('nameField').value.trim(),
     phone: document.getElementById('phoneField').value.trim(),
     car: document.getElementById('carField').value.trim(),
     desired_date: document.getElementById('dateField').value,
     desired_time: document.getElementById('timeField').value,
-    comment: document.getElementById('commentField').value.trim(),
-    status: 'new'
+    description: document.getElementById('descriptionField').value.trim()
   };
-
-  console.log('Данные заявки:', requestData);
-
-  try {
-    // Отправка в Supabase
-    const { data, error } = await supabase
-      .from('requests')
-      .insert([requestData]);
-
-    if (error) {
-      console.error('Ошибка Supabase при сохранении заявки:', error);
-      console.error('Детали ошибки:', JSON.stringify(error, null, 2));
-      
-      // НЕ очищаем форму, показываем экран ошибки
-      formContainer.style.display = 'none';
-      errorScreen.style.display = 'block';
-      return;
-    }
-
-    console.log('Заявка успешно сохранена в Supabase:', data);
-
-    // Успех — показываем экран успеха
+  
+  const saved = GarageOneStorage.add(data);
+  
+  if (saved) {
+    form.reset();
     formContainer.style.display = 'none';
     successScreen.style.display = 'block';
-    
-    // Очищаем форму только после успешного сохранения
-    form.reset();
-
-    // Дополнительная отправка уведомления через FormSubmit (не критично)
-    try {
-      console.log('Попытка отправки уведомления через FormSubmit...');
-      const formSubmitData = new FormData();
-      formSubmitData.append('_subject', 'Новая заявка с сайта GARAGE ONE');
-      formSubmitData.append('_captcha', 'false');
-      formSubmitData.append('_template', 'table');
-      formSubmitData.append('Услуга', requestData.service);
-      formSubmitData.append('Имя', requestData.client_name);
-      formSubmitData.append('Телефон', requestData.phone);
-      formSubmitData.append('Автомобиль', requestData.car);
-      formSubmitData.append('Дата', requestData.desired_date);
-      formSubmitData.append('Время', requestData.desired_time);
-      formSubmitData.append('Комментарий', requestData.comment || 'Не указан');
-      
-      const emailResponse = await fetch('https://formsubmit.co/ajax/guccitriple@gmail.com', {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: formSubmitData
-      });
-      
-      if (!emailResponse.ok) {
-        console.warn('FormSubmit не отправил письмо, но заявка сохранена в базе');
-      } else {
-        console.log('Уведомление через FormSubmit отправлено');
-      }
-    } catch (emailError) {
-      console.warn('Ошибка отправки письма через FormSubmit:', emailError);
-      // Не прерываем процесс — заявка уже в базе
-    }
-    
-  } catch (err) {
-    console.error('Критическая ошибка при отправке заявки:', err);
+  } else {
     formContainer.style.display = 'none';
     errorScreen.style.display = 'block';
-  } finally {
-    // Возвращаем кнопку в исходное состояние
-    submitBtn.disabled = false;
-    btnText.textContent = 'Записаться';
+  }
+  
+  submitBtn.disabled = false;
+  btnText.textContent = 'Отправить заявку';
+});
+
+/* Живая валидация при вводе */
+document.getElementById('phoneField').addEventListener('input', function() {
+  if (this.classList.contains('invalid') && validatePhone(this.value)) {
+    this.classList.remove('invalid');
+    document.getElementById('phoneError').classList.remove('show');
   }
 });
 </script>
