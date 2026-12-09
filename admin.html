@@ -175,6 +175,44 @@
         }
         @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } .nav { padding: 12px 16px; } .main-content { padding: 16px; } }
         @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) { .stats-grid { grid-template-columns: repeat(4, 1fr); } .modal-content { max-width: 800px; } }
+   /* --- Sound Toggle Button --- */
+.sound-toggle {
+  background-color: rgba(139, 92, 246, 0.15);
+  color: var(--accent-light);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sound-toggle:hover {
+  background-color: rgba(139, 92, 246, 0.3);
+}
+.sound-toggle.muted {
+  opacity: 0.5;
+  border-color: rgba(107, 114, 128, 0.3);
+  color: var(--text-secondary);
+}
+.sound-toggle .sound-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- New Request Toast (special style) --- */
+.toast.new-request {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+}
+.toast.new-request .toast-icon {
+  animation: pulseBadge 1.5s infinite;
+}
     </style>
 </head>
 <body>
@@ -184,10 +222,14 @@
             <div class="logo">GARAGE<span>ONE</span></div>
         </div>
         <div class="header-info">
-            <div class="current-date" id="currentDate"></div>
-            <div class="sync-indicator"><span class="sync-dot"></span>Синхронизация активна</div>
-            <div class="demo-badge">ДЕМО РЕЖИМ</div>
-        </div>
+    <div class="current-date" id="currentDate"></div>
+    <div class="sync-indicator"><span class="sync-dot"></span>Синхронизация активна</div>
+    <button type="button" class="sound-toggle" id="soundToggle" title="Включить/выключить звук уведомлений">
+        <span id="soundIcon">🔔</span>
+        <span class="sound-label" id="soundLabel">Звук вкл</span>
+    </button>
+    <div class="demo-badge">ДЕМО РЕЖИМ</div>
+</div>
     </header>
 
     <nav class="nav">
@@ -1049,8 +1091,206 @@ function init() {
     }
   });
 }
+/* ============================================
+   УВЕДОМЛЕНИЯ О НОВЫХ ЗАЯВКАХ
+   ============================================ */
+const GarageOneNotifications = (function() {
+  const SOUND_STORAGE_KEY = 'garageone_sound_enabled';
+  const knownRequestIds = new Set();
+  let soundEnabled = true;
+  let audioContext = null;
+  let soundActivated = false;
 
-document.addEventListener('DOMContentLoaded', init);
+  // --- Звук через Web Audio API (без внешних файлов) ---
+  function initAudio() {
+    if (audioContext) return;
+    try {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) {
+      console.warn('Web Audio API не поддерживается:', e);
+    }
+  }
+
+  function ensureAudioActive() {
+    if (!audioContext) initAudio();
+    if (audioContext && audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  }
+
+  function playNotificationSound() {
+    if (!soundEnabled) return;
+    ensureAudioActive();
+    if (!audioContext) return;
+
+    try {
+      const now = audioContext.currentTime;
+      
+      // Первый тон (высокий, короткий)
+      const osc1 = audioContext.createOscillator();
+      const gain1 = audioContext.createGain();
+      osc1.connect(gain1);
+      gain1.connect(audioContext.destination);
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(880, now);
+      osc1.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
+      gain1.gain.setValueAtTime(0.25, now);
+      gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc1.start(now);
+      osc1.stop(now + 0.3);
+
+      // Второй тон (через небольшую паузу — создаёт "ding-dong" эффект)
+      const osc2 = audioContext.createOscillator();
+      const gain2 = audioContext.createGain();
+      osc2.connect(gain2);
+      gain2.connect(audioContext.destination);
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(1320, now + 0.12);
+      osc2.frequency.exponentialRampToValueAtTime(1760, now + 0.2);
+      gain2.gain.setValueAtTime(0.2, now + 0.12);
+      gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+      osc2.start(now + 0.12);
+      osc2.stop(now + 0.45);
+    } catch (e) {
+      console.warn('Ошибка воспроизведения звука:', e);
+    }
+  }
+
+  // --- Загрузка настройки звука ---
+  function loadSoundSetting() {
+    const saved = localStorage.getItem(SOUND_STORAGE_KEY);
+    soundEnabled = saved !== 'false'; // по умолчанию включено
+    updateSoundButton();
+  }
+
+  function saveSoundSetting() {
+    try {
+      localStorage.setItem(SOUND_STORAGE_KEY, String(soundEnabled));
+    } catch (e) {
+      console.warn('Не удалось сохранить настройку звука:', e);
+    }
+  }
+
+  function updateSoundButton() {
+    const icon = document.getElementById('soundIcon');
+    const label = document.getElementById('soundLabel');
+    const btn = document.getElementById('soundToggle');
+    if (!icon || !label || !btn) return;
+
+    if (soundEnabled) {
+      icon.textContent = '🔔';
+      label.textContent = 'Звук вкл';
+      btn.classList.remove('muted');
+      btn.title = 'Нажмите, чтобы отключить звук';
+    } else {
+      icon.textContent = '🔕';
+      label.textContent = 'Звук выкл';
+      btn.classList.add('muted');
+      btn.title = 'Нажмите, чтобы включить звук';
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    saveSoundSetting();
+    updateSoundButton();
+    
+    // Активировать AudioContext при первом клике (обход автоплей-политики)
+    if (soundEnabled && !soundActivated) {
+      ensureAudioActive();
+      // Короткий тестовый звук для активации
+      playNotificationSound();
+      soundActivated = true;
+    }
+  }
+
+  // --- Отслеживание новых заявок ---
+  function initializeKnownIds() {
+    // Заполняем Set текущими заявками — они не считаются новыми
+    requests.forEach(function(r) {
+      knownRequestIds.add(String(r.id));
+    });
+    console.log('Notifications: известно', knownRequestIds.size, 'заявок');
+  }
+
+  function checkForNewRequests() {
+    const newIds = [];
+    requests.forEach(function(r) {
+      const id = String(r.id);
+      if (!knownRequestIds.has(id)) {
+        newIds.push(id);
+        knownRequestIds.add(id);
+      }
+    });
+
+    if (newIds.length === 0) return;
+
+    // Визуальное уведомление (всегда)
+    const message = newIds.length === 1 
+      ? '🆕 Новая заявка!' 
+      : '🆕 Новых заявок: ' + newIds.length;
+    showToast(message, false);
+
+    // Звуковое уведомление (если включено)
+    if (soundEnabled) {
+      // Для нескольких заявок — один звук, не серия
+      playNotificationSound();
+    }
+
+    console.log('Notifications: обнаружено новых заявок:', newIds.length);
+  }
+
+  // --- Публичный API ---
+  return {
+    init: function() {
+      loadSoundSetting();
+      initializeKnownIds();
+
+      // Обработчик кнопки звука
+      const btn = document.getElementById('soundToggle');
+      if (btn) {
+        btn.addEventListener('click', function() {
+          toggleSound();
+        });
+      }
+
+      // Активация звука при любом первом клике пользователя (обход автоплея)
+      document.addEventListener('click', function activateOnFirstClick() {
+        if (!soundActivated && soundEnabled) {
+          ensureAudioActive();
+          soundActivated = true;
+        }
+        document.removeEventListener('click', activateOnFirstClick);
+      }, { once: true });
+
+      // Подписка на изменения из других вкладок
+      GarageOneStorage.subscribe(function() {
+        // Небольшая задержка, чтобы DOM успел обновиться
+        setTimeout(checkForNewRequests, 100);
+      });
+
+      // Проверка при каждом автообновлении (setInterval уже есть в init())
+      // Добавляем проверку после каждого вызова reloadRequests
+      const originalReload = reloadRequests;
+      reloadRequests = function() {
+        const previousCount = requests.length;
+        originalReload();
+        // Если количество увеличилось — проверяем новые
+        if (requests.length > previousCount) {
+          checkForNewRequests();
+        } else {
+          // Даже если количество не изменилось (удалили одну, добавили одну)
+          // всё равно проверяем по ID
+          checkForNewRequests();
+        }
+      };
+    }
+  };
+})();
+document.addEventListener('DOMContentLoaded', function() {
+  init();
+  GarageOneNotifications.init();
+});
 </script>
 </body>
 </html>
